@@ -37,7 +37,7 @@ npm run preview -- --port 4322
 ```
 
 Bij de eerste start op een nieuwe machine kan `npm run dev` één keer een platform-specifieke
-Rollup-binary ophalen. Zie [Rollup-binary na Docker/macOS](#rollup-binary-na-dockermacos).
+Rollup-binary ophalen. Zie [Native dependencies na Docker/macOS](#native-dependencies-na-dockermacos).
 
 ### Vanuit Docker of een andere machine
 
@@ -56,8 +56,11 @@ npm run preview -- --host 0.0.0.0 --port 4322
 
 ### Private studio lokaal
 
-De studio staat ook lokaal op <http://localhost:4321/studio/>. De versleutelde pagina wordt uit
-`public/studio/index.html` geserveerd; die zit bij de build. Het wachtwoord staat in `.env`.
+De studio staat ook lokaal op <http://localhost:4321/studio/>. De Astro-route leest de
+versleutelde pagina uit `studio-src/studio.lock.html`; die zit bij de build. Het wachtwoord staat in `.env`.
+
+De oude `public/studio/index.html` is vervangen door de Astro-route; laat die oude file niet staan,
+anders krijgt Astro een conflict tussen de publieke file en de route.
 
 Is de versleutelde pagina nog niet aanwezig of heb je de studio-bron aangepast? Genereer hem dan:
 
@@ -65,30 +68,51 @@ Is de versleutelde pagina nog niet aanwezig of heb je de studio-bron aangepast? 
 npm run studio:build
 ```
 
-Dit leest `STUDIO_PASSWORD` uit `.env`. Zonder wachtwoord wordt de bestaande versleutelde versie
-niet overschreven. Zie ook [Besloten studio (`/studio`)](#besloten-studio-studio).
+Dit leest `STUDIO_PASSWORD` uit `.env`. Zonder wachtwoord stopt het script met een fout en blijft
+de bestaande versleutelde versie staan. Zie ook
+[Besloten studio (`/studio`)](#besloten-studio-studio).
 
 ---
 
-## Rollup-binary na Docker/macOS
+## Native dependencies na Docker/macOS
 
-Rollup 4 gebruikt een platform-specifieke native binary. Als je `node_modules` tussen
-Docker (Linux) en macOS deelt, kan `npm run dev` klagen dat bijvoorbeeld
-`@rollup/rollup-darwin-arm64` ontbreekt. Dat is een bekende npm-bug met optionele dependencies.
+Rollup **en esbuild** gebruiken platform-specifieke native binaries. Deel je `node_modules`
+tussen Docker (Linux) en macOS, dan krijg je fouten als:
 
-Het project lost dit zelf op: `scripts/ensure-rollup.mjs` draait bij `npm install`, `npm run dev`
-en `npm run build`, controleert de binary voor jouw OS/architectuur en haalt alleen die package op
-zonder de rest van `node_modules` aan te raken. Je hoeft dus meestal alleen opnieuw `npm run dev`
-te draaien.
+```text
+Cannot find module @rollup/rollup-darwin-arm64
+```
 
-Als het toch misgaat, doe dit **op de machine waar je de dev-server start** (niet in de container):
+of:
+
+```text
+Specifically the "@esbuild/linux-arm64" package is present but this platform
+needs the "@esbuild/darwin-arm64" package instead.
+```
+
+Dat is geen codefout: de map `node_modules` is op het ene platform geïnstalleerd en op het andere
+gebruikt. De oplossing is **opnieuw installeren op de machine waar je de dev-server start**:
+
+```bash
+rm -rf node_modules
+npm install
+npm run dev
+```
+
+Lukt dat niet door de npm-bug met optionele dependencies, verwijder dan ook de lockfile:
 
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-Deel `node_modules` liever niet tussen macOS en Linux/Docker.
+Deel `node_modules` liever niet tussen macOS en Linux/Docker. Zet de map buiten je Dropbox-sync of
+installeer per machine; `.gitignore` houdt hem al uit Git, maar Dropbox kijkt daar niet naar.
+
+`scripts/ensure-rollup.mjs` is een vangnet voor **alleen Rollup**: het draait bij `npm install`,
+`npm run dev`, `npm start` en `npm run build` en haalt de juiste Rollup-binary op zonder de rest
+van `node_modules` aan te raken. Voor esbuild (en sharp/workerd) is een schone install op het
+huidige platform nodig; die heeft meerdere geneste kopieën en is niet betrouwbaar los te patchen.
 
 ---
 
@@ -195,7 +219,7 @@ Nooitgedacht-huisstijl. Hij staat op <https://brouwerijnooitgedacht.nl/studio/> 
 wachtwoord beveiligd.
 
 De studio is **één zelfstandige HTML-pagina** die met AES-256-GCM versleuteld in
-`public/studio/index.html` staat. De browser ontsleutelt hem pas na het juiste wachtwoord
+`studio-src/studio.lock.html` staat. De browser ontsleutelt hem pas na het juiste wachtwoord
 (PBKDF2-SHA256, 310.000 rondes). Er is geen server, geen database en er wordt niets verstuurd.
 Bezoekers die geen wachtwoord hebben zien alleen het lock-scherm; de bron bevat geen leesbare
 ontwerpen.
@@ -219,7 +243,7 @@ Het wachtwoord staat **niet** in de bron of in deze README. Lokaal staat het in 
 (`STUDIO_PASSWORD=...`, gitignored); op Cloudflare zet je het als build-environment-variabele.
 
 ```bash
-npm run studio:build     # versleutelt studio-src/studio.html → public/studio/index.html
+npm run studio:build     # versleutelt studio-src/studio.html → studio-src/studio.lock.html
 npm run studio:plain     # schrijft een onversleutelde testversie naar /tmp
 ```
 
@@ -237,12 +261,13 @@ daarna opnieuw deployen. Het oude wachtwoord werkt daarna niet meer.
 studio-src/
 ├── studio.html          # de editor (bron, met placeholders voor fonts/logo's)
 ├── lock.html            # het wachtwoordscherm
+├── studio.lock.html     # gegenereerde, versleutelde lock-pagina
 ├── logo-black.webp      # breed logo, zwart
 ├── logo-white.webp      # gestapeld logo, wit
 └── logo-black-square.webp
 public/fonts/            # ITC Avant Garde + Montserrat + Caveat (woff2)
-scripts/build-studio.mjs # injecteert assets + versleutelt
-public/studio/index.html # gegenereerde, versleutelde pagina (meecommitten)
+scripts/build-studio.mjs # injecteert assets + versleutelt naar studio-src/studio.lock.html
+src/pages/studio/index.astro # serveert de lock op /studio/
 ```
 
 De studio is `noindex, nofollow`, krijgt `Cache-Control: no-store` via `public/_headers` en staat

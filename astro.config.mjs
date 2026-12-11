@@ -13,7 +13,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // /av is a noindex placeholder, so keep it out of the sitemap
-      filter: (page) => !/\/av\/?$/.test(page),
+      filter: (page) => !/\/(av|studio)\/?$/.test(page),
     }),
   ],
   build: {

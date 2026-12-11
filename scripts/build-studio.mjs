@@ -4,7 +4,7 @@
  *
  * - injects the brand fonts + logos into studio-src/studio.html
  * - encrypts the result with AES-256-GCM (PBKDF2-SHA256, 310k rounds)
- * - writes a self-contained lock screen to public/studio/index.html
+ * - writes a self-contained lock screen to studio-src/studio.lock.html (served by src/pages/studio/index.astro)
  *
  * Usage:
  *   STUDIO_PASSWORD='...' npm run studio:build
@@ -17,8 +17,7 @@ import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'studio-src');
-const OUT_DIR = path.join(ROOT, 'public', 'studio');
-const OUT = path.join(OUT_DIR, 'index.html');
+const OUT = path.join(ROOT, 'studio-src', 'studio.lock.html');
 const ITERATIONS = 310_000;
 
 // --- load .env (tiny, dependency-free) ------------------------------------
@@ -136,7 +135,7 @@ if (lock.includes('__PAYLOAD__')) {
   process.exit(1);
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, lock);
 
 const kb = (n) => `${(n / 1024).toFixed(0)} kB`;
