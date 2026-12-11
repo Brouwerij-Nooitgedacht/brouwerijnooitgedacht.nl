@@ -1,0 +1,54 @@
+; ---------------------------------------------------------------------------
+; brouwerijnooitgedacht.nl — mail records for Soverin
+;
+; Purpose : paste into Cloudflare (DNS -> Import and Export -> Import)
+;           or use as a reference for manual edits.
+; Created : 2026-12-11
+; Note    : Cloudflare's importer only ADDS/updates records. It does NOT delete
+;           anything. Remove the old bHosted records by hand first:
+;
+;             MX   10 mail.brouwerijnooitgedacht.nl
+;             MX   20 mx.bhosted.nl
+;             TXT  "v=spf1 a mx include:spf.bhosted.nl -all"
+;             ...any bHosted DKIM records
+;             ...any A/CNAME record for "mail"
+;
+; TTL 300 = 5 minutes. Keep it low until the migration is confirmed, then raise
+; to 3600 or leave on Cloudflare's "Auto".
+; ---------------------------------------------------------------------------
+
+$TTL 300
+
+; --- Inbound mail: Soverin MX (priority 10 / 20 / 30) ----------------------
+brouwerijnooitgedacht.nl.   300  IN  MX   10  mx.soverin.net.
+brouwerijnooitgedacht.nl.   300  IN  MX   20  mx02.soverin.net.
+brouwerijnooitgedacht.nl.   300  IN  MX   30  mx03.soverin.net.
+
+; --- SPF: authorises Soverin's outbound mail servers -----------------------
+; include:soverin.net currently expands to:
+;   v=spf1 ip4:185.233.34.0/24 ip6:2a10:de80::/32 -all
+; Keep exactly ONE SPF TXT record on the apex.
+brouwerijnooitgedacht.nl.   300  IN  TXT  "v=spf1 include:soverin.net -all"
+
+; --- DKIM: per-domain key, generated in the Soverin panel ------------------
+; UNCOMMENT and replace the value with the "p=" string from Soverin
+; (Domains -> brouwerijnooitgedacht.nl -> DKIM). Copy the whole record,
+; it must start with "v=DKIM1; k=rsa;".
+;
+; soverin._domainkey.brouwerijnooitgedacht.nl.  300  IN  TXT  "v=DKIM1; k=rsa; p=REPLACE_WITH_KEY_FROM_SOVERIN_PANEL"
+
+; --- DMARC: start permissive, tighten after 2-4 weeks of clean reports ------
+; rua address must be a real mailbox or alias (add dmarc@ as an alias in Soverin).
+brouwerijnooitgedacht.nl.   300  IN  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@brouwerijnooitgedacht.nl; adkim=s; aspf=s; pct=100"
+
+; --- Client autodiscovery (Thunderbird / Outlook / iOS / Android) ----------
+; DNS only — never proxy these.
+autoconfig.brouwerijnooitgedacht.nl.    300  IN  CNAME  autoconfig.soverin.net.
+autodiscover.brouwerijnooitgedacht.nl.  300  IN  CNAME  autodiscover.soverin.net.
+
+; ---------------------------------------------------------------------------
+; NOT included on purpose:
+;   - apex A/AAAA records (website, Cloudflare-proxied) — leave untouched
+;   - www records — leave untouched
+;   - TLSA / MTA-STS / DNSSEC — optional hardening, add after cutover
+; ---------------------------------------------------------------------------

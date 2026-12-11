@@ -1,0 +1,89 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  action?: { label: string; href: string };
+  align?: 'left' | 'center';
+  variant?: 'default' | 'ink';
+}
+
+const { eyebrow, title, intro, action, align = 'left', variant = 'default' } = Astro.props;
+---
+
+<div class={`section-head section-head--${align} ${variant === 'ink' ? 'section-head--ink' : ''}`} data-reveal>
+  <div class="section-head__text">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+    {intro && <p class="lead">{intro}</p>}
+  </div>
+  {action && (
+    <a class="arrow-link section-head__action" href={action.href}>{action.label}</a>
+  )}
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .section-head__text {
+    max-width: 720px;
+  }
+
+  .section-head h2 {
+    max-width: 20ch;
+  }
+
+  .section-head .lead {
+    margin-top: var(--space-m);
+  }
+
+  .section-head--center {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .section-head--center .section-head__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-head--center h2 {
+    max-width: 24ch;
+  }
+
+  .section-head--center .lead {
+    text-align: center;
+  }
+
+  .section-head--ink h2 {
+    color: var(--white);
+  }
+
+  .section-head--ink .lead {
+    color: rgba(255, 248, 230, 0.72);
+  }
+
+  .section-head__action {
+    flex-shrink: 0;
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 700px) {
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .section-head--center {
+      align-items: center;
+    }
+  }
+</style>

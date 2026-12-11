@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdcf32">
+<title>Nooitgedacht Studio — besloten</title>
+<style>
+  :root{
+    --ink:#1b1b1b;
+    --cream:#fff8e6;
+    --paper:#fffdf7;
+    --yellow:#fdcf32;
+    --gold:#ddaf4d;
+    --gold-deep:#8a6418;
+    --line:rgba(27,27,27,.16);
+    --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 78% 12%,rgba(221,175,77,.34),transparent 34%),
+      radial-gradient(circle at 12% 88%,rgba(253,207,50,.26),transparent 32%),
+      var(--cream);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .bubbles i{
+    position:absolute;
+    bottom:-12vh;
+    display:block;
+    border-radius:50%;
+    border:1.5px solid rgba(138,100,24,.45);
+    background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),rgba(221,175,77,.16) 58%,rgba(221,175,77,.03));
+    animation:rise linear infinite;
+    opacity:.65;
+  }
+  .bubbles i:nth-child(1){left:6%;width:22px;height:22px;animation-duration:16s;animation-delay:-2s}
+  .bubbles i:nth-child(2){left:16%;width:54px;height:54px;animation-duration:22s;animation-delay:-9s}
+  .bubbles i:nth-child(3){left:31%;width:14px;height:14px;animation-duration:13s;animation-delay:-5s}
+  .bubbles i:nth-child(4){left:48%;width:38px;height:38px;animation-duration:19s;animation-delay:-12s}
+  .bubbles i:nth-child(5){left:64%;width:18px;height:18px;animation-duration:15s;animation-delay:-7s}
+  .bubbles i:nth-child(6){left:78%;width:68px;height:68px;animation-duration:26s;animation-delay:-15s}
+  .bubbles i:nth-child(7){left:89%;width:30px;height:30px;animation-duration:18s;animation-delay:-4s}
+  .bubbles i:nth-child(8){left:56%;width:10px;height:10px;animation-duration:12s;animation-delay:-10s}
+  @keyframes rise{
+    0%{transform:translate3d(0,0,0);opacity:0}
+    12%{opacity:.7}
+    88%{opacity:.5}
+    100%{transform:translate3d(18px,-118vh,0);opacity:0}
+  }
+  .shell{
+    position:relative;
+    z-index:1;
+    flex:1;
+    display:grid;
+    place-items:center;
+    padding:clamp(1.2rem,4vw,3rem) 1.2rem;
+  }
+  .gate{
+    width:min(100%,560px);
+    background:rgba(255,253,247,.94);
+    border:2px solid var(--ink);
+    border-radius:30px;
+    padding:clamp(1.5rem,4vw,2.6rem);
+    box-shadow:14px 16px 0 -4px var(--gold),0 40px 80px -50px rgba(27,27,27,.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .gate::after{
+    content:"";
+    position:absolute;
+    right:-70px;
+    top:-90px;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    border:2px dashed rgba(138,100,24,.3);
+    pointer-events:none;
+  }
+  .logo{display:block;width:min(230px,62%);height:auto;margin-bottom:1.4rem}
+  .eyebrow{
+    display:flex;align-items:center;gap:.55rem;
+    margin:0 0 .55rem;
+    font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+  .eyebrow::before{content:"";width:1.8rem;height:2px;background:currentColor;border-radius:2px}
+  h1{
+    margin:0;
+    font-size:clamp(2rem,5.5vw,2.9rem);
+    line-height:1.02;
+    letter-spacing:-.035em;
+    font-weight:800;
+  }
+  h1 em{font-style:normal;color:var(--gold-deep)}
+  .intro{
+    margin:1rem 0 1.5rem;
+    font-size:.98rem;
+    line-height:1.6;
+    color:#3a352c;
+    max-width:46ch;
+  }
+  form{margin:0}
+  label{
+    display:block;
+    margin-bottom:.45rem;
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+  .row{display:flex;gap:.55rem;flex-wrap:wrap}
+  input[type=password]{
+    flex:1 1 210px;
+    min-width:0;
+    font:inherit;
+    font-size:1rem;
+    padding:.85rem 1rem;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+  }
+  input[type=password]:focus-visible,button:focus-visible,a:focus-visible{
+    outline:3px solid var(--gold-deep);
+    outline-offset:2px;
+  }
+  button{
+    flex:0 0 auto;
+    font:inherit;
+    font-size:.92rem;
+    font-weight:800;
+    padding:.85rem 1.4rem;
+    border-radius:999px;
+    border:2px solid var(--ink);
+    background:var(--yellow);
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s;
+    box-shadow:0 6px 0 -1px rgba(27,27,27,.3);
+  }
+  button:hover{transform:translateY(-2px) rotate(-1deg);background:#ffd84d}
+  button:active{transform:translateY(1px)}
+  button[disabled]{opacity:.65;cursor:progress;transform:none}
+  .error{
+    min-height:1.3em;
+    margin:.6rem 0 0;
+    font-size:.85rem;
+    font-weight:700;
+    color:#a33a24;
+  }
+  .hint{
+    margin:1.2rem 0 0;
+    padding-top:1rem;
+    border-top:1px dashed var(--line);
+    font-size:.8rem;
+    color:#6b665c;
+  }
+  .hint a{color:var(--gold-deep);font-weight:700;text-decoration-thickness:2px;text-underline-offset:2px}
+  .foot{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:.6rem 1.2rem;
+    padding:1.1rem clamp(1.2rem,4vw,3rem) 1.4rem;
+    font-size:.75rem;
+    color:#6b665c;
+  }
+  .foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(107,102,92,.4)}
+  .foot a:hover{color:var(--ink)}
+  .shake{animation:shake .38s ease-in-out}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px) rotate(-.4deg)}
+    40%{transform:translateX(7px) rotate(.4deg)}
+    60%{transform:translateX(-5px)}
+    80%{transform:translateX(4px)}
+  }
+  @media (max-width:520px){
+    .gate{box-shadow:8px 10px 0 -3px var(--gold)}
+    .row{flex-direction:column}
+    button{width:100%}
+    .foot{justify-content:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bubbles i{animation:none;opacity:.35}
+    .shake{animation:none}
+    button{transition:none}
+  }
+</style>
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main class="shell">
+    <section class="gate" id="gate">
+      <img class="logo" src="/images/logo.png" alt="Brouwerij Nooitgedacht" width="1001" height="211">
+      <p class="eyebrow">Besloten studio</p>
+      <h1>Nooitgedacht <em>Studio</em></h1>
+      <p class="intro">
+        Deze ontwerpstudio is alleen voor de brouwers. Voer het wachtwoord in; de pagina wordt
+        lokaal in je browser ontsleuteld. Er wordt niets verstuurd.
+      </p>
+      <form id="unlock-form" method="post" action="" novalidate>
+        <label for="password">Wachtwoord</label>
+        <div class="row">
+          <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+          <button id="unlock" type="submit">Ontgrendel</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <p class="hint">
+        Geen wachtwoord? Vraag het aan de brouwers via
+        <a href="mailto:proost@brouwerijnooitgedacht.nl">proost@brouwerijnooitgedacht.nl</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© Brouwerij Nooitgedacht · Utrecht</span>
+    <a href="/">Terug naar de website</a>
+  </footer>
+
+  <script type="application/json" id="studio-payload">__PAYLOAD__</script>
+  <script>
+    (() => {
+      const form = document.getElementById('unlock-form');
+      const input = document.getElementById('password');
+      const error = document.getElementById('error');
+      const button = document.getElementById('unlock');
+      const gate = document.getElementById('gate');
+      const payload = JSON.parse(document.getElementById('studio-payload').textContent);
+
+      const bytes = (base64) => {
+        const binary = atob(base64);
+        const out = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+        return out;
+      };
+
+      const fail = (message) => {
+        error.textContent = message;
+        gate.classList.remove('shake');
+        void gate.offsetWidth;
+        gate.classList.add('shake');
+        button.disabled = false;
+        button.textContent = 'Ontgrendel';
+        input.focus();
+        input.select();
+      };
+
+      async function unlock(password) {
+        const subtle = window.crypto && window.crypto.subtle;
+        if (!subtle) throw new Error('WebCrypto is niet beschikbaar in deze browser.');
+
+        const material = await subtle.importKey(
+          'raw',
+          new TextEncoder().encode(password.normalize('NFKC')),
+          'PBKDF2',
+          false,
+          ['deriveBits']
+        );
+        const bits = await subtle.deriveBits(
+          {
+            name: 'PBKDF2',
+            hash: payload.kdf.hash,
+            salt: bytes(payload.kdf.salt),
+            iterations: payload.kdf.iterations
+          },
+          material,
+          256
+        );
+        const key = await subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+        const plain = await subtle.decrypt(
+          { name: 'AES-GCM', iv: bytes(payload.cipher.iv), tagLength: 128 },
+          key,
+          bytes(payload.box)
+        );
+        const html = new TextDecoder().decode(plain);
+        document.open();
+        document.write(html);
+        document.close();
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        error.textContent = '';
+        if (!input.value) {
+          fail('Vul eerst het wachtwoord in.');
+          return;
+        }
+        button.disabled = true;
+        button.textContent = 'Ontsleutelen…';
+        unlock(input.value).catch(() => {
+          fail('Onjuist wachtwoord. Probeer het opnieuw.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

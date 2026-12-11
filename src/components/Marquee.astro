@@ -1,0 +1,127 @@
+---
+interface Props {
+  items: string[];
+  speed?: number;
+  variant?: 'gold' | 'ink' | 'cream';
+}
+
+const { items, speed = 38, variant = 'gold' } = Astro.props;
+---
+
+<div
+  class={`marquee marquee--${variant}`}
+  style={`--speed:${speed}s`}
+  role="marquee"
+  aria-label={items.join(' · ')}
+>
+  <div class="marquee__track">
+    {[0, 1].map((copy) => (
+      <div class="marquee__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((item) => (
+          <span class="marquee__item">
+            {item}
+            <span class="marquee__sep" aria-hidden="true"><i></i><i></i><i></i></span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: 0.85rem;
+    border-block: 2px solid var(--ink);
+    position: relative;
+    z-index: 2;
+  }
+
+  .marquee--gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .marquee--ink {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .marquee--cream {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--speed) linear infinite;
+  }
+
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+    font-weight: 800;
+    font-size: clamp(0.82rem, 1.4vw, 1.02rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee__sep {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .marquee__sep i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0.75;
+  }
+
+  .marquee__sep i:nth-child(2) {
+    width: 9px;
+    height: 9px;
+    opacity: 0.95;
+  }
+
+  .marquee__sep i:nth-child(3) {
+    width: 6px;
+    height: 6px;
+    opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .marquee__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .marquee__group {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0.25rem;
+    }
+  }
+</style>

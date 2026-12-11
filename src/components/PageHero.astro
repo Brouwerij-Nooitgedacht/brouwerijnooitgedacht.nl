@@ -1,0 +1,188 @@
+---
+import BubbleField from './BubbleField.svelte';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  variant?: 'cream' | 'ink';
+  image?: string;
+  imageAlt?: string;
+  sticker?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  intro,
+  variant = 'cream',
+  image,
+  imageAlt = '',
+  sticker = 'Proost!',
+} = Astro.props;
+---
+
+<section class={`page-hero page-hero--${variant}`}>
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  <div class="page-hero__bubbles">
+    <BubbleField client:visible density={0.8} variant={variant === 'ink' ? 'dark' : 'light'} speed={0.85} />
+  </div>
+
+  <div class={`wrap page-hero__grid ${image ? 'has-image' : ''}`}>
+    <div class="page-hero__inner">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {intro && <p class="page-hero__intro">{intro}</p>}
+      <div class="page-hero__actions">
+        <slot />
+      </div>
+    </div>
+
+    {image && (
+      <div class="page-hero__media">
+        <div class="page-hero__frame floaty" style="--rot:-2.5deg">
+          <img src={image} alt={imageAlt} width="640" height="800" loading="eager" />
+        </div>
+        {sticker && <span class="page-hero__sticker hand">{sticker}</span>}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(3rem, 6vw, 5rem);
+    background: var(--cream);
+  }
+
+  .page-hero--ink {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .page-hero__glow {
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    right: -180px;
+    top: -220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(221, 175, 77, 0.55), rgba(221, 175, 77, 0) 68%);
+    pointer-events: none;
+  }
+
+  .page-hero--ink .page-hero__glow {
+    background: radial-gradient(circle, rgba(253, 207, 50, 0.28), rgba(253, 207, 50, 0) 68%);
+  }
+
+  .page-hero__bubbles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-hero__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .page-hero__grid.has-image {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .page-hero__inner {
+    max-width: 720px;
+  }
+
+  .page-hero h1 {
+    font-size: var(--step-4);
+    max-width: 16ch;
+  }
+
+  .page-hero__intro {
+    margin: var(--space-m) 0 0;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .page-hero--ink .page-hero__intro {
+    color: rgba(255, 248, 230, 0.78);
+  }
+
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: var(--space-l);
+  }
+
+  .page-hero__actions:empty {
+    display: none;
+  }
+
+  .page-hero__media {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 360px);
+  }
+
+  .page-hero__frame {
+    border: 3px solid var(--ink);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 14px 16px 0 -4px var(--gold);
+    animation-duration: 8s;
+  }
+
+  .page-hero__frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .page-hero__sticker {
+    position: absolute;
+    right: -14px;
+    bottom: -20px;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 1.15rem;
+    line-height: 1.05;
+    text-align: center;
+    text-wrap: balance;
+    padding: 0.5rem;
+    transform: rotate(9deg);
+    box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .page-hero__grid.has-image {
+      grid-template-columns: 1fr;
+    }
+
+    .page-hero__media {
+      justify-self: start;
+      width: min(70%, 320px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .page-hero__media {
+      width: min(100%, 280px);
+    }
+  }
+</style>

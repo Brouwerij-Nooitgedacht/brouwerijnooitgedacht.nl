@@ -1,0 +1,190 @@
+---
+interface Props {
+  project: {
+    titel: string;
+    datum: Date;
+    categorie: string;
+    foto: string;
+    samenvatting: string;
+  };
+  slug: string;
+  detail?: boolean;
+  reverse?: boolean;
+}
+
+const { project, slug, detail = false, reverse = false } = Astro.props;
+
+const date = new Intl.DateTimeFormat('nl-NL', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(project.datum);
+---
+
+{detail ? (
+  <article id={slug} class={`project-detail ${reverse ? 'reverse' : ''}`} data-reveal>
+    <div class="project-detail__media">
+      <img src={project.foto} alt="" width="900" height="700" loading="lazy" />
+      <span class="tag tag--gold project-detail__tag">{project.categorie}</span>
+    </div>
+    <div class="project-detail__body">
+      <time datetime={project.datum.toISOString()}>{date}</time>
+      <h2>{project.titel}</h2>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+) : (
+  <article id={slug} class="project-card card" data-reveal>
+    <a class="project-card__media" href={`/speeltuin#${slug}`} tabindex="-1" aria-hidden="true">
+      <img src={project.foto} alt="" width="600" height="450" loading="lazy" />
+    </a>
+    <div class="project-card__body">
+      <div class="project-card__meta">
+        <span class="tag tag--gold">{project.categorie}</span>
+        <time datetime={project.datum.toISOString()}>{date}</time>
+      </div>
+      <h3>{project.titel}</h3>
+      <p>{project.samenvatting}</p>
+      <a class="arrow-link" href={`/speeltuin#${slug}`}>Lees het verhaal</a>
+    </div>
+  </article>
+)}
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .project-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .project-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .project-card:hover .project-card__media img {
+    transform: scale(1.05) rotate(0.8deg);
+  }
+
+  .project-card__body {
+    padding: clamp(1.2rem, 2.4vw, 1.7rem);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-card__meta time {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .project-card__body h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card__body p {
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+  }
+
+  .project-card__body .arrow-link {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.92rem;
+  }
+
+  .project-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.8rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .project-detail:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .project-detail.reverse .project-detail__media {
+    order: 2;
+  }
+
+  .project-detail__media {
+    position: relative;
+  }
+
+  .project-detail__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    border: 3px solid var(--ink);
+    box-shadow: 12px 14px 0 -3px var(--gold);
+    transform: rotate(-1.2deg);
+  }
+
+  .reverse .project-detail__media img {
+    transform: rotate(1.2deg);
+  }
+
+  .project-detail__tag {
+    position: absolute;
+    top: -0.7rem;
+    left: 1rem;
+    background: var(--yellow);
+    border-color: var(--ink);
+  }
+
+  .project-detail__body time {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-detail__body h2 {
+    font-size: var(--step-2);
+    margin-bottom: 1.1rem;
+  }
+
+  @media (max-width: 820px) {
+    .project-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .project-detail.reverse .project-detail__media {
+      order: 0;
+    }
+  }
+</style>

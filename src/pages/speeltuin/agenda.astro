@@ -1,0 +1,188 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTABand from '../../components/CTABand.astro';
+import { site } from '../../data/site';
+
+const page = await getEntry('paginas', 'agenda');
+if (!page) throw new Error('Agenda-pagina ontbreekt');
+const { Content } = await render(page);
+
+const calendarSrc =
+  'https://calendar.google.com/calendar/embed?height=600&wkst=2&bgcolor=%23FDCF32&ctz=Europe%2FAmsterdam&mode=AGENDA&showTz=0&src=bW9iNHFoOWZhNzJwMGFpN3BzYmtkaGVubGdAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&color=%23DDAA4D';
+---
+
+<BaseLayout title={page.data.titel} description={page.data.beschrijving}>
+  <PageHero
+    eyebrow={page.data.eyebrow}
+    title={page.data.titel}
+    intro={page.data.intro}
+    sticker="Tot dan!"
+  >
+    <a class="btn btn--gold" href="#kalender">Bekijk de kalender</a>
+    <a class="btn btn--ghost" href={`mailto:${site.email}?subject=Lid worden`}>Word lid</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap agenda__grid">
+      <div class="agenda__text">
+        <div class="prose" data-reveal>
+          <Content />
+        </div>
+
+        <div class="agenda__card" data-reveal>
+          <p class="agenda__card-title hand">Zo werkt het</p>
+          <ol class="agenda__steps">
+            <li>Je bent lid van de brouwerij.</li>
+            <li>Je ziet een activiteit in de agenda die je leuk lijkt.</li>
+            <li>Je laat het weten via Signal — en je bent welkom.</li>
+          </ol>
+          <p class="agenda__card-note">
+            Nog geen lid? Mail <a href={`mailto:${site.email}`}>{site.email}</a> en we sturen je
+            de mogelijkheden.
+          </p>
+        </div>
+      </div>
+
+      <div class="agenda__calendar" id="kalender" data-reveal style="--reveal-delay:.1s">
+        <div class="agenda__calendar-head">
+          <span class="tag tag--gold">Agenda</span>
+          <span class="hand">Altijd iets te doen</span>
+        </div>
+        <div class="agenda__iframe">
+          <iframe
+            src={calendarSrc}
+            title="Agenda van Brouwerij Nooitgedacht"
+            width="100%"
+            height="600"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="agenda__calendar-foot">
+          De agenda wordt bijgewerkt door de brouwers. Activiteiten zijn toegankelijk voor leden.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Meedoen met de volgende sessie?"
+    text="Brouwen, proeven of gewoon gezellig aanschuiven: als lid ben je overal welkom."
+    primary={{ label: 'Word lid', href: `mailto:${site.email}?subject=Lid%20worden` }}
+    secondary={{ label: 'Mail ons', href: `mailto:${site.email}` }}
+  />
+</BaseLayout>
+
+<style>
+  .agenda__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .agenda__card {
+    margin-top: 2rem;
+    background: var(--cream);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 1.5rem;
+  }
+
+  .agenda__card-title {
+    font-size: 1.7rem;
+    color: var(--gold-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .agenda__steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+
+  .agenda__steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.94rem;
+  }
+
+  .agenda__steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .agenda__card-note {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .agenda__calendar {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    padding: 0.9rem;
+    box-shadow: 12px 14px 0 -4px var(--gold);
+  }
+
+  .agenda__calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0.4rem 0.8rem;
+  }
+
+  .agenda__calendar-head .hand {
+    font-size: 1.35rem;
+    color: var(--gold-deep);
+  }
+
+  .agenda__iframe {
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .agenda__iframe iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 0;
+  }
+
+  .agenda__calendar-foot {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 0.8rem 0 0.2rem;
+    padding-inline: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .agenda__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .agenda__calendar {
+      box-shadow: 8px 10px 0 -4px var(--gold);
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import Nav from '../components/Nav.svelte';
+import { nav, cta } from '../data/site';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wrap header__inner">
+    <a class="brand" href="/" aria-label="Brouwerij Nooitgedacht — naar de homepage">
+      <img
+        src="/images/logo.png"
+        alt="Brouwerij Nooitgedacht"
+        width="1001"
+        height="211"
+        class="brand__logo"
+      />
+    </a>
+
+    <Nav client:load items={nav} current={current} cta={cta} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 253, 247, 0.97);
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .header__inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    padding-block: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .brand__logo {
+    width: auto;
+    height: 40px;
+    transition: transform 0.4s var(--ease-bounce);
+  }
+
+  .brand:hover .brand__logo {
+    transform: rotate(-1.6deg) scale(1.03);
+  }
+
+  @media (max-width: 520px) {
+    .brand__logo {
+      height: 32px;
+    }
+  }
+</style>

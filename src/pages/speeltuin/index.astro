@@ -1,0 +1,149 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { site } from '../../data/site';
+
+const page = await getEntry('paginas', 'speeltuin');
+if (!page) throw new Error('Speeltuin-pagina ontbreekt');
+const { Content } = await render(page);
+
+const projecten = (await getCollection('projecten')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const metBody = await Promise.all(
+  projecten.map(async (project) => ({
+    ...project,
+    Body: (await render(project)).Content,
+  }))
+);
+---
+
+<BaseLayout title={page.data.titel} description={page.data.beschrijving}>
+  <PageHero
+    eyebrow={page.data.eyebrow}
+    title={page.data.titel}
+    intro={page.data.intro}
+    image="/images/projecten/fustlamp.webp"
+    imageAlt="Een lamp gemaakt van een gerecycled fust"
+    sticker="Speel mee!"
+  >
+    <a class="btn btn--gold" href="#projecten">Bekijk de projecten</a>
+    <a class="btn btn--ghost" href={`mailto:${site.email}?subject=Idee voor de speeltuin`}>
+      Dien een plan in
+    </a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap speeltuin-intro">
+      <div class="prose" data-reveal>
+        <Content />
+      </div>
+      <div class="speeltuin-intro__quote" data-reveal style="--reveal-delay:.1s">
+        <p class="hand">“Soms voeren we een snood plan uit. Meestal komt er bier uit.”</p>
+        <span>— Het kernteam</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="projecten">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Projecten</p>
+          <h2>Wat er allemaal borrelt</h2>
+        </div>
+        <p class="section-head__aside">
+          Iedereen kan een plan indienen. Van een bier voor een festival tot een kroonluchter
+          van een leeg fust.
+        </p>
+      </div>
+
+      <div class="projecten">
+        {metBody.map((project, index) => {
+          const Body = project.Body;
+          return (
+            <ProjectCard
+              project={project.data}
+              slug={project.id}
+              detail
+              reverse={index % 2 === 1}
+            >
+              <Body />
+            </ProjectCard>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Jouw idee in de speeltuin?"
+    text="Heb je een plan dat eigenlijk te leuk is om te laten liggen? Mail het ons. We denken graag mee, en brouwen misschien wel mee."
+    primary={{ label: 'Stuur je idee', href: `mailto:${site.email}?subject=Idee voor de speeltuin` }}
+    secondary={{ label: 'Word lid', href: '/contact' }}
+    image="/images/projecten/fustlamp.webp"
+  />
+</BaseLayout>
+
+<style>
+  .speeltuin-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .speeltuin-intro__quote {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    padding: 1.6rem;
+    transform: rotate(1.5deg);
+    box-shadow: 10px 12px 0 -4px var(--gold);
+  }
+
+  .speeltuin-intro__quote p {
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .speeltuin-intro__quote span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-head h2 {
+    font-size: var(--step-3);
+  }
+
+  .section-head__aside {
+    max-width: 34ch;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .speeltuin-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

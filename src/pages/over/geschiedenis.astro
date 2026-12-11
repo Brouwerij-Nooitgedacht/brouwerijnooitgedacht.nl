@@ -1,0 +1,247 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTABand from '../../components/CTABand.astro';
+
+const page = await getEntry('paginas', 'geschiedenis');
+if (!page) throw new Error('Geschiedenis-pagina ontbreekt');
+const { Content } = await render(page);
+
+const items = await Promise.all(
+  (await getCollection('tijdlijn'))
+    .sort((a, b) => a.data.volgorde - b.data.volgorde)
+    .map(async (item) => ({
+      ...item,
+      Body: (await render(item)).Content,
+    }))
+);
+---
+
+<BaseLayout title={page.data.titel} description={page.data.beschrijving}>
+  <PageHero
+    eyebrow={page.data.eyebrow}
+    title={page.data.titel}
+    intro={page.data.intro}
+    image="/images/geschiedenis/jaar2.webp"
+    imageAlt="De brouwers bij een grote batch"
+    sticker="Nooit gedacht"
+  >
+    <a class="btn btn--gold" href="#tijdlijn">Naar de tijdlijn</a>
+    <a class="btn btn--ghost" href="/over/brouwers">Ontmoet de brouwers</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="prose geschiedenis__intro" data-reveal>
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="tijdlijn">
+    <div class="wrap">
+      <div class="timeline">
+        {items.map((item) => {
+          const Body = item.Body;
+          return (
+            <article class="tl" id={`jaar-${item.data.jaar}`} data-reveal>
+              <div class="tl__year">
+                <span class="tl__year-label">Jaar</span>
+                <span class="tl__year-number">{item.data.jaar}</span>
+              </div>
+
+              <div class="tl__card">
+                <div class={`tl__inner ${item.data.foto ? 'has-photo' : ''}`}>
+                  <div class="tl__text">
+                    <h2>{item.data.titel}</h2>
+                    <div class="prose">
+                      <Body />
+                    </div>
+                  </div>
+
+                  {item.data.foto && (
+                    <figure class="tl__media">
+                      <img
+                        src={item.data.foto}
+                        alt={`Brouwerij Nooitgedacht in jaar ${item.data.jaar}`}
+                        width="900"
+                        height="700"
+                        loading="lazy"
+                      />
+                      <span class="tl__tape" aria-hidden="true"></span>
+                    </figure>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    title="Jaar 6 begint bij jou"
+    text="Het volgende hoofdstuk schrijven we samen. Met een nieuw recept, een wild plan of gewoon een goed gesprek aan de bar."
+    primary={{ label: 'Word lid', href: '/contact' }}
+    secondary={{ label: 'Stuur een idee', href: 'mailto:proost@brouwerijnooitgedacht.nl?subject=Idee%20voor%20jaar%206' }}
+  />
+</BaseLayout>
+
+<style>
+  .geschiedenis__intro {
+    max-width: 58ch;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 179px;
+    top: 20px;
+    bottom: 20px;
+    border-left: 2px dashed var(--gold-deep);
+    opacity: 0.55;
+  }
+
+  .tl {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-bottom: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .tl:last-child {
+    padding-bottom: 0;
+  }
+
+  .tl__year {
+    position: relative;
+    text-align: right;
+    padding-top: 0.4rem;
+  }
+
+  .tl__year::after {
+    content: '';
+    position: absolute;
+    right: -38px;
+    top: 1.2rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    z-index: 2;
+  }
+
+  .tl__year-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .tl__year-number {
+    display: block;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--gold-deep);
+  }
+
+  .tl__card {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .tl__inner.has-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.2rem, 3vw, 2rem);
+    align-items: start;
+  }
+
+  .tl__text h2 {
+    font-size: var(--step-2);
+    margin-bottom: 0.8rem;
+  }
+
+  .tl__text .prose {
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+  }
+
+  .tl__media {
+    position: relative;
+    margin: 0;
+    transform: rotate(1.6deg);
+  }
+
+  .tl__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    border: 2px solid var(--ink);
+    box-shadow: 8px 10px 0 -3px var(--gold);
+  }
+
+  .tl__tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 74px;
+    height: 22px;
+    background: rgba(253, 207, 50, 0.85);
+    transform: translateX(-50%) rotate(-4deg);
+    border-left: 1px dashed rgba(27, 27, 27, 0.25);
+    border-right: 1px dashed rgba(27, 27, 27, 0.25);
+  }
+
+  @media (max-width: 800px) {
+    .timeline::before {
+      left: 20px;
+    }
+
+    .tl {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      padding-left: 46px;
+    }
+
+    .tl__year {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-align: left;
+    }
+
+    .tl__year::after {
+      right: auto;
+      left: -35px;
+      top: 0.7rem;
+    }
+
+    .tl__inner.has-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .tl__media {
+      order: -1;
+      transform: rotate(-1.4deg);
+    }
+  }
+</style>

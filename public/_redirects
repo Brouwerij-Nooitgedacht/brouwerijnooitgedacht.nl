@@ -1,0 +1,13 @@
+# Oude WordPress/WooCommerce-URL's naar de nieuwe structuur
+/winkel                /bieren                  301
+/winkel/*              /bieren                  301
+/winkelwagen           /bieren                  301
+/afrekenen             /bieren                  301
+/mijn-account          /bieren                  301
+/product-categorie/*   /bieren                  301
+
+/tinkerbock-ontwikkelen-en-brouwen  /speeltuin#tinkerbock   301
+/fustlampen                         /speeltuin#fustlampen   301
+/advocaat-maken                     /speeltuin#advocaat     301
+
+/privacybeleid         /av                      301

@@ -1,0 +1,140 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BrouwerCard from '../../components/BrouwerCard.astro';
+import Marquee from '../../components/Marquee.astro';
+import CTABand from '../../components/CTABand.astro';
+
+const brouwers = await Promise.all(
+  (await getCollection('brouwers'))
+    .sort((a, b) => a.data.volgorde - b.data.volgorde)
+    .map(async (brouwer) => ({
+      ...brouwer,
+      Body: (await render(brouwer)).Content,
+    }))
+);
+---
+
+<BaseLayout
+  title="De brouwers"
+  description="Maak kennis met de brouwers van Brouwerij Nooitgedacht: Kees, Chantal, Joost, Lonneke, Martijn en Jeroen."
+>
+  <PageHero
+    eyebrow="De mensen achter de ketel"
+    title="De brouwers"
+    intro="Met z'n vijven brouwen we, proeven we en bedenken we plannen die soms net iets te leuk zijn om te laten liggen."
+    image="/images/geschiedenis/jaar5.webp"
+    imageAlt="De brouwers van Brouwerij Nooitgedacht"
+    sticker="Proost!"
+  >
+    <a class="btn btn--gold" href="/contact">Word lid</a>
+    <a class="btn btn--ghost" href="/over/geschiedenis">Ons verhaal</a>
+  </PageHero>
+
+  <Marquee
+    items={['Kees · Voorzitter', 'Chantal · Oud Voorzitter', 'Joost · Penningmeester', 'Lonneke · Chef Flessenpost', 'Martijn · Secretaris', 'Jeroen · Anti-bestuurder']}
+    variant="cream"
+    speed={46}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="brouwers__intro" data-reveal>
+        <p class="hand">Zes mensen, één missie: lekkere biertjes en een hoop plezier.</p>
+      </div>
+
+      <div class="brouwers__grid">
+        {brouwers.map((brouwer, index) => {
+          const Body = brouwer.Body;
+          return (
+            <BrouwerCard brouwer={brouwer.data} index={index}>
+              <Body />
+            </BrouwerCard>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="vacature" data-reveal>
+        <div>
+          <p class="eyebrow">Meedoen</p>
+          <h2>Er is altijd plek voor een extra paar handen</h2>
+          <p>
+            Je hoeft geen brouwmeester te zijn. Nieuwsgierigheid, een goed humeur en zin om mee
+            te denken zijn genoeg. Van flessen spoelen tot een eigen project in de speeltuin:
+            alles is bespreekbaar.
+          </p>
+        </div>
+        <a class="btn btn--gold" href="/contact">Kom kennismaken</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>
+
+<style>
+  .brouwers__intro {
+    text-align: center;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .brouwers__intro p {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    max-width: 30ch;
+    margin-inline: auto;
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+
+  .brouwers__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.2rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .vacature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    padding: clamp(1.6rem, 3.5vw, 2.6rem);
+    box-shadow: 10px 12px 0 -4px var(--ink);
+  }
+
+  .vacature h2 {
+    font-size: var(--step-2);
+    max-width: 22ch;
+    margin-bottom: 0.6rem;
+  }
+
+  .vacature p {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 0.96rem;
+  }
+
+  @media (max-width: 980px) {
+    .brouwers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .brouwers__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vacature {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

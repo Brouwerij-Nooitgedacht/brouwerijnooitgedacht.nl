@@ -1,0 +1,44 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const page = await getEntry('paginas', 'av');
+if (!page) throw new Error('AV-pagina ontbreekt');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.titel} description={page.data.beschrijving} noindex>
+  <PageHero
+    eyebrow={page.data.eyebrow}
+    title={page.data.titel}
+    intro={page.data.intro}
+    sticker="Let op!"
+  />
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="prose" data-reveal>
+        <Content />
+      </div>
+      <p class="av__contact" data-reveal>
+        Vragen? Mail <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .av__contact {
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px dashed var(--line-strong);
+    font-size: 0.95rem;
+  }
+
+  .av__contact a {
+    font-weight: 700;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+  }
+</style>
