@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://brouwerijnooitgedacht.nl',
+  site: process.env.SITE_URL || 'https://brouwerijnooitgedacht.nl',
   output: 'static',
   integrations: [
     svelte(),

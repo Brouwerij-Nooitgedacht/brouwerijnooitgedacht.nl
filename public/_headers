@@ -1,3 +1,8 @@
+# Staging Worker on the nieuw subdomain: keep it out of search results.
+# Remove this block when the Worker is attached to the production hostname.
+https://nieuw.brouwerijnooitgedacht.nl/*
+  X-Robots-Tag: noindex, nofollow
+
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN

@@ -1,5 +1,11 @@
 # Deploying on Cloudflare — what we need to set up
 
+> **Current status (2026-12-11):** the repo is set up for a **Worker** on
+> `nieuw.brouwerijnooitgedacht.nl` via `cloudflare.config.ts` and the `cf` CLI. See
+> [`cloudflare-worker-subdomain.md`](cloudflare-worker-subdomain.md). This document is the later
+> **Pages/apex cutover** plan; if the Worker also serves the apex, adapt the phases below. The old
+> `wrangler.toml` has been removed; for the Pages route use the dashboard or add a Wrangler config.
+
 **Goal:** serve `brouwerijnooitgedacht.nl` as a static site from **Cloudflare Pages**, replacing the
 current WordPress origin at bHosted — without touching the mail records.
 
@@ -100,20 +106,20 @@ Nothing in the build requires secrets. There is **no** `.env` to configure.
 
 Notes:
 
-- `wrangler.toml` already declares `pages_build_output_dir = "./dist"`, so `npm run deploy`
-  (direct upload) works too — but Git integration gives previews and auto-deploy on push, which is
-  what we want for a content site.
+- For the Pages route, add a Wrangler config with `pages_build_output_dir = "./dist"` (the repo
+  currently uses `cloudflare.config.ts` for the Worker). Git integration gives previews and
+  auto-deploy on push, which is what we want for a content site.
 - Do **not** add `astro check` to the build command unless you want a red build on type errors;
   it's currently clean, but it roughly doubles build time. Keep it in CI/local instead.
 - First build runs automatically. You get `https://<project>.pages.dev` — the project name in
-  `wrangler.toml` is `brouwerij-nooitgedacht`.
+  the Pages project is `brouwerij-nooitgedacht`.
 
 ### Alternative: direct upload from a laptop
 
 ```bash
 npx wrangler login                 # once
 npx wrangler pages project create brouwerij-nooitgedacht --production-branch main   # once
-npm run deploy                     # build + upload dist/
+npx wrangler pages deploy dist      # build + upload dist/
 ```
 
 Fine for a one-off, but every deploy then comes from someone's machine — prefer Git.
@@ -273,7 +279,7 @@ site has been stable for a while.
 |---|---|
 | Deploy a change | Push to `main` → automatic build + deploy (~1 min) |
 | Preview a branch | Push any other branch → unique preview URL on the PR |
-| Manual deploy | `npm run deploy` (uses `wrangler.toml`, uploads `dist/`) |
+| Manual deploy (Pages) | `npx wrangler pages deploy dist` |
 | Force a rebuild | Dashboard → Deployments → **Retry build** |
 | Purge cache | Rarely needed (hashed `/_astro/*` filenames + HTML revalidate). Caching → Purge if you must. |
 | Add a redirect | Edit `public/_redirects` (301s) — needs a deploy, keep old WooCommerce rules |

@@ -9,13 +9,15 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "npm run build && wrangler pages deploy dist",
+    "deploy": "npm run build && cf deploy ./dist",
     "studio:build": "node scripts/build-studio.mjs",
     "studio:plain": "node scripts/build-studio.mjs --plain",
     "prebuild": "node scripts/ensure-rollup.mjs && node scripts/build-studio.mjs --optional",
     "postinstall": "node scripts/ensure-rollup.mjs --soft",
     "predev": "node scripts/ensure-rollup.mjs",
-    "prestart": "node scripts/ensure-rollup.mjs"
+    "prestart": "node scripts/ensure-rollup.mjs",
+    "deploy:staging": "SITE_URL=https://nieuw.brouwerijnooitgedacht.nl npm run build && cf deploy ./dist",
+    "deploy:dry": "cf deploy ./dist --dry-run"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.6",
@@ -28,8 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.8.3",
-    "wrangler": "^4.20.0"
+    "typescript": "^5.8.3"
   },
   "engines": {
     "node": ">=20"

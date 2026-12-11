@@ -1,0 +1,14 @@
+{
+  "name": "brouwerij-nooitgedacht-web",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "nieuw.brouwerijnooitgedacht.nl",
+      "custom_domain": true
+    }
+  ]
+}

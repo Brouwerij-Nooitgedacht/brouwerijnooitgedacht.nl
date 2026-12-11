@@ -6,7 +6,7 @@ export const site = {
   email: 'proost@brouwerijnooitgedacht.nl',
   city: 'Utrecht',
   since: 2017,
-  url: 'https://brouwerijnooitgedacht.nl',
+  url: process.env.SITE_URL || 'https://brouwerijnooitgedacht.nl',
 };
 
 export const nav = [

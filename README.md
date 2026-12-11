@@ -302,54 +302,109 @@ toegevoegd; de bierdata staat al als gestructureerde content klaar.
 
 ---
 
-## Deployen op Cloudflare
+## Deployen op Cloudflare (Worker + subdomain)
 
-De build is 100% statisch. Cloudflare Pages is de eenvoudigste route.
+De nieuwe site draait als **statische assets op een Cloudflare Worker** op
+`nieuw.brouwerijnooitgedacht.nl`. De config staat in `cloudflare.config.ts`; de CLI is
+[`cf`](https://developers.cloudflare.com/cf/). Uitgebreide stappen:
+[`docs/cloudflare-worker-subdomain.md`](docs/cloudflare-worker-subdomain.md).
 
-> Volledige stap-voor-stap, inclusief DNS-cutover, zone-instellingen, verificatiecommando's en
-> rollback: [`docs/cloudflare-deploy.md`](docs/cloudflare-deploy.md).
-> Werkafspraken voor ontwikkelaars en agents: [`AGENTS.md`](AGENTS.md).
-
-### Optie A — via de Cloudflare-dashboard (aanbevolen)
-
-1. Push deze repo naar GitHub/GitLab.
-2. Maak in Cloudflare een **Pages**-project en koppel de repo.
-3. Build command: `npm run build` — Output directory: `dist`.
-4. Node-versie: 20 of hoger.
-5. Klaar. Elke push naar `main` deployt automatisch.
-
-### Optie B — vanaf je laptop met Wrangler
+### Eenmalig
 
 ```bash
-npx wrangler login
-npm run deploy
+npm i -g cf
+cf auth whoami
+cf auth login        # alleen als whoami niet ingelogd is
+cf dns records list -z brouwerijnooitgedacht.nl
 ```
 
-`wrangler.toml` staat al klaar met `pages_build_output_dir = "./dist"`. De eerste keer vraagt
-Wrangler om een projectnaam; daarna kun je `npm run deploy` blijven gebruiken.
+Verwijder een bestaande `nieuw`-DNS-record voordat je deployt; de Custom Domain maakt hem zelf aan.
+
+### Builden en deployen
+
+```bash
+SITE_URL=https://nieuw.brouwerijnooitgedacht.nl npm run build
+cf deploy ./dist --dry-run
+cf deploy ./dist
+```
+
+Gebruik altijd `cf deploy ./dist` (met directory). `cf deploy` zonder directory probeert een
+volledige projectbuild en verwacht een Cloudflare Build Output; deze statische Astro-build levert
+die niet. Bij een fout over `.cloudflare/output/v0/config.json`: `rm -rf .cloudflare` en opnieuw
+proberen, of werk `cf` bij met `npm i -g cf@latest`.
+
+Of in één keer:
+
+```bash
+npm run deploy:staging
+```
+
+De eerste deploy maakt de Worker `brouwerij-nooitgedacht-web`, uploadt `dist/`, koppelt
+`nieuw.brouwerijnooitgedacht.nl` en vraagt het certificaat aan. Dat kan een paar minuten duren.
+
+### Als `cf` de directory niet accepteert
+
+Sommige `cf`-versies geven `Unknown command: ./dist`. Gebruik dan de Wrangler-fallback met
+[`wrangler.worker.jsonc`](wrangler.worker.jsonc):
+
+```bash
+SITE_URL=https://nieuw.brouwerijnooitgedacht.nl npm run build
+npx wrangler@latest deploy --config wrangler.worker.jsonc
+```
+
+Dit maakt dezelfde Worker en Custom Domain aan en gebruikt dezelfde `dist/`. Kies één CLI per
+Worker; `cf` en Wrangler niet door elkaar gebruiken voor dezelfde naam.
+
+### Verifiëren
+
+```bash
+curl -sI https://nieuw.brouwerijnooitgedacht.nl/ | head
+curl -sI https://nieuw.brouwerijnooitgedacht.nl/studio/ | head
+curl -sI https://nieuw.brouwerijnooitgedacht.nl/winkel | head
+```
+
+Verwacht: `/` → 200, `/studio/` → 200 met `no-store`, `/winkel` → 301 naar `/bieren`. De staging-host
+krijgt `X-Robots-Tag: noindex` via `public/_headers`.
+
+### Automatisch via GitHub Actions
+
+De workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deployt alleen vanaf
+`main`. Voeg deze repository-secrets toe:
+
+- `CLOUDFLARE_API_TOKEN` — Workers Scripts:Edit + Workers Routes:Edit (zone) + Zone:Read
+- `CLOUDFLARE_ACCOUNT_ID` — je account-ID
+- `STUDIO_PASSWORD` — optioneel; alleen als CI de studio opnieuw moet versleutelen
+
+Commit `cloudflare.config.ts` en (als je geen `STUDIO_PASSWORD`-secret gebruikt)
+`studio-src/studio.lock.html`; anders mist de build de config of de studio-lock. Zie
+[`docs/cloudflare-worker-subdomain.md`](docs/cloudflare-worker-subdomain.md) voor de volledige
+runbook.
+
+### Als de Custom Domain niet automatisch koppelt
+
+Ga naar **Workers & Pages → `brouwerij-nooitgedacht-web` → Settings → Domains & Routes → Add →
+Custom Domain** en voeg `nieuw.brouwerijnooitgedacht.nl` toe. Controleer zone- en DNS-rechten en
+verwijder een eventuele oude `nieuw`-record.
 
 ### Wat er al geregeld is
 
-- `public/_headers` — beveiligingsheaders en caching (hashed assets één jaar, afbeeldingen 30 dagen)
-- `public/_redirects` — 301's van oude WordPress/WooCommerce-URL's naar de nieuwe pagina's
+- `cloudflare.config.ts` — Worker-naam, assets-only, `404-page`, Custom Domain
+- `public/_headers` — beveiligingsheaders, caching, staging-noindex en studio-`no-store`
+- `public/_redirects` — 301's van oude WordPress/WooCommerce-URL's
 - `@astrojs/sitemap` — `sitemap-index.xml` bij de build
-- `public/robots.txt` — verwijst naar de sitemap
-- favicon, apple-touch-icon en webmanifest
+- `public/robots.txt`, favicon, apple-touch-icon en webmanifest
 - canonical-URL's, Open Graph en Twitter-kaarten
-- `404.html` die Cloudflare Pages automatisch gebruikt
+- `404.html` via `notFoundHandling = "404-page"`
 
-> Let op: de redirects gaan uit van het definitieve domein `brouwerijnooitgedacht.nl`. Pas
-> `site` in `astro.config.mjs` aan als je eerst op een staging-domein deploys.
+De redirects en `site`-URL gaan uit van het domein waarop je bouwt. Gebruik voor staging
+`SITE_URL=https://nieuw.brouwerijnooitgedacht.nl`; voor de productie-apex zonder `SITE_URL` bouwen.
 
-### DNS en e-mail
+### Later naar de apex
 
-De domein- en e-mailmigratie staan apart beschreven in
-[`docs/email-migration.md`](docs/email-migration.md). DNS-notities staan in `docs/dns/`.
-
-> ⚠️ De apex-zone bevat zowel website- als mailrecords. Bij een deploy alleen de A/CNAME-records
-> aanpassen — nooit MX, SPF, DKIM of DMARC.
-
----
+De huidige staging is een Worker op `nieuw.`. De latere apex-cutover staat in
+[`docs/cloudflare-deploy.md`](docs/cloudflare-deploy.md); dat plan gaat uit van Cloudflare Pages en
+moet worden aangepast als de Worker ook de apex gaat bedienen. Raak MX, SPF, DKIM en DMARC nooit
+aan bij een website-cutover.
 
 ## Ontwerpkeuzes
 
@@ -378,4 +433,6 @@ De domein- en e-mailmigratie staan apart beschreven in
 | `npm run check` | Astro/TypeScript-controle (0 fouten op dit moment) |
 | `npm run studio:build` | studio versleutelen met `STUDIO_PASSWORD` |
 | `npm run studio:plain` | onversleutelde testversie in `/tmp` |
-| `npm run deploy`| build + `wrangler pages deploy dist`           |
+| `npm run deploy` | build + `cf deploy ./dist` |
+| `npm run deploy:staging` | build voor `nieuw.` + `cf deploy ./dist` |
+| `npm run deploy:dry` | `cf deploy ./dist --dry-run` |

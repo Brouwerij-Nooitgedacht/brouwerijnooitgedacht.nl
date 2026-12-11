@@ -8,7 +8,7 @@ server-side code, no cookies, no tracking.
 
 - Stack: **Astro 5** (static output) + **Svelte 5** islands + Markdown content collections
 - Language: **all user-facing copy is Dutch (`nl-NL`)**, informal tone (*je/jij*, "Proost!")
-- Hosting: **Cloudflare Pages** (via Wrangler or Git integration)
+- Hosting: **Cloudflare Worker** with static assets on `nieuw.brouwerijnooitgedacht.nl` (via `cloudflare.config.ts` and the `cf` CLI). A later apex/Pages plan lives in `docs/cloudflare-deploy.md`.
 - Full project narrative: [`README.md`](README.md) (in Dutch). Ops/DNS notes: [`docs/`](docs/).
 
 ---
@@ -21,7 +21,8 @@ npm run dev        # dev server on http://localhost:4321
 npm run build      # static output in ./dist
 npm run preview    # serve ./dist locally
 npm run check      # astro check + TypeScript — THE gate, must stay clean
-npm run deploy     # build + wrangler pages deploy dist
+npm run deploy     # build + cf deploy ./dist
+npm run deploy:staging # staging build for nieuw. + cf deploy ./dist
 ```
 
 Node **>= 20** (`engines` in package.json).
@@ -30,7 +31,7 @@ Node **>= 20** (`engines` in package.json).
 Vitest or Playwright unless explicitly asked — `astro check` is the only automated gate. Do not
 reformat files you didn't otherwise touch.
 
-Current baseline (verified 2026-12-11): `npm run check` → **0 errors, 0 warnings, 0 hints (25 files)**.
+Current baseline (verified 2026-12-11): `npm run check` → **0 errors, 0 warnings, 0 hints (29 files)**.
 Keep it there.
 
 ---
@@ -108,13 +109,13 @@ Keep it there.
 
 ## Things that will bite you
 
-1. **`public/_headers` and `public/_redirects` are Cloudflare Pages-specific.** They must stay in
-   `public/` with the leading underscore or they are silently ignored. Redirects are 301s from old
-   WooCommerce URLs (`/winkel`, `/winkelwagen`, `/product-categorie/*`, …) — do not delete them
-   lightly; they carry existing search rankings.
+1. **`public/_headers` and `public/_redirects` are Cloudflare edge config.** They work on both
+   Pages and Workers static assets, but must stay in `public/` with the leading underscore or they
+   are silently ignored. Redirects are 301s from old WooCommerce URLs (`/winkel`, `/winkelwagen`,
+   `/product-categorie/*`, …) — do not delete them lightly; they carry existing search rankings.
 2. **`site` in `astro.config.mjs` is load-bearing.** Canonical URLs, OG images, sitemap and the
-   `_redirects` targets all assume `https://brouwerijnooitgedacht.nl`. Changing it for a staging
-   deploy means changing canonicals too.
+   `_redirects` targets follow it. The default is `https://brouwerijnooitgedacht.nl`; for the
+   staging Worker build use `SITE_URL=https://nieuw.brouwerijnooitgedacht.nl`.
 3. **Missing content throws at build time.** Pages do `const page = await getEntry('paginas', 'x')`
    followed by `if (!page) throw new Error(...)`. A renamed/missing Markdown file is a hard build
    failure, not a 404.

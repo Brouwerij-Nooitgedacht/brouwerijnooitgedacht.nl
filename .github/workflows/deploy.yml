@@ -1,0 +1,59 @@
+name: Deploy staging Worker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging-worker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      SITE_URL: https://nieuw.brouwerijnooitgedacht.nl
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+        env:
+          # Optional: set this secret if you want CI to regenerate the
+          # encrypted studio instead of using the committed lock file.
+          STUDIO_PASSWORD: ${{ secrets.STUDIO_PASSWORD }}
+
+      - name: Install Cloudflare CLI
+        run: npm install --global cf@1.1.0
+
+      - name: Verify Cloudflare credentials
+        run: cf auth whoami
+
+      - name: Validate Worker deployment
+        run: cf deploy ./dist --dry-run
+
+      - name: Deploy
+        run: cf deploy ./dist
