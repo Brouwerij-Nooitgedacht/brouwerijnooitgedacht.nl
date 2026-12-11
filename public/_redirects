@@ -14,3 +14,12 @@
 /advocaat-maken                     /speeltuin#advocaat     301
 
 /privacybeleid         /av                      301
+
+# Over-pagina's en speeltuin-subpagina's zijn opgegaan in home en /speeltuin (dec 2026)
+/over                  /                        301
+/over/                 /                        301
+/over/*                /                        301
+/speeltuin/agenda      /speeltuin#agenda        301
+/speeltuin/agenda/     /speeltuin#agenda        301
+/speeltuin/gerechten   /speeltuin#gerechten     301
+/speeltuin/gerechten/  /speeltuin#gerechten     301

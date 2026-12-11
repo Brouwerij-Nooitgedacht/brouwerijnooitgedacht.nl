@@ -1,30 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BubbleField from '../components/BubbleField.svelte';
-import ProostButton from '../components/ProostButton.svelte';
 ---
 
 <BaseLayout title="Pagina niet gevonden" description="Deze pagina bestaat niet (of is opgedronken)." noindex>
-  <section class="notfound">
+  <section class="notfound on-ink" data-hero>
     <div class="notfound__bubbles">
-      <BubbleField client:load density={1.2} variant="dark" />
+      <BubbleField client:load density={1} variant="dark" />
     </div>
-    <div class="notfound__glow" aria-hidden="true"></div>
 
     <div class="wrap notfound__inner">
-      <p class="eyebrow">Foutje</p>
-      <p class="notfound__code" aria-hidden="true">404</p>
-      <h1>Deze pagina is nooit gedacht.</h1>
-      <p class="notfound__lead">
-        Of hij is opgedronken. Hoe dan ook: hier staat niets meer. Gelukkig is er genoeg te
-        ontdekken in de brouwerij.
-      </p>
-
-      <div class="notfound__actions">
-        <a class="btn btn--gold" href="/">Terug naar home</a>
-        <a class="btn btn--ghost" href="/bieren">Bekijk de bieren</a>
-        <ProostButton client:visible label="Proost!" />
-      </div>
+      <h1>Deze pagina is nooit gedacht</h1>
+      <p>Of hij is opgedronken. Hoe dan ook: hier staat niets meer.</p>
+      <a class="btn btn--primary" href="/">Terug naar home</a>
     </div>
   </section>
 </BaseLayout>
@@ -32,13 +20,13 @@ import ProostButton from '../components/ProostButton.svelte';
 <style>
   .notfound {
     position: relative;
-    background: var(--ink);
-    color: var(--cream);
-    min-height: 78vh;
+    overflow: hidden;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
-    overflow: hidden;
-    padding-block: clamp(3rem, 8vw, 6rem);
+    background: var(--nd-ink);
+    color: var(--on-ink);
+    padding: calc(var(--header-h) + var(--space-7)) 0 var(--space-8);
   }
 
   .notfound__bubbles {
@@ -46,70 +34,30 @@ import ProostButton from '../components/ProostButton.svelte';
     inset: 0;
   }
 
-  .notfound__glow {
-    position: absolute;
-    width: 720px;
-    height: 720px;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(221, 175, 77, 0.3), transparent 68%);
-    pointer-events: none;
-  }
-
   .notfound__inner {
     position: relative;
     z-index: 2;
-    text-align: center;
-    max-width: 780px;
-    margin-inline: auto;
+    pointer-events: none;
   }
 
-  .notfound .eyebrow {
-    color: var(--gold);
-    justify-content: center;
+  .notfound__inner > * {
+    pointer-events: auto;
   }
 
-  .notfound__code {
-    font-size: clamp(6rem, 24vw, 15rem);
-    font-weight: 800;
-    line-height: 0.8;
-    letter-spacing: -0.06em;
-    color: rgba(221, 175, 77, 0.22);
-    -webkit-text-stroke: 2px var(--gold);
-    margin: 0 0 0.1em;
+  h1 {
+    font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+    font-weight: var(--weight-bold);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    max-width: 12ch;
+    color: var(--on-ink);
   }
 
-  .notfound h1 {
-    font-size: var(--step-3);
-    max-width: 18ch;
-    margin-inline: auto;
-  }
-
-  .notfound__lead {
-    margin: 1.2rem auto 0;
-    max-width: 48ch;
-    color: rgba(255, 248, 230, 0.72);
-  }
-
-  .notfound__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.9rem;
-    margin-top: 2rem;
-  }
-
-  .notfound :global(.btn--ghost) {
-    --btn-fg: var(--cream);
-    border-color: rgba(255, 248, 230, 0.35);
-  }
-
-  .notfound :global(.btn--ghost:hover) {
-    --btn-bg: var(--cream);
-    --btn-fg: var(--ink);
-    color: var(--ink);
+  p {
+    margin: var(--space-6) 0;
+    font-size: var(--text-l);
+    color: var(--on-ink-muted);
+    max-width: 40ch;
   }
 </style>

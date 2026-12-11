@@ -12,23 +12,7 @@ export const site = {
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'Bieren', href: '/bieren' },
-  {
-    label: 'Speeltuin',
-    href: '/speeltuin',
-    children: [
-      { label: 'Projecten', href: '/speeltuin' },
-      { label: 'Agenda', href: '/speeltuin/agenda' },
-      { label: 'Gerechten', href: '/speeltuin/gerechten' },
-    ],
-  },
-  {
-    label: 'Over',
-    href: '/over',
-    children: [
-      { label: 'De brouwers', href: '/over/brouwers' },
-      { label: 'Onze geschiedenis', href: '/over/geschiedenis' },
-    ],
-  },
+  { label: 'Speeltuin', href: '/speeltuin' },
   { label: 'Contact', href: '/contact' },
 ];
 

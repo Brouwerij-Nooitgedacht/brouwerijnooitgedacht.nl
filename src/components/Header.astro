@@ -1,26 +1,19 @@
 ---
 import Nav from '../components/Nav.svelte';
-import { nav, cta, site } from '../data/site';
+import { nav, cta } from '../data/site';
 
 const current = Astro.url.pathname;
 ---
 
-<div class="preheader">
-  <div class="wrap preheader__inner">
-    <span class="preheader__left">Brouwerij Nooitgedacht · Utrecht</span>
-    <span class="preheader__mid">Sinds 2017 · Bier met een verhaal</span>
-    <a class="preheader__mail" href={`mailto:${site.email}`}>{site.email}</a>
-  </div>
-</div>
-
-<header class="site-header">
+<!-- Transparent over the black hero (bubbles show through); turns solid ink once you scroll past it -->
+<header class="site-header on-ink" data-header>
   <div class="wrap header__inner">
-    <a class="brand" href="/" aria-label="Brouwerij Nooitgedacht — naar de homepage">
+    <a class="brand" href="/" aria-label="Brouwerij Nooitgedacht, naar de homepage">
       <img
-        src="/images/logo.png"
+        src="/images/brand/nooitgedacht-logo-site.svg"
         alt="Brouwerij Nooitgedacht"
-        width="1001"
-        height="211"
+        width="1328"
+        height="201"
         class="brand__logo"
       />
     </a>
@@ -29,57 +22,37 @@ const current = Astro.url.pathname;
   </div>
 </header>
 
+<script is:inline>
+  (() => {
+    const header = document.querySelector('[data-header]');
+    if (!header) return;
+    const hero = document.querySelector('[data-hero]');
+    const update = () => {
+      const limit = hero ? hero.offsetHeight - header.offsetHeight : 8;
+      header.classList.toggle('is-solid', window.scrollY > limit);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
 <style>
-  .preheader {
-    background: var(--ink);
-    color: rgba(255, 248, 230, 0.68);
-    font-size: 0.63rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .preheader__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 32px;
-  }
-
-  .preheader__mid {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: rgba(255, 248, 230, 0.42);
-  }
-
-  .preheader__mid::before,
-  .preheader__mid::after {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--gold);
-    opacity: 0.8;
-  }
-
-  .preheader__mail {
-    color: var(--gold-light);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-  }
-
-  .preheader__mail:hover {
-    color: var(--yellow);
-  }
-
   .site-header {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto 0;
     z-index: 40;
-    background: rgba(255, 253, 247, 0.97);
-    border-bottom: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--on-ink);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .site-header.is-solid {
+    background: var(--nd-ink);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
   }
 
   .header__inner {
@@ -87,45 +60,20 @@ const current = Astro.url.pathname;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-5);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    padding-block: 0.6rem;
+    padding-block: var(--space-2);
     flex-shrink: 0;
   }
 
+  /* One-line logo */
   .brand__logo {
-    width: auto;
-    height: 38px;
-    transition: transform 0.4s var(--ease-bounce);
-  }
-
-  .brand:hover .brand__logo {
-    transform: rotate(-1.6deg) scale(1.03);
-  }
-
-  @media (max-width: 700px) {
-    .preheader__mid {
-      display: none;
-    }
-    .preheader__mail {
-      display: none;
-    }
-    .preheader__inner {
-      min-height: 28px;
-    }
-    .preheader {
-      font-size: 0.58rem;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .brand__logo {
-      height: 30px;
-    }
+    width: clamp(190px, 18vw, 280px);
+    height: auto;
   }
 </style>

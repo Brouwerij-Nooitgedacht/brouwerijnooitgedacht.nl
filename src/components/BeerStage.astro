@@ -1,0 +1,274 @@
+---
+/**
+ * Homepage beer stage: one beer at a time on the black of its own label.
+ * Static HTML for every beer; a tiny script turns the list into tabs.
+ * Without JS all beers simply stack.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  beers: CollectionEntry<'bieren'>[];
+}
+
+const { beers } = Astro.props;
+
+// Accent per label (design system, "Beer accents"); Tinkerbock is not our label, so white
+const accent: Record<string, string> = {
+  'nooit-op': 'var(--nd-yellow)',
+  'nooit-genoeg': 'var(--nd-beer-genoeg-3)',
+};
+---
+
+<div class="beer-stage" data-beer-stage>
+  <div class="beer-stage__tabs" role="tablist" aria-label="Kies een bier" hidden data-tabs>
+    {beers.map((beer, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${beer.id}`}
+        aria-controls={`bier-${beer.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        style={`--accent:${accent[beer.id] ?? 'var(--nd-white)'}`}
+      >
+        {beer.data.naam}
+      </button>
+    ))}
+  </div>
+
+  {beers.map((beer, i) => (
+    <article
+      class="beer"
+      id={`bier-${beer.id}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${beer.id}`}
+      data-panel
+      data-first={i === 0 ? '' : undefined}
+      style={`--accent:${accent[beer.id] ?? 'var(--nd-white)'}`}
+    >
+      <div class="beer__media">
+        <img
+          src={beer.data.foto}
+          alt={`Flessen ${beer.data.naam}`}
+          width="800"
+          height="800"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="beer__body">
+        <h3 class="beer__name">{beer.data.naam}</h3>
+        <p class="beer__sub">{beer.data.ondertitel}</p>
+        <p class="beer__summary">{beer.data.samenvatting}</p>
+
+        <dl class="beer__facts">
+          <div>
+            <dt>Soort</dt>
+            <dd>{beer.data.soort}{beer.data.alcohol && `, ${beer.data.alcohol}`}</dd>
+          </div>
+          {beer.data.smaak.length > 0 && (
+            <div>
+              <dt>Smaak</dt>
+              <dd>{beer.data.smaak.join(', ')}</dd>
+            </div>
+          )}
+          {beer.data.eten && (
+            <div>
+              <dt>Past bij</dt>
+              <dd>{beer.data.eten}</dd>
+            </div>
+          )}
+        </dl>
+
+        {!beer.data.beschikbaar && (
+          <p class="beer__note">Op dit moment uitverkocht. Vraag ons naar de volgende batch.</p>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-beer-stage]').forEach((stage) => {
+    const tablist = stage.querySelector<HTMLElement>('[data-tabs]');
+    const tabs = [...stage.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...stage.querySelectorAll<HTMLElement>('[data-panel]')];
+    if (!tablist || !tabs.length) return;
+
+    tablist.hidden = false;
+    stage.classList.add('is-tabbed');
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
+        if (e.key === 'Home') select(0, true);
+        if (e.key === 'End') select(tabs.length - 1, true);
+      });
+    });
+
+    select(0);
+  });
+</script>
+
+<style>
+  .beer-stage {
+    color: var(--on-ink);
+  }
+
+  /* Connected segmented control */
+  .beer-stage__tabs {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-7);
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .beer-stage__tabs[hidden] {
+    display: none;
+  }
+
+  .beer-stage__tabs button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--on-ink-muted);
+    font: 600 var(--text-m) / 1 var(--font-body);
+    padding: 0.8rem 1.3rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .beer-stage__tabs button:hover {
+    color: var(--on-ink);
+  }
+
+  .beer-stage__tabs button[aria-selected='true'] {
+    background: var(--accent);
+    color: var(--nd-ink);
+  }
+
+  .beer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(var(--space-6), 5vw, var(--space-9));
+    align-items: center;
+  }
+
+  .beer-stage:not(.is-tabbed) .beer + .beer {
+    margin-top: var(--space-9);
+  }
+
+  .beer[hidden] {
+    display: none;
+  }
+
+  .beer__media img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .beer-stage.is-tabbed .beer:not([hidden]) .beer__media img {
+      animation: beer-in 420ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes beer-in {
+    from {
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+
+  .beer__name {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+    line-height: 0.95;
+    color: var(--on-ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .beer__sub {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: var(--space-5);
+  }
+
+  .beer__summary {
+    max-width: 46ch;
+    color: var(--on-ink-muted);
+  }
+
+  .beer__facts {
+    margin: var(--space-6) 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .beer__facts > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .beer__facts dt {
+    font-weight: 700;
+  }
+
+  .beer__facts dd {
+    margin: 0;
+    color: var(--on-ink-muted);
+  }
+
+  .beer__note {
+    margin-top: var(--space-5);
+    color: var(--on-ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .beer {
+      grid-template-columns: 1fr;
+    }
+
+    .beer__media {
+      max-width: 420px;
+    }
+
+    .beer-stage__tabs {
+      display: flex;
+      width: 100%;
+    }
+
+    .beer-stage__tabs button {
+      flex: 1;
+      padding: 0.8rem 0.5rem;
+      font-size: var(--text-s);
+    }
+
+    .beer__facts > div {
+      grid-template-columns: 6.5rem 1fr;
+    }
+  }
+</style>

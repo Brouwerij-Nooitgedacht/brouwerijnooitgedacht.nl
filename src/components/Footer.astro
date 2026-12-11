@@ -1,5 +1,4 @@
 ---
-import BubbleField from './BubbleField.svelte';
 import { site } from '../data/site';
 
 const year = new Date().getFullYear();
@@ -8,63 +7,37 @@ const footerNav = [
   { label: 'Home', href: '/' },
   { label: 'Onze bieren', href: '/bieren' },
   { label: 'Speeltuin', href: '/speeltuin' },
-  { label: 'Over ons', href: '/over' },
   { label: 'Contact', href: '/contact' },
-];
-
-const speeltuinNav = [
-  { label: 'Projecten', href: '/speeltuin' },
-  { label: 'Agenda', href: '/speeltuin/agenda' },
-  { label: 'Gerechten', href: '/speeltuin/gerechten' },
-  { label: 'De brouwers', href: '/over/brouwers' },
-  { label: 'Onze geschiedenis', href: '/over/geschiedenis' },
 ];
 ---
 
-<footer class="footer">
-  <div class="footer__bubbles">
-    <BubbleField client:visible density={0.55} variant="dark" interactive={false} speed={0.7} />
-  </div>
-
+<footer class="footer on-ink">
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <div class="footer__logo-card">
-        <img src="/images/brand/logo-stack-black.svg" alt="Brouwerij Nooitgedacht" width="1920" height="1080" />
-      </div>
-      <p class="footer__tagline hand">Een vriendenclub met een ketel.</p>
-      <p class="footer__meta">
-        Gebrouwen in {site.city}<br />
-        Sinds {site.since}
-      </p>
+      <img
+        class="footer__logo"
+        src="/images/brand/nooitgedacht-logo-kleur-op-donker.svg"
+        alt="Brouwerij Nooitgedacht"
+        width="996"
+        height="666"
+        loading="lazy"
+      />
+      <p class="footer__meta">Een vriendenclub met een ketel. Gebrouwen in {site.city} sinds {site.since}.</p>
     </div>
 
     <nav class="footer__col" aria-label="Footer navigatie">
       <h2 class="footer__title">Ontdek</h2>
-      <ul>
+      <ul role="list">
         {footerNav.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <nav class="footer__col" aria-label="Speeltuin navigatie">
-      <h2 class="footer__title">Speeltuin</h2>
-      <ul>
-        {speeltuinNav.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
 
     <div class="footer__col footer__contact">
       <h2 class="footer__title">Proost mee</h2>
-      <p>
-        Vragen, plannen of een bier op maat?<br />
-        We horen het graag.
-      </p>
-      <a class="btn btn--gold btn--sm" href={`mailto:${site.email}`}>
-        Mail de brouwerij
-      </a>
+      <p>Vragen, plannen of een bier op maat? We horen het graag.</p>
       <a class="footer__email" href={`mailto:${site.email}`}>{site.email}</a>
     </div>
   </div>
@@ -73,72 +46,45 @@ const speeltuinNav = [
     <p>© {year} {site.name}</p>
     <p class="footer__bottom-links">
       <a href="/av">Algemene voorwaarden</a>
-      <span aria-hidden="true">·</span>
       <a href="/contact">Contact</a>
-      <span aria-hidden="true">·</span>
       <a href="/studio/" rel="nofollow">Studio</a>
     </p>
-    <p class="footer__made hand">Met een hoop bubbels in elkaar gezet</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    position: relative;
-    background: var(--ink);
-    color: rgba(255, 248, 230, 0.78);
-    padding-top: clamp(3rem, 7vw, 5.5rem);
-    overflow: hidden;
-  }
-
-  .footer__bubbles {
-    position: absolute;
-    inset: 0;
-    opacity: 0.55;
+    background: var(--nd-ink);
+    color: var(--on-ink-muted);
+    padding-top: var(--space-section);
+    font-size: var(--text-s);
   }
 
   .footer__grid {
-    position: relative;
-    z-index: 2;
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1.1fr 1.3fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    grid-template-columns: 2fr 1fr 1.4fr;
+    gap: var(--space-7) var(--space-6);
+    padding-bottom: var(--space-8);
   }
 
-  .footer__logo-card {
-    display: inline-block;
-    background: var(--cream);
-    padding: 0.85rem 1.1rem;
-    border-radius: var(--radius-m);
-    transform: rotate(-2deg);
-    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8);
-  }
-
-  .footer__logo-card img {
+  .footer__logo {
     width: 150px;
     height: auto;
-  }
-
-  .footer__tagline {
-    margin: 1.1rem 0 0.4rem;
-    font-size: 1.5rem;
-    color: var(--gold-light);
+    margin-bottom: var(--space-5);
   }
 
   .footer__meta {
-    font-size: var(--step--1);
-    color: rgba(255, 248, 230, 0.55);
+    max-width: 30ch;
     margin: 0;
   }
 
   .footer__title {
-    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-size: var(--text-s);
     font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 0 0 1rem;
+    letter-spacing: 0;
+    color: var(--on-ink);
+    margin: 0 0 var(--space-4);
   }
 
   .footer__col ul {
@@ -148,70 +94,51 @@ const speeltuinNav = [
   }
 
   .footer__col li {
-    margin: 0 0 0.45rem;
+    margin: 0 0 var(--space-2);
   }
 
-  .footer__col ul a {
+  .footer a {
+    color: var(--on-ink-muted);
     text-decoration: none;
-    font-size: 0.95rem;
-    color: rgba(255, 248, 230, 0.78);
-    transition: color 0.2s, padding-left 0.2s;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .footer__col ul a:hover {
-    color: var(--yellow);
-    padding-left: 3px;
+  .footer a:hover {
+    color: var(--nd-yellow);
   }
 
   .footer__contact p {
-    font-size: 0.95rem;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
   }
 
-  .footer__email {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: 0.85rem;
-    color: var(--gold-light) !important;
+  .footer .footer__email {
+    color: var(--on-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--nd-yellow);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
     word-break: break-word;
   }
 
   .footer__bottom {
-    position: relative;
-    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem 1.5rem;
-    padding-block: 1.4rem;
-    border-top: 1px solid rgba(255, 248, 230, 0.14);
-    font-size: 0.8rem;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .footer__bottom p {
     margin: 0;
-    color: rgba(255, 248, 230, 0.5);
   }
 
   .footer__bottom-links {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .footer__bottom a {
-    color: rgba(255, 248, 230, 0.65);
-    text-decoration: none;
-  }
-
-  .footer__bottom a:hover {
-    color: var(--yellow);
-  }
-
-  .footer__made {
-    font-size: 1.15rem;
-    color: var(--gold-light);
+    flex-wrap: wrap;
+    gap: var(--space-5);
   }
 
   @media (max-width: 900px) {
@@ -227,11 +154,6 @@ const speeltuinNav = [
   @media (max-width: 560px) {
     .footer__grid {
       grid-template-columns: 1fr;
-    }
-
-    .footer__bottom {
-      flex-direction: column;
-      align-items: flex-start;
     }
   }
 </style>

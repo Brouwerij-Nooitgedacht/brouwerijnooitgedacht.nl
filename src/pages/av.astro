@@ -10,12 +10,7 @@ const { Content } = await render(page);
 ---
 
 <BaseLayout title={page.data.titel} description={page.data.beschrijving} noindex>
-  <PageHero
-    eyebrow={page.data.eyebrow}
-    title={page.data.titel}
-    intro={page.data.intro}
-    sticker="Let op!"
-  />
+  <PageHero title={page.data.titel} intro={page.data.intro} />
   <section class="section">
     <div class="wrap wrap--narrow">
       <div class="prose" data-reveal>
@@ -32,13 +27,12 @@ const { Content } = await render(page);
   .av__contact {
     margin-top: 2rem;
     padding-top: 1.4rem;
-    border-top: 1px dashed var(--line-strong);
+    border-top: 1px solid var(--nd-line);
     font-size: 0.95rem;
   }
 
   .av__contact a {
     font-weight: 700;
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 2px;
+
   }
 </style>

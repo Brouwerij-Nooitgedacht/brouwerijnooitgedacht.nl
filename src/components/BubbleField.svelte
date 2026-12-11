@@ -21,27 +21,31 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const palettes = {
+      // Colours of the brand bubble artwork (Design System/bubbels.svg):
+      // #FFD100, #FFDE69, #FFEEB6 and white, white the most common
       dark: {
         fill: [
-          [243, 217, 155],
-          [253, 207, 50],
-          [255, 248, 230],
+          [255, 209, 0],
+          [255, 222, 105],
+          [255, 238, 182],
+          [255, 255, 255],
           [255, 255, 255],
         ],
-        stroke: [255, 248, 230],
-        glow: [253, 207, 50],
-        particle: [253, 207, 50, 255, 248, 230, 221, 175, 77],
+        particle: [
+          [255, 209, 0],
+          [255, 255, 255],
+        ],
       },
+      // On paper: text-safe Kelder yellow and ink
       light: {
         fill: [
-          [221, 175, 77],
-          [184, 134, 44],
-          [243, 217, 155],
-          [255, 255, 255],
+          [122, 91, 0],
+          [17, 17, 17],
         ],
-        stroke: [184, 134, 44],
-        glow: [221, 175, 77],
-        particle: [221, 175, 77, 184, 134, 44, 243, 217, 155],
+        particle: [
+          [122, 91, 0],
+          [17, 17, 17],
+        ],
       },
     };
 
@@ -66,7 +70,7 @@
       }
 
       reset(initial = false) {
-        this.r = rand(3, 16) * Math.min(1.5, Math.max(0.7, width / 900));
+        this.r = (Math.random() < 0.25 ? rand(12, 22) : rand(3, 10)) * Math.min(1.5, Math.max(0.7, width / 900));
         this.x = rand(this.r, Math.max(this.r + 1, width - this.r));
         this.y = initial
           ? rand(0, height)
@@ -75,9 +79,8 @@
         this.drift = rand(0.25, 0.85) * speed;
         this.phase = rand(0, Math.PI * 2);
         this.wobble = rand(6, 22);
-        this.alpha = rand(0.28, 0.78);
+        this.alpha = rand(0.45, 0.9);
         this.fill = pick(palette.fill);
-        this.ring = rand(0.35, 1);
         this.wobbleSpeed = rand(0.35, 0.9);
         this.popped = false;
         this.popAt = 0;
@@ -98,51 +101,15 @@
         if (this.y + this.r < -20) this.reset(false);
       }
 
+      // Flat ring like the brand bubbles: solid colour, ring about a fifth of the radius
       draw() {
         if (this.popped) return;
         const [r, g, b] = this.fill;
-        const gradient = ctx.createRadialGradient(
-          this.x - this.r * 0.3,
-          this.y - this.r * 0.35,
-          this.r * 0.08,
-          this.x,
-          this.y,
-          this.r
-        );
-        gradient.addColorStop(0, `rgba(255,255,255,${this.alpha * 0.35})`);
-        gradient.addColorStop(0.55, `rgba(${r},${g},${b},${this.alpha * 0.08})`);
-        gradient.addColorStop(0.9, `rgba(${r},${g},${b},${this.alpha * 0.2})`);
-        gradient.addColorStop(1, `rgba(${palette.stroke[0]},${palette.stroke[1]},${palette.stroke[2]},${this.alpha * 0.45})`);
-
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-
-        // Rim — the bright edge that makes a circle read as a soap bubble
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${palette.stroke[0]},${palette.stroke[1]},${palette.stroke[2]},${this.alpha * this.ring * 0.9})`;
-        ctx.lineWidth = Math.max(0.7, this.r * 0.085);
+        ctx.arc(this.x, this.y, this.r * 0.9, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgb(${r},${g},${b})`;
+        ctx.lineWidth = Math.max(1.2, this.r * 0.2);
         ctx.stroke();
-
-        // Inner reflected arc, bottom-right
-        if (this.r > 6) {
-          ctx.beginPath();
-          ctx.arc(this.x, this.y, this.r * 0.78, Math.PI * 0.15, Math.PI * 0.55);
-          ctx.strokeStyle = `rgba(255,255,255,${this.alpha * 0.35})`;
-          ctx.lineWidth = Math.max(0.5, this.r * 0.06);
-          ctx.stroke();
-        }
-
-        // Specular highlight
-        const hx = this.x - this.r * 0.36;
-        const hy = this.y - this.r * 0.4;
-        const hr = Math.max(0.8, this.r * 0.15);
-        ctx.beginPath();
-        ctx.arc(hx, hy, hr, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${Math.min(0.95, this.alpha + 0.3)})`;
-        ctx.fill();
       }
     }
 

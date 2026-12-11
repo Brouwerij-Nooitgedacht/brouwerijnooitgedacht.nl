@@ -1,163 +1,65 @@
 ---
-import BubbleField from './BubbleField.svelte';
-import { site } from '../data/site';
-
+/** The one big yellow moment on a page: title, one line, one button. */
 interface Props {
   title?: string;
   text?: string;
-  primary?: { label: string; href: string };
-  secondary?: { label: string; href: string };
-  image?: string;
+  action?: { label: string; href: string };
 }
 
 const {
-  title = 'Kom een biertje proeven?',
-  text = 'Word lid, doneer een idee voor de speeltuin of mail ons gewoon voor een praatje. De ketel staat klaar.',
-  primary = { label: 'Word lid van de brouwerij', href: '/contact' },
-  secondary = { label: 'Mail de brouwers', href: `mailto:${site.email}` },
-  image = '/images/bieren/nooit-op.webp',
+  title = 'Kom een biertje proeven',
+  text = 'Word lid of fan, doneer een idee voor de speeltuin of mail ons gewoon voor een praatje. De ketel staat klaar.',
+  action = { label: 'Word lid', href: '/contact' },
 } = Astro.props;
+
+const id = `cta-${title.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 ---
 
-<section class="cta">
-  <div class="cta__bubbles">
-    <BubbleField client:visible density={1.1} variant="light" speed={1.1} />
-  </div>
-
-  <div class="wrap cta__grid">
-    <div class="cta__text" data-reveal>
-      <p class="eyebrow">Proost mee</p>
-      <h2>{title}</h2>
-      <p class="cta__lead">{text}</p>
-      <div class="cta__actions">
-        <a class="btn" href={primary.href}>{primary.label}</a>
-        <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>
-      </div>
-    </div>
-
-    <div class="cta__media" data-reveal style="--reveal-delay:.12s">
-      <div class="cta__ring" aria-hidden="true"></div>
-      <img class="cta__bottle floaty" src={image} alt="" width="520" height="520" loading="lazy" />
-      <span class="cta__sticker hand">Nooit<br />op!</span>
-    </div>
+<section class="cta" aria-labelledby={id}>
+  <div class="wrap cta__inner">
+    <h2 id={id} class="cta__title">{title}</h2>
+    <p class="cta__text">{text}</p>
+    <a class="btn cta__btn" href={action.href}>{action.label}</a>
   </div>
 </section>
 
 <style>
   .cta {
-    position: relative;
-    overflow: hidden;
-    background: var(--gold);
-    padding-block: clamp(3rem, 7vw, 5.5rem);
-    border-block: 3px solid var(--ink);
+    background: var(--nd-yellow);
+    color: var(--nd-ink);
+    padding-block: var(--space-section);
   }
 
-  .cta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(27, 27, 27, 0.16) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-    opacity: 0.35;
-    pointer-events: none;
-  }
-
-  .cta__bubbles {
-    position: absolute;
-    inset: 0;
-  }
-
-  .cta__grid {
-    position: relative;
-    z-index: 2;
+  .cta__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-5) var(--space-7);
+    align-items: end;
   }
 
-  .cta .eyebrow {
-    color: var(--ink);
-  }
-
-  .cta h2 {
-    font-size: var(--step-3);
-    max-width: 18ch;
-  }
-
-  .cta__lead {
-    margin-top: var(--space-m);
-    font-size: var(--step-1);
-    max-width: 48ch;
-    color: var(--ink);
-  }
-
-  .cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: var(--space-l);
-  }
-
-  .cta__media {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 380px);
-    display: grid;
-    place-items: center;
-  }
-
-  .cta__bottle {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    filter: drop-shadow(0 30px 30px rgba(27, 27, 27, 0.28));
-    mix-blend-mode: multiply;
-    animation-duration: 7s;
-  }
-
-  .cta__ring {
-    position: absolute;
-    width: 90%;
-    aspect-ratio: 1;
-    border: 3px dashed rgba(27, 27, 27, 0.45);
-    border-radius: 50%;
-    animation: spin 40s linear infinite;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .cta__sticker {
-    position: absolute;
-    z-index: 3;
-    right: 0;
-    top: 6%;
-    display: grid;
-    place-items: center;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: var(--cream);
-    border: 2px solid var(--ink);
-    font-size: 1.5rem;
+  .cta__title {
+    grid-row: span 2;
+    font-size: var(--text-3xl);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
     line-height: 1;
-    text-align: center;
-    transform: rotate(-9deg);
-    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.6);
+  }
+
+  .cta__text {
+    max-width: 40ch;
+  }
+
+  .cta__btn {
+    justify-self: start;
   }
 
   @media (max-width: 860px) {
-    .cta__grid {
+    .cta__inner {
       grid-template-columns: 1fr;
     }
 
-    .cta__media {
-      width: min(70%, 300px);
-      justify-self: start;
+    .cta__title {
+      grid-row: auto;
     }
   }
 </style>

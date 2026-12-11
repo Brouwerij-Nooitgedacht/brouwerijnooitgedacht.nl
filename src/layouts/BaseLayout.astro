@@ -1,4 +1,5 @@
 ---
+import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -63,7 +64,7 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#ffd84d" />
+    <meta name="theme-color" content="#111111" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -73,7 +74,6 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">Naar de inhoud</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
 
     <Header />
 
@@ -85,27 +85,6 @@ const jsonLd = {
 
     <script is:inline>
       (() => {
-        const bar = document.querySelector('.scroll-progress');
-        if (bar) {
-          let ticking = false;
-          const update = () => {
-            const doc = document.documentElement;
-            const max = doc.scrollHeight - doc.clientHeight;
-            const progress = max > 0 ? doc.scrollTop / max : 0;
-            bar.style.transform = `scaleX(${progress})`;
-            ticking = false;
-          };
-          const onScroll = () => {
-            if (!ticking) {
-              ticking = true;
-              requestAnimationFrame(update);
-            }
-          };
-          window.addEventListener('scroll', onScroll, { passive: true });
-          window.addEventListener('resize', onScroll);
-          update();
-        }
-
         const els = document.querySelectorAll('[data-reveal]');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!els.length) return;
@@ -131,20 +110,5 @@ const jsonLd = {
       })();
     </script>
 
-    <style>
-      .scroll-progress {
-        position: fixed;
-        inset: 0 auto auto 0;
-        height: 3px;
-        width: 100%;
-        background: linear-gradient(90deg, var(--gold), var(--yellow), var(--gold-deep));
-        transform-origin: 0 50%;
-        transform: scaleX(0);
-        z-index: 100;
-        pointer-events: none;
-      }
-
-      /* Progress is driven by a tiny scroll listener in the layout script. */
-    </style>
   </body>
 </html>

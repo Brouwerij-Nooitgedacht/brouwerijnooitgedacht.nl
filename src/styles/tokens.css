@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Brouwerij Nooitgedacht — design tokens  (v0.1, december 2026)
+   Source of truth: Design System/README.md. Tune later, but change values
+   here first and let everything else follow.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour: brand (straight from the logo vector files) -------- */
+  --nd-black: #000000;        /* logo panel / labels */
+  --nd-ink: #111111;          /* UI text and dark surfaces */
+  --nd-white: #ffffff;
+
+  --nd-yellow: #fecf08;       /* "Bier"   – the full yellow in the logo */
+  --nd-yellow-soft: #ffdd77;  /* "Schuim" – mid yellow in the logo */
+  --nd-yellow-pale: #ffecba;  /* "Room"   – palest yellow in the logo */
+  --nd-yellow-deep: #7a5b00;  /* text-safe yellow-brown for light backgrounds (6.3:1 on white) */
+
+  /* ---------- Colour: neutrals ------------------------------------------- */
+  --nd-paper: #fffcf2;        /* default page background, warm off-white */
+  --nd-cream: #fff6dc;        /* alternate section background */
+  --nd-grey-700: #4a4740;     /* secondary text (9:1 on paper) */
+  --nd-grey-400: #9a968c;     /* disabled, captions on dark */
+  --nd-line: rgba(17, 17, 17, 0.12);
+  --nd-line-strong: rgba(17, 17, 17, 0.24);
+
+  /* ---------- Colour: beer accents (one trio per label) ------------------ */
+  /* Nooit Op uses the brand yellows. Nooit Genoeg values are sampled from
+     the bottle mockup photo: PROVISIONAL until we have the label files. */
+  --nd-beer-op-1: var(--nd-yellow);
+  --nd-beer-op-2: var(--nd-yellow-soft);
+  --nd-beer-op-3: var(--nd-yellow-pale);
+  --nd-beer-genoeg-1: #9d2a37;
+  --nd-beer-genoeg-2: #d37c82;
+  --nd-beer-genoeg-3: #ef8992;
+
+  /* ---------- Colour: functional (forms, Kratfunding) -------------------- */
+  --nd-success: #2f6b3a;
+  --nd-error: #a3192a;
+
+  /* ---------- Colour: semantic aliases (use these in components) --------- */
+  --color-bg: var(--nd-paper);
+  --color-bg-alt: var(--nd-cream);
+  --color-surface: var(--nd-white);
+  --color-bg-inverse: var(--nd-ink);
+  --color-text: var(--nd-ink);
+  --color-text-muted: var(--nd-grey-700);
+  --color-text-inverse: var(--nd-white);
+  --color-accent: var(--nd-yellow);          /* fills, highlights, buttons */
+  --color-on-accent: var(--nd-ink);          /* always ink on yellow, never white */
+  --color-accent-text: var(--nd-yellow-deep);/* yellow-ish text on light bg */
+  --color-link: var(--nd-ink);
+  --color-link-underline: var(--nd-yellow);
+  --color-focus: var(--nd-ink);
+  --color-border: var(--nd-line);
+
+  /* ---------- Type ------------------------------------------------------- */
+  --font-display: 'ITC Avant Garde', 'ITC Avant Garde Gothic', 'Century Gothic', 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --weight-book: 400;
+  --weight-medium: 500;
+  --weight-demi: 600;
+  --weight-bold: 700;
+
+  /* Fluid scale, ~1.25 on mobile growing to ~1.33 on desktop */
+  --text-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --text-s: clamp(0.88rem, 0.85rem + 0.15vw, 0.96rem);
+  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);   /* body */
+  --text-l: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-xl: clamp(1.56rem, 1.35rem + 1vw, 2.1rem);
+  --text-2xl: clamp(1.95rem, 1.55rem + 2vw, 3rem);
+  --text-3xl: clamp(2.45rem, 1.7rem + 3.6vw, 4.5rem);
+  --text-4xl: clamp(3rem, 1.6rem + 7vw, 7.5rem);      /* hero only */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  --tracking-caps: 0.06em;    /* display caps, like the logo */
+  --tracking-label: 0.14em;   /* small uppercase labels */
+  --tracking-tight: -0.02em;  /* big mixed-case headings */
+
+  /* ---------- Space (4px grid) ------------------------------------------ */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --space-section: clamp(3rem, 7vw, 6rem);
+  --width-content: 1180px;
+  --width-prose: 68ch;
+
+  /* ---------- Shape ------------------------------------------------------ */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-pill: 999px;
+  --border-width: 2px;       /* matches the Kratfunding crate line */
+
+  --shadow-s: 0 2px 0 rgba(17, 17, 17, 0.12);
+  --shadow-m: 0 18px 40px -28px rgba(17, 17, 17, 0.45);
+
+  /* ---------- Motion: the jostle ---------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --jostle-rotate: 8deg;     /* max tilt of a jostled letter */
+  --jostle-shift: 0.12em;    /* max vertical bounce of a jostled letter */
+}

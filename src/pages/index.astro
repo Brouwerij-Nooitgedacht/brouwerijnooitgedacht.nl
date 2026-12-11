@@ -2,229 +2,158 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BubbleField from '../components/BubbleField.svelte';
-import ProostButton from '../components/ProostButton.svelte';
-import Marquee from '../components/Marquee.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import BeerCard from '../components/BeerCard.svelte';
-import ProjectCard from '../components/ProjectCard.astro';
-import BrouwerCard from '../components/BrouwerCard.astro';
+import BeerStage from '../components/BeerStage.astro';
 import CTABand from '../components/CTABand.astro';
-import Icon from '../components/Icon.astro';
 
 const home = await getEntry('paginas', 'home');
 if (!home) throw new Error('Homepage content ontbreekt');
 const { Content } = await render(home);
 
-const bieren = (await getCollection('bieren')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const bieren = (await getCollection('bieren', (b) => b.data.beschikbaar)).sort((a, b) => a.data.volgorde - b.data.volgorde);
 const projecten = (await getCollection('projecten')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 const brouwers = (await getCollection('brouwers')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 
-const [heroFirst, ...heroRest] = (home.data.hero_titel ?? '').split('. ');
-const heroSub = heroRest.join('. ');
+const [featured, ...moreProjects] = projecten;
 
-const marqueeItems = [
-  'Sinds 2017',
-  'Gebrouwen in Utrecht',
-  'Bock · Tripel · Experiment',
-  'Drie ketels van 25 liter',
-  'Eén van 50 liter',
-  'Altijd dorst',
-  'Nooitgedacht',
-];
+const heroTitle = home.data.hero_titel ?? 'Proost!';
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout description={home.data.beschrijving}>
-  <section class="hero">
+  <!-- Hero: black, bubbles you can poke, big straight headline -->
+  <section class="hero on-ink" data-hero>
     <div class="hero__bubbles">
-      <BubbleField client:load density={1.25} speed={1} variant="dark" />
-    </div>
-    <div class="hero__glow" aria-hidden="true"></div>
-
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow hero__eyebrow">{home.data.eyebrow}</p>
-        <h1 class="hero__title">
-          {heroFirst}.
-          {heroSub && <span class="hero__title-hand hand">{heroSub}</span>}
-        </h1>
-        <p class="hero__lead">{home.data.hero_tekst}</p>
-
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="/bieren">Ontdek onze bieren</a>
-          <ProostButton client:visible label="Proost!" />
-        </div>
-
-        <p class="hero__hint hand">
-          <span aria-hidden="true">↖</span> Tik maar raak — de bubbels zijn van jou
-        </p>
-      </div>
-
-      <div class="hero__media">
-        <figure class="hero__figure floaty" style="--rot:1.8deg">
-          <img
-            src="/images/hero-proeven.webp"
-            alt="Jeroen, Martijn en Lonneke proeven de testbrouwsels op het Spui in Utrecht"
-            width="1500"
-            height="2000"
-            fetchpriority="high"
-          />
-          <figcaption class="hero__caption hand">Proeven op het Spui, Utrecht</figcaption>
-        </figure>
-
-        <div class="hero__seal" aria-hidden="true">
-          <span class="hand">Sinds</span>
-          <strong>2017</strong>
-        </div>
-
-        <span class="hero__sticker" aria-hidden="true">
-          <span class="hand">Nooit</span>
-          <strong>GENOEG</strong>
-        </span>
-      </div>
+      <BubbleField client:load density={1} speed={0.9} variant="dark" />
     </div>
 
-    <a class="hero__scroll" href="#welkom" aria-label="Scroll naar beneden">
-      <span></span>
-    </a>
+    <div class="wrap hero__inner">
+      <h1 class="hero__title">{heroTitle}</h1>
+      <p class="hero__lead">{home.data.hero_tekst}</p>
+      <a class="btn btn--primary hero__cta" href="/bieren">Ontdek onze bieren</a>
+    </div>
+
   </section>
 
-  <Marquee items={marqueeItems} />
+  <!-- Who we are -->
+  <section class="intro section" id="welkom">
+    <div class="wrap intro__grid">
+      <h2 class="intro__statement" data-reveal>{home.data.statement}</h2>
 
-  <section class="welcome section" id="welkom">
-    <div class="wrap welcome__grid">
-      <div class="welcome__text" data-reveal>
-        <p class="eyebrow">Welkom</p>
-        <h2 class="welcome__statement">{home.data.statement}</h2>
-        <div class="prose welcome__prose">
+      <div class="intro__photo" data-reveal>
+        <img
+          src="/images/geschiedenis/jaar5.webp"
+          alt="De brouwers van Brouwerij Nooitgedacht proosten bij de ketels"
+          width="1024"
+          height="649"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="intro__text" data-reveal style="--reveal-delay:.08s">
+        <div class="prose intro__prose">
           <Content />
         </div>
-        <a class="arrow-link" href="/over">Lees ons verhaal</a>
-      </div>
-
-      <div class="welcome__media" data-reveal style="--reveal-delay:.12s">
-        <div class="welcome__photo">
-          <img
-            src="/images/geschiedenis/jaar5.webp"
-            alt="De brouwers van Brouwerij Nooitgedacht bij elkaar"
-            width="1024"
-            height="649"
-            loading="lazy"
-          />
-        </div>
-        <span class="welcome__badge hand">Samen brouwen,<br />samen proosten</span>
-        <div class="welcome__dots" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
-  <section class="section section--cream features">
+  <!-- Beers on the black of their own labels -->
+  <section class="bieren section on-ink" aria-labelledby="bieren-titel">
     <div class="wrap">
-      <SectionHeading
-        eyebrow="Wat we doen"
-        title="Brouwen, prutsen en vooral veel proeven"
-        intro="Van hobbyketel tot huurbrouwer: we zoeken steeds de ruimte op om iets nieuws te maken."
-      />
+      <div class="section-head">
+        <h2 id="bieren-titel">Drie bieren, elk met een eigen verhaal</h2>
+        <a class="arrow-link" href="/bieren">Alle bieren</a>
+      </div>
+      <BeerStage beers={bieren} />
+    </div>
+  </section>
 
-      <div class="features__grid">
-        <article class="feature" data-reveal>
-          <span class="feature__icon" aria-hidden="true"><Icon name="kettle" size={26} /></span>
+  <!-- What we do -->
+  <section class="doen section" aria-labelledby="doen-titel">
+    <div class="wrap">
+      <h2 id="doen-titel" class="doen__title">Brouwen, prutsen en vooral veel proeven</h2>
+      <div class="doen__grid">
+        <div class="doen__item" data-reveal>
           <h3>Zelf brouwen</h3>
           <p>
-            Drie 25 liter installaties en één van 50 liter. Genoeg om te blijven experimenteren
+            Drie installaties van 25 liter en één van 50 liter. Genoeg om te blijven experimenteren
             met recepten, gisten en wilde ideeën.
           </p>
-        </article>
-
-        <article class="feature" data-reveal style="--reveal-delay:.08s">
-          <span class="feature__icon" aria-hidden="true"><Icon name="beer" size={26} /></span>
+        </div>
+        <div class="doen__item" data-reveal style="--reveal-delay:.06s">
           <h3>Professioneel brouwen</h3>
           <p>
-            Een deel van onze bieren brouwen we professioneel. We zijn dus huurbrouwers — met
-            batches bij onder andere Kleiburg en de Sallandse Brouwerij.
+            Een deel van onze bieren laten we groot brouwen, onder andere bij Kleiburg en de
+            Sallandse Brouwerij. We zijn dus ook huurbrouwers.
           </p>
-        </article>
-
-        <article class="feature" data-reveal style="--reveal-delay:.16s">
-          <span class="feature__icon" aria-hidden="true"><Icon name="sparkles" size={26} /></span>
+        </div>
+        <div class="doen__item" data-reveal style="--reveal-delay:.12s">
           <h3>Onze speeltuin</h3>
           <p>
-            Fusten omtoveren tot lampen, advocaat maken of een bier voor een festival: in de
+            Fusten omtoveren tot lampen, advocaat maken of een bier voor een festival. In de
             speeltuin mag alles, als het maar met liefde gebeurt.
           </p>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section bieren-preview">
+  <!-- Speeltuin: one big story, the rest as a reading list -->
+  <section class="speeltuin section" aria-labelledby="speeltuin-titel">
     <div class="wrap">
-      <SectionHeading
-        eyebrow="Ons assortiment"
-        title="Drie bieren, elk met een eigen verhaal"
-        intro="Een robuuste bock, een zomerse tripel en af en toe een eenmalig experiment. Proost!"
-        action={{ label: 'Alle bieren', href: '/bieren' }}
-      />
+      <div class="section-head">
+        <h2 id="speeltuin-titel">Snode plannen, soms ook uitgevoerd</h2>
+        <a class="arrow-link" href="/speeltuin">Alle projecten</a>
+      </div>
 
-      <div class="bieren-preview__grid">
-        {bieren.map((bier) => <BeerCard beer={bier.data} />)}
+      <div class="speeltuin__grid">
+        {featured && (
+          <a class="featured" href={`/speeltuin#${featured.id}`} data-reveal>
+            <div class="featured__media">
+              <img src={featured.data.foto} alt="" width="900" height="1200" loading="lazy" />
+            </div>
+            <h3>{featured.data.titel}</h3>
+            <p class="meta">{featured.data.categorie}, {fmtDate(featured.data.datum)}</p>
+            <p>{featured.data.samenvatting}</p>
+          </a>
+        )}
+
+        <ul class="project-list" role="list">
+          {moreProjects.map((p, i) => (
+            <li data-reveal style={`--reveal-delay:${0.06 * (i + 1)}s`}>
+              <a class="project-row" href={`/speeltuin#${p.id}`}>
+                <img src={p.data.foto} alt="" width="160" height="160" loading="lazy" />
+                <div>
+                  <h3>{p.data.titel}</h3>
+                  <p class="meta">{p.data.categorie}, {fmtDate(p.data.datum)}</p>
+                  <p>{p.data.samenvatting}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="stats" aria-label="Nooitgedacht in cijfers">
-    <div class="wrap stats__grid">
-      <div class="stat" data-reveal>
-        <span class="stat__number">2017</span>
-        <span class="stat__label">Opgericht in een tuin</span>
-      </div>
-      <div class="stat" data-reveal style="--reveal-delay:.06s">
-        <span class="stat__number">5</span>
-        <span class="stat__label">Brouwers met een mening</span>
-      </div>
-      <div class="stat" data-reveal style="--reveal-delay:.12s">
-        <span class="stat__number">4</span>
-        <span class="stat__label">Brouwinstallaties</span>
-      </div>
-      <div class="stat" data-reveal style="--reveal-delay:.18s">
-        <span class="stat__number">1000<span>L</span></span>
-        <span class="stat__label">Tinkerbock gebrouwen</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--cream speeltuin-preview">
+  <!-- The brewers -->
+  <section class="brouwers section" aria-labelledby="brouwers-titel">
     <div class="wrap">
-      <SectionHeading
-        eyebrow="De speeltuin"
-        title="Snode plannen, soms ook uitgevoerd"
-        intro="Onze projecten beginnen meestal met een biertje en eindigen zelden zoals gepland."
-        action={{ label: 'Alle projecten', href: '/speeltuin' }}
-      />
+      <div class="section-head">
+        <h2 id="brouwers-titel">Met z'n vijven, en soms met z'n zessen</h2>
+      </div>
 
-      <div class="speeltuin-preview__grid">
-        {projecten.map((project) => (
-          <ProjectCard project={project.data} slug={project.id} />
+      <ul class="brouwers__grid" role="list">
+        {brouwers.map((b, i) => (
+          <li class="brouwer" data-reveal style={`--reveal-delay:${0.04 * i}s`}>
+            <img src={b.data.foto} alt={`Portret van ${b.data.naam}`} width="640" height="640" loading="lazy" />
+            <h3>{b.data.naam}</h3>
+            <p class="meta">{b.data.rol}</p>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section brouwers-preview">
-    <div class="wrap">
-      <SectionHeading
-        eyebrow="De brouwers"
-        title="Met z'n vijven, en soms met z'n zessen"
-        intro="Een chemicus, een bourgondiër, een stuiterbal en een paar mensen die gewoon heel graag bier maken."
-        action={{ label: 'Ontmoet iedereen', href: '/over/brouwers' }}
-      />
-
-      <div class="brouwers-preview__grid">
-        {brouwers.slice(0, 4).map((brouwer, index) => (
-          <BrouwerCard brouwer={brouwer.data} index={index}>
-            {brouwer.body}
-          </BrouwerCard>
-        ))}
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -232,26 +161,43 @@ const marqueeItems = [
 </BaseLayout>
 
 <style>
+  /* ---------------- Shared ---------------- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-7);
+  }
+
+  .section-head h2,
+  .doen__title {
+    font-size: var(--text-2xl);
+    max-width: 22ch;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  h3 {
+    font-size: var(--text-l);
+    line-height: var(--leading-snug);
+  }
+
   /* ---------------- Hero ---------------- */
   .hero {
     position: relative;
-    background: var(--ink);
-    color: var(--cream);
+    background: var(--nd-ink);
+    color: var(--on-ink);
     overflow: hidden;
-    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 6rem);
-    min-height: min(84vh, 860px);
+    min-height: 92svh;
     display: flex;
     align-items: center;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 248, 230, 0.13) 1px, transparent 1px);
-    background-size: 26px 26px;
-    mask-image: radial-gradient(80% 80% at 50% 40%, #000 20%, transparent 78%);
-    pointer-events: none;
+    padding-top: calc(var(--header-h) + var(--space-6));
+    padding-bottom: clamp(var(--space-7), 10vh, var(--space-9));
   }
 
   .hero__bubbles {
@@ -259,480 +205,287 @@ const marqueeItems = [
     inset: 0;
   }
 
-  .hero__glow {
-    position: absolute;
-    width: 780px;
-    height: 780px;
-    right: -220px;
-    top: -260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(221, 175, 77, 0.3), rgba(221, 175, 77, 0) 66%);
-    pointer-events: none;
-  }
-
-  .hero__grid {
+  .hero__inner {
     position: relative;
     z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-  }
-
-  .hero__copy {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .hero__copy::before {
-    content: '';
-    position: absolute;
-    inset: -2rem -3rem;
-    background: radial-gradient(80% 85% at 35% 50%, rgba(27, 27, 27, 0.92) 0%, rgba(27, 27, 27, 0.72) 54%, rgba(27, 27, 27, 0) 78%);
-    z-index: -1;
+    text-align: center;
     pointer-events: none;
   }
 
-  .hero__eyebrow {
-    color: var(--gold);
-    margin-bottom: 1.2rem;
+  .hero__inner > * {
+    pointer-events: auto;
   }
 
   .hero__title {
-    font-size: clamp(2.6rem, 1.2rem + 4.8vw, 5.4rem);
-    line-height: 0.94;
-    letter-spacing: -0.04em;
-    max-width: 11ch;
-  }
-
-  .hero__title-hand {
-    display: block;
-    font-family: var(--font-hand);
-    font-weight: 600;
-    font-size: 0.52em;
-    line-height: 1.05;
-    letter-spacing: 0;
-    color: var(--gold);
-    margin-top: 0.18em;
-    transform: rotate(-1.5deg);
-    transform-origin: left center;
+    max-width: 14ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    font-size: clamp(3rem, 1.2rem + 7vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--on-ink);
   }
 
   .hero__lead {
-    margin-top: var(--space-l);
-    font-size: var(--step-1);
-    line-height: 1.5;
-    color: rgba(255, 248, 230, 0.78);
-    max-width: 44ch;
+    max-width: 52ch;
+    margin-top: var(--space-5);
+    font-size: var(--text-l);
+    line-height: 1.45;
+    color: var(--on-ink-muted);
   }
 
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    margin-top: var(--space-l);
+  .hero__cta {
+    margin-top: var(--space-6);
   }
 
-  .hero__hint {
-    margin-top: 1.2rem;
-    font-size: 1.15rem;
-    color: rgba(255, 248, 230, 0.5);
+  /* ---------------- Intro ---------------- */
+  .intro {
+    background: var(--nd-paper);
   }
 
-  .hero__media {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 400px);
-  }
-
-  .hero__figure {
-    margin: 0;
-    position: relative;
-    border: 3px solid var(--cream);
-    border-radius: 190px 190px 26px 26px;
-    overflow: hidden;
-    box-shadow: 18px 22px 0 -6px var(--gold);
-    animation-duration: 9s;
-  }
-
-  .hero__figure img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    filter: saturate(0.92) contrast(1.02);
-  }
-
-  .hero__caption {
-    position: absolute;
-    left: 0.6rem;
-    bottom: 0.6rem;
-    right: 0.6rem;
-    background: var(--cream);
-    color: var(--ink);
-    font-size: 1.15rem;
-    text-align: center;
-    padding: 0.25rem 0.6rem;
-    border-radius: var(--radius-pill);
-    transform: rotate(-1deg);
-  }
-
-  .hero__seal {
-    position: absolute;
-    top: -38px;
-    left: -34px;
+  .intro__grid {
     display: grid;
-    place-items: center;
-    align-content: center;
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 2.5px solid var(--ink);
-    color: var(--ink);
-    line-height: 1;
-    transform: rotate(-9deg);
-    box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.9);
-    z-index: 3;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-6);
+    align-items: start;
   }
 
-  .hero__seal .hand {
-    font-size: 1.25rem;
-    margin-bottom: -0.05em;
+  .intro__statement {
+    grid-column: 1 / span 10;
+    font-size: var(--text-2xl);
+    line-height: 1.15;
+    max-width: 30ch;
   }
 
-  .hero__seal strong {
-    font-family: var(--font-display);
-    font-size: 1.62rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .intro__photo {
+    grid-column: 1 / span 7;
   }
 
-  .hero__sticker {
-    position: absolute;
-    right: -18px;
-    bottom: 42px;
-    display: grid;
-    place-items: center;
-    gap: 0;
-    width: 108px;
-    height: 108px;
-    border-radius: 50%;
-    background: var(--yellow);
-    color: var(--ink);
-    border: 2.5px solid var(--ink);
-    transform: rotate(8deg);
-    box-shadow: 0 16px 28px -16px rgba(0, 0, 0, 0.9);
-    text-align: center;
-    line-height: 1;
-    z-index: 3;
-  }
-
-  .hero__sticker .hand {
-    font-size: 1.35rem;
-    margin-bottom: -2px;
-  }
-
-  .hero__sticker strong {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-  }
-
-  .hero__scroll {
-    position: absolute;
-    left: 50%;
-    bottom: 1.4rem;
-    transform: translateX(-50%);
-    width: 26px;
-    height: 42px;
-    border: 2px solid rgba(255, 248, 230, 0.35);
-    border-radius: var(--radius-pill);
-    z-index: 3;
-  }
-
-  .hero__scroll span {
-    position: absolute;
-    left: 50%;
-    top: 8px;
-    width: 4px;
-    height: 8px;
-    margin-left: -2px;
-    border-radius: 2px;
-    background: var(--gold);
-    animation: scroll-hint 1.8s ease-in-out infinite;
-  }
-
-  @keyframes scroll-hint {
-    0%,
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    60% {
-      transform: translateY(12px);
-      opacity: 0.2;
-    }
-  }
-
-  /* ---------------- Welcome ---------------- */
-  .welcome {
-    background: var(--paper);
-  }
-
-  .welcome__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-
-  .welcome__statement {
-    font-size: var(--step-2);
-    line-height: 1.18;
-    margin-bottom: var(--space-m);
-    max-width: 24ch;
-  }
-
-  .welcome__prose {
-    max-width: 54ch;
-    font-size: 0.99rem;
-    color: var(--ink-soft);
-    margin-bottom: 1.4rem;
-  }
-
-  .welcome__media {
-    position: relative;
-  }
-
-  .welcome__photo {
-    border: 3px solid var(--ink);
-    border-radius: var(--radius-l);
-    overflow: hidden;
-    transform: rotate(-2deg);
-    box-shadow: 16px 18px 0 -5px var(--gold);
-  }
-
-  .welcome__photo img {
+  .intro__photo img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-  }
-
-  .welcome__badge {
-    position: absolute;
-    right: -6px;
-    bottom: -34px;
-    background: var(--yellow);
-    border: 2px solid var(--ink);
     border-radius: var(--radius-m);
-    padding: 0.5rem 0.9rem;
-    font-size: 1.25rem;
-    line-height: 1.1;
-    text-align: center;
-    transform: rotate(5deg);
-    box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.7);
   }
 
-  .welcome__dots {
-    position: absolute;
-    left: -34px;
-    top: -30px;
-    width: 84px;
-    height: 84px;
-    background-image: radial-gradient(var(--gold-deep) 2.2px, transparent 2.2px);
-    background-size: 14px 14px;
-    z-index: -1;
-    opacity: 0.5;
+  .intro__text {
+    grid-column: 8 / span 5;
   }
 
-  /* ---------------- Features ---------------- */
-  .features__grid {
+  .intro__prose {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  /* ---------------- Beers ---------------- */
+  .bieren {
+    background: var(--nd-black);
+    color: var(--on-ink);
+  }
+
+  .bieren h2 {
+    color: var(--on-ink);
+  }
+
+  /* ---------------- What we do ---------------- */
+  .doen {
+    background: var(--nd-paper);
+    padding-top: 0;
+  }
+
+  .bieren + .doen {
+    padding-top: var(--space-section);
+  }
+
+  .doen__title {
+    margin-bottom: var(--space-7);
+  }
+
+  .doen__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.2rem, 3vw, 2rem);
+    gap: var(--space-6);
   }
 
-  .feature {
-    background: var(--white);
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius-l);
-    padding: clamp(1.4rem, 2.6vw, 2rem);
-    position: relative;
-    transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+  .doen__item {
+    border-top: var(--border-width) solid var(--nd-ink);
+    padding-top: var(--space-5);
   }
 
-  .feature:hover {
-    transform: translateY(-5px) rotate(-0.7deg);
-    box-shadow: var(--shadow-soft);
+  .doen__item h3 {
+    margin-bottom: var(--space-3);
   }
 
-  .feature__icon {
+  .doen__item p {
+    color: var(--color-text-muted);
+  }
+
+  /* ---------------- Speeltuin ---------------- */
+  .speeltuin {
+    background: var(--nd-cream);
+  }
+
+  .speeltuin__grid {
     display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--gold-light);
-    border: 1.5px solid var(--gold);
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
   }
 
-  .feature h3 {
-    font-size: var(--step-1);
-    margin-bottom: 0.6rem;
+  .featured,
+  .project-row {
+    color: inherit;
+    text-decoration: none;
   }
 
-  .feature p {
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-  }
-
-  /* ---------------- Beer preview ---------------- */
-  .bieren-preview__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.2rem, 3vw, 1.8rem);
-  }
-
-  /* ---------------- Stats ---------------- */
-  .stats {
-    background: var(--ink);
-    color: var(--cream);
-    padding-block: clamp(2.4rem, 5vw, 3.6rem);
-    position: relative;
+  .featured__media {
     overflow: hidden;
+    border-radius: var(--radius-m);
+    margin-bottom: var(--space-5);
   }
 
-  .stats::before {
-    content: '';
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    left: -100px;
-    bottom: -180px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(221, 175, 77, 0.35), transparent 70%);
+  .featured__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  .stats__grid {
-    position: relative;
+  .featured:hover img,
+  .project-row:hover img {
+    transform: scale(1.03);
+  }
+
+  .featured h3,
+  .project-row h3 {
+    margin-bottom: var(--space-2);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+
+  .featured:hover h3,
+  .project-row:hover h3 {
+    text-decoration-color: var(--nd-yellow);
+  }
+
+  .project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .project-list li {
+    margin: 0;
+    border-top: 1px solid var(--nd-line-strong);
+  }
+
+  .project-list li:last-child {
+    border-bottom: 1px solid var(--nd-line-strong);
+  }
+
+  .project-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
   }
 
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding-left: 1.1rem;
-    border-left: 2px solid rgba(221, 175, 77, 0.45);
+  .project-row img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  .stat__number {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--yellow);
+  .project-row p:last-child,
+  .featured p:last-child {
+    color: var(--color-text-muted);
   }
 
-  .stat__number span {
-    font-size: 0.45em;
-    margin-left: 0.1em;
-    color: var(--gold);
+  /* ---------------- Brouwers ---------------- */
+  .brouwers {
+    background: var(--nd-paper);
   }
 
-  .stat__label {
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    color: rgba(255, 248, 230, 0.68);
-    max-width: 16ch;
-  }
-
-  /* ---------------- Project preview ---------------- */
-  .speeltuin-preview__grid {
+  .brouwers__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.2rem, 3vw, 1.8rem);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 
-  /* ---------------- Brouwers preview ---------------- */
-  .brouwers-preview__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1.2rem, 3vw, 2rem);
+  .brouwer {
+    margin: 0;
   }
 
-  @media (max-width: 980px) {
-    .hero__grid,
-    .welcome__grid {
+  .brouwer img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    margin-bottom: var(--space-3);
+    filter: grayscale(1) contrast(1.05);
+    transition: filter var(--duration-base) var(--ease-out);
+  }
+
+  .brouwer:hover img {
+    filter: none;
+  }
+
+  .brouwer h3 {
+    font-size: var(--text-l);
+  }
+
+  .brouwer .meta {
+    margin: 0;
+  }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 960px) {
+    .intro__statement,
+    .intro__photo,
+    .intro__text {
+      grid-column: 1 / -1;
+    }
+
+    .speeltuin__grid {
       grid-template-columns: 1fr;
     }
 
-    .hero {
-      min-height: 0;
-      padding-top: 2.5rem;
-    }
-
-    .hero__media {
-      justify-self: start;
-      width: min(78%, 360px);
-      margin-top: 1rem;
-    }
-
-    .bieren-preview__grid,
-    .speeltuin-preview__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .features__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .brouwers-preview__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .stats__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem 1.5rem;
+    .brouwers__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 620px) {
-    .bieren-preview__grid,
-    .speeltuin-preview__grid,
-    .brouwers-preview__grid {
+  @media (max-width: 680px) {
+    .doen__grid {
       grid-template-columns: 1fr;
     }
 
-    .hero__media {
-      width: min(88%, 320px);
+    .brouwers__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .hero__seal {
-      width: 92px;
-      height: 92px;
-      top: -26px;
-      left: -20px;
+    .project-row {
+      grid-template-columns: 88px 1fr;
+      gap: var(--space-4);
     }
 
-    .hero__sticker {
-      width: 92px;
-      height: 92px;
-      right: -8px;
-      bottom: 24px;
-    }
-
-    .welcome__badge {
-      right: 0;
-      bottom: -44px;
+    .project-row img {
+      width: 88px;
+      height: 88px;
     }
   }
 </style>

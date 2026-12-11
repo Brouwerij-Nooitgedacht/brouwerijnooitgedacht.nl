@@ -36,24 +36,21 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: var(--font-sans);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.5rem 0.95rem;
+    font: 700 var(--text-s) / 1 var(--font-body);
+    padding: 0.65rem 1.1rem;
     border-radius: var(--radius-pill);
-    border: 1.5px solid var(--line-strong);
-    background: var(--white);
-    color: var(--ink);
+    border: var(--border-width) solid var(--nd-ink);
+    background: transparent;
+    color: var(--nd-ink);
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s var(--ease-bounce), border-color 0.2s;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
   }
 
   .copy:hover {
-    background: var(--cream);
-    border-color: var(--gold-deep);
-    transform: translateY(-2px);
+    background: var(--nd-ink);
+    color: var(--nd-white);
   }
 
   .copy__icon {

@@ -2,7 +2,6 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
 import CTABand from '../../components/CTABand.astro';
 import { site } from '../../data/site';
 
@@ -10,145 +9,222 @@ const page = await getEntry('paginas', 'speeltuin');
 if (!page) throw new Error('Speeltuin-pagina ontbreekt');
 const { Content } = await render(page);
 
-const projecten = (await getCollection('projecten')).sort((a, b) => a.data.volgorde - b.data.volgorde);
-const metBody = await Promise.all(
-  projecten.map(async (project) => ({
-    ...project,
-    Body: (await render(project)).Content,
-  }))
+// Agenda and Gerechten used to be their own pages; their copy now lives here as examples
+const agenda = await getEntry('paginas', 'agenda');
+const gerechten = await getEntry('paginas', 'gerechten');
+if (!agenda || !gerechten) throw new Error('Agenda- of gerechten-tekst ontbreekt');
+const { Content: AgendaContent } = await render(agenda);
+const { Content: GerechtenContent } = await render(gerechten);
+
+const projecten = await Promise.all(
+  (await getCollection('projecten'))
+    .sort((a, b) => a.data.volgorde - b.data.volgorde)
+    .map(async (project) => ({ ...project, Body: (await render(project)).Content }))
 );
+
+const calendarSrc =
+  'https://calendar.google.com/calendar/embed?height=600&wkst=2&bgcolor=%23FFFFFF&ctz=Europe%2FAmsterdam&mode=AGENDA&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&src=bW9iNHFoOWZhNzJwMGFpN3BzYmtkaGVubGdAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&color=%23DDAA4D';
+
+const gerechtFotos = [
+  { src: '/images/gerechten/hoofdgerecht-2.webp', alt: 'Hoofdgerecht bij een van onze bieren' },
+  { src: '/images/gerechten/hoofdgerecht-1.webp', alt: 'Vegetarisch hoofdgerecht met asperges en aardappel' },
+  { src: '/images/gerechten/nagerecht.webp', alt: 'Nagerecht bij een van onze bieren' },
+];
+
+const fmtDate = (d: Date) => d.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout title={page.data.titel} description={page.data.beschrijving}>
-  <PageHero
-    eyebrow={page.data.eyebrow}
-    title={page.data.titel}
-    intro={page.data.intro}
-    image="/images/projecten/fustlamp.webp"
-    imageAlt="Een lamp gemaakt van een gerecycled fust"
-    sticker="Speel mee!"
-  >
-    <a class="btn btn--gold" href="#projecten">Bekijk de projecten</a>
-    <a class="btn btn--ghost" href={`mailto:${site.email}?subject=Idee voor de speeltuin`}>
-      Dien een plan in
-    </a>
-  </PageHero>
+  <PageHero title={page.data.titel} intro={page.data.intro} image="/images/hero/speeltuin.jpg" focus="50% 50%" />
 
   <section class="section">
-    <div class="wrap speeltuin-intro">
+    <div class="wrap">
       <div class="prose" data-reveal>
         <Content />
-      </div>
-      <div class="speeltuin-intro__quote" data-reveal style="--reveal-delay:.1s">
-        <p class="hand">“Soms voeren we een snood plan uit. Meestal komt er bier uit.”</p>
-        <span>— Het kernteam</span>
       </div>
     </div>
   </section>
 
-  <section class="section section--cream" id="projecten">
+  <section class="section section--cream" aria-labelledby="projecten-titel">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Projecten</p>
-          <h2>Wat er allemaal borrelt</h2>
-        </div>
-        <p class="section-head__aside">
-          Iedereen kan een plan indienen. Van een bier voor een festival tot een kroonluchter
-          van een leeg fust.
-        </p>
-      </div>
+      <h2 id="projecten-titel" class="block-title">Wat er allemaal borrelt</h2>
 
-      <div class="projecten">
-        {metBody.map((project, index) => {
+      <div class="projects">
+        {projecten.map((project) => {
           const Body = project.Body;
           return (
-            <ProjectCard
-              project={project.data}
-              slug={project.id}
-              detail
-              reverse={index % 2 === 1}
-            >
-              <Body />
-            </ProjectCard>
+            <article class="project" id={project.id} data-reveal>
+              <div class="project__media">
+                <img src={project.data.foto} alt="" width="900" height="700" loading="lazy" />
+              </div>
+              <div class="project__text">
+                <h3>{project.data.titel}</h3>
+                <p class="meta">{project.data.categorie}, {fmtDate(project.data.datum)}</p>
+                <div class="prose">
+                  <Body />
+                </div>
+              </div>
+            </article>
           );
         })}
       </div>
     </div>
   </section>
 
+  <!-- Example: brewing and tasting together (was /speeltuin/agenda) -->
+  <section class="section" id="agenda" aria-labelledby="agenda-titel">
+    <div class="wrap split">
+      <div class="split__text" data-reveal>
+        <h2 id="agenda-titel" class="block-title">Samen brouwen en proeven</h2>
+        <p class="lead-in">{agenda.data.intro}</p>
+        <div class="prose">
+          <AgendaContent />
+        </div>
+      </div>
+      <div class="split__aside" data-reveal>
+        <iframe
+          src={calendarSrc}
+          title="Agenda van Brouwerij Nooitgedacht"
+          width="100%"
+          height="480"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example: dishes with our beers (was /speeltuin/gerechten) -->
+  <section class="section section--cream" id="gerechten" aria-labelledby="gerechten-titel">
+    <div class="wrap">
+      <div class="split" data-reveal>
+        <div class="split__text">
+          <h2 id="gerechten-titel" class="block-title">Gerechten bij onze bieren</h2>
+          <p class="lead-in">{gerechten.data.intro}</p>
+        </div>
+        <div class="prose split__aside">
+          <GerechtenContent />
+        </div>
+      </div>
+
+      <div class="dishes">
+        {gerechtFotos.map((foto) => (
+          <img src={foto.src} alt={foto.alt} width="1000" height="667" loading="lazy" data-reveal />
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CTABand
     title="Jouw idee in de speeltuin?"
-    text="Heb je een plan dat eigenlijk te leuk is om te laten liggen? Mail het ons. We denken graag mee, en brouwen misschien wel mee."
-    primary={{ label: 'Stuur je idee', href: `mailto:${site.email}?subject=Idee voor de speeltuin` }}
-    secondary={{ label: 'Word lid', href: '/contact' }}
-    image="/images/projecten/fustlamp.webp"
+    text="Heb je een plan dat te leuk is om te laten liggen? Mail het ons, we denken graag mee."
+    action={{ label: 'Stuur je idee', href: `mailto:${site.email}?subject=Idee voor de speeltuin` }}
   />
 </BaseLayout>
 
 <style>
-  .speeltuin-intro {
+  .block-title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-6);
+    max-width: 22ch;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .lead-in {
+    max-width: 52ch;
+  }
+
+  /* Projects: image and text side by side, divided by a single line */
+  .projects {
+    border-top: var(--border-width) solid var(--nd-ink);
+  }
+
+  .project {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--nd-line-strong);
+    scroll-margin-top: var(--header-h);
   }
 
-  .speeltuin-intro__quote {
-    background: var(--cream);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius-l);
-    padding: 1.6rem;
-    transform: rotate(1.5deg);
-    box-shadow: 10px 12px 0 -4px var(--gold);
+  .project__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-m);
   }
 
-  .speeltuin-intro__quote p {
-    font-size: 1.7rem;
-    line-height: 1.2;
-    margin-bottom: 0.8rem;
+  .project h3 {
+    font-size: var(--text-l);
+    margin-bottom: var(--space-2);
   }
 
-  .speeltuin-intro__quote span {
-    font-size: 0.75rem;
+  .project .prose {
+    color: var(--color-text-muted);
+  }
+
+  .project .prose :global(h2),
+  .project .prose :global(h3) {
+    font-family: var(--font-body);
+    font-size: var(--text-m);
     font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
+    letter-spacing: 0;
+    color: var(--nd-ink);
+    margin: var(--space-5) 0 var(--space-2);
   }
 
-  .section-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
   }
 
-  .section-head {
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line-strong);
+  #agenda,
+  #gerechten {
+    scroll-margin-top: var(--header-h);
   }
 
-  .section-head h2 {
-    font-size: var(--step-3);
+  .split__text .prose {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
   }
 
-  .section-head__aside {
-    max-width: 34ch;
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-    margin: 0;
+  iframe {
+    display: block;
+    border: 1px solid var(--nd-line-strong);
+    border-radius: var(--radius-m);
+    background: var(--nd-white);
   }
 
-  @media (max-width: 900px) {
-    .speeltuin-intro {
+  .dishes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  .dishes img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+  }
+
+
+  @media (max-width: 860px) {
+    .project,
+    .split {
       grid-template-columns: 1fr;
+      gap: var(--space-5);
     }
 
-    .section-head {
-      flex-direction: column;
-      align-items: flex-start;
+    .dishes {
+      grid-template-columns: 1fr;
     }
   }
 </style>
