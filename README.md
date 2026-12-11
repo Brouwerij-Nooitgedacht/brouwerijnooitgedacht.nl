@@ -9,17 +9,64 @@ bij de build als HTML gegenereerd. Geen database, geen server, geen cookies.
 
 ---
 
-## Snel beginnen
+## Lokaal draaien
+
+Vereist **Node 20 of nieuwer**.
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321
+npm run dev
+```
+
+Open daarna <http://localhost:4321>. De dev-server kijkt naar Astro-, Svelte-, CSS- en
+Markdown-bestanden en herlaadt automatisch.
+
+Overige commando's:
+
+```bash
 npm run build      # statische site in ./dist
-npm run preview    # bekijk ./dist lokaal
+npm run preview    # bekijk ./dist op http://localhost:4321
 npm run check      # TypeScript + Astro-diagnostiek
 ```
 
-Vereist Node 20 of nieuwer.
+`npm run preview` gebruikt dezelfde poort als `npm run dev`; draai je beide tegelijk, geef preview
+dan een andere poort:
+
+```bash
+npm run preview -- --port 4322
+```
+
+Bij de eerste start op een nieuwe machine kan `npm run dev` één keer een platform-specifieke
+Rollup-binary ophalen. Zie [Rollup-binary na Docker/macOS](#rollup-binary-na-dockermacos).
+
+### Vanuit Docker of een andere machine
+
+Standaard luistert de dev-server alleen op localhost. Wil je hem vanaf de host of een ander
+apparaat bereiken, start met:
+
+```bash
+npm run dev -- --host 0.0.0.0
+```
+
+Map vervolgens poort **4321** door. Voor een preview gelden dezelfde opties:
+
+```bash
+npm run preview -- --host 0.0.0.0 --port 4322
+```
+
+### Private studio lokaal
+
+De studio staat ook lokaal op <http://localhost:4321/studio/>. De versleutelde pagina wordt uit
+`public/studio/index.html` geserveerd; die zit bij de build. Het wachtwoord staat in `.env`.
+
+Is de versleutelde pagina nog niet aanwezig of heb je de studio-bron aangepast? Genereer hem dan:
+
+```bash
+npm run studio:build
+```
+
+Dit leest `STUDIO_PASSWORD` uit `.env`. Zonder wachtwoord wordt de bestaande versleutelde versie
+niet overschreven. Zie ook [Besloten studio (`/studio`)](#besloten-studio-studio).
 
 ---
 
