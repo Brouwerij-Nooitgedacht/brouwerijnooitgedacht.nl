@@ -19,6 +19,7 @@ import { createRequire } from 'node:module';
 import process from 'node:process';
 
 const require = createRequire(import.meta.url);
+const soft = process.argv.includes('--soft');
 
 function linuxLibc() {
   if (process.platform !== 'linux') return '';
@@ -91,7 +92,7 @@ try {
       'Run this on the machine where you start the dev server:\n\n' +
       '  rm -rf node_modules package-lock.json && npm install\n'
   );
-  process.exit(1);
+  process.exit(soft ? 0 : 1);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

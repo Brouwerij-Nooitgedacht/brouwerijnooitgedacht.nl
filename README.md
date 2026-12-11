@@ -23,6 +23,28 @@ Vereist Node 20 of nieuwer.
 
 ---
 
+## Rollup-binary na Docker/macOS
+
+Rollup 4 gebruikt een platform-specifieke native binary. Als je `node_modules` tussen
+Docker (Linux) en macOS deelt, kan `npm run dev` klagen dat bijvoorbeeld
+`@rollup/rollup-darwin-arm64` ontbreekt. Dat is een bekende npm-bug met optionele dependencies.
+
+Het project lost dit zelf op: `scripts/ensure-rollup.mjs` draait bij `npm install`, `npm run dev`
+en `npm run build`, controleert de binary voor jouw OS/architectuur en haalt alleen die package op
+zonder de rest van `node_modules` aan te raken. Je hoeft dus meestal alleen opnieuw `npm run dev`
+te draaien.
+
+Als het toch misgaat, doe dit **op de machine waar je de dev-server start** (niet in de container):
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+Deel `node_modules` liever niet tussen macOS en Linux/Docker.
+
+---
+
 ## Hoe het project in elkaar zit
 
 ```

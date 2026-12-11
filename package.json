@@ -13,7 +13,7 @@
     "studio:build": "node scripts/build-studio.mjs",
     "studio:plain": "node scripts/build-studio.mjs --plain",
     "prebuild": "node scripts/ensure-rollup.mjs && node scripts/build-studio.mjs --optional",
-    "postinstall": "node scripts/ensure-rollup.mjs",
+    "postinstall": "node scripts/ensure-rollup.mjs --soft",
     "predev": "node scripts/ensure-rollup.mjs"
   },
   "dependencies": {
