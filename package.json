@@ -12,7 +12,9 @@
     "deploy": "npm run build && wrangler pages deploy dist",
     "studio:build": "node scripts/build-studio.mjs",
     "studio:plain": "node scripts/build-studio.mjs --plain",
-    "prebuild": "node scripts/build-studio.mjs --optional"
+    "prebuild": "node scripts/ensure-rollup.mjs && node scripts/build-studio.mjs --optional",
+    "postinstall": "node scripts/ensure-rollup.mjs",
+    "predev": "node scripts/ensure-rollup.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.6",

@@ -1,3 +1,6 @@
+# Studio zonder slash → met slash
+/studio   /studio/  301
+
 # Oude WordPress/WooCommerce-URL's naar de nieuwe structuur
 /winkel                /bieren                  301
 /winkel/*              /bieren                  301

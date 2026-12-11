@@ -4,7 +4,7 @@ beschrijving: Brouwerij Nooitgedacht is een Utrechtse vriendenclub die sinds 201
 eyebrow: Sinds 2017 · Utrecht
 hero_titel: Bier met een verhaal. En een hoop bubbels.
 hero_tekst: Een vriendenclub die lekkere biertjes brouwt en leuke dingen doet rondom het fenomeen bier. Proef mee, denk mee en borrel vooral mee.
-statement: Nooitgedacht is een vereniging waar je fan of lid van kunt worden. Onze bieren proef je bij ons, tijdens activiteiten en in diverse winkels.
+statement: Nooitgedacht is een vereniging waar je fan of lid van kunt worden — en waar het altijd een beetje borrelt.
 ---
 
 Experimenteren zit in onze genen. We hebben geregeld brouwsessies met nieuwe recepten en toffe experimenten. Een deel van onze bieren brouwen we professioneel; om eerlijk te zijn besteden we dat uit en zijn we dus huurbrouwers. Inmiddels is de brouwcapaciteit binnen onze vereniging gegroeid naar drie 25 liter installaties en een van 50 liter.

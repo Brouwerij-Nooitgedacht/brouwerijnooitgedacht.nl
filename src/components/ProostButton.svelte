@@ -86,7 +86,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--step-0);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.1;
     cursor: pointer;
     text-decoration: none;

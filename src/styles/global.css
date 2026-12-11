@@ -1,9 +1,59 @@
-@import '@fontsource/raleway/300.css';
-@import '@fontsource/raleway/400.css';
-@import '@fontsource/raleway/600.css';
-@import '@fontsource/raleway/700.css';
-@import '@fontsource/raleway/800.css';
-@import '@fontsource/caveat/600.css';
+@font-face {
+  font-family: 'ITC Avant Garde';
+  src: url('/fonts/itc-avant-garde-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde';
+  src: url('/fonts/itc-avant-garde-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde';
+  src: url('/fonts/itc-avant-garde-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ITC Avant Garde';
+  src: url('/fonts/itc-avant-garde-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/caveat-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* =========================================================
    Brouwerij Nooitgedacht — design tokens
@@ -13,18 +63,19 @@
   --ink: #1b1b1b;
   --ink-2: #2c2a26;
   --ink-soft: #4a463f;
-  --gold: #ddaf4d;
+  --gold: #e6b84e;
   --gold-deep: #8a6418;
-  --gold-light: #f3d99b;
-  --yellow: #fdcf32;
-  --cream: #fff8e6;
-  --paper: #fffdf7;
+  --gold-light: #f6dda4;
+  --yellow: #ffd84d;
+  --cream: #fff9ea;
+  --paper: #fffdf6;
   --white: #ffffff;
   --line: rgba(27, 27, 27, 0.12);
   --line-strong: rgba(27, 27, 27, 0.24);
 
   /* Type */
-  --font-sans: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'ITC Avant Garde', 'Montserrat', 'Arial Narrow', Impact, sans-serif;
   --font-hand: 'Caveat', 'Segoe Script', cursive;
 
   --step--1: clamp(0.82rem, 0.8rem + 0.12vw, 0.9rem);
@@ -46,13 +97,13 @@
   --section: clamp(3.2rem, 6vw, 5.5rem);
 
   /* Shape */
-  --radius-s: 10px;
-  --radius-m: 18px;
-  --radius-l: 30px;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 18px 45px -24px rgba(27, 27, 27, 0.45);
-  --shadow-card: 0 26px 60px -32px rgba(27, 27, 27, 0.5);
+  --shadow-soft: 0 18px 40px -30px rgba(27, 27, 27, 0.4);
+  --shadow-card: 0 26px 55px -30px rgba(27, 27, 27, 0.46);
   --header-h: 78px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -81,7 +132,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--step-0);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -114,10 +165,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-sans);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   margin: 0;
 }
@@ -130,8 +181,8 @@ h2 {
 }
 h3 {
   font-size: var(--step-2);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
 }
 h4 {
   font-size: var(--step-1);
@@ -370,12 +421,13 @@ strong {
   background: var(--btn-bg);
   color: var(--btn-fg);
   border: 2px solid var(--ink);
-  padding: 0.85rem 1.6rem;
+  padding: 0.9rem 1.55rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: var(--step-0);
-  letter-spacing: 0.01em;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -397,13 +449,13 @@ strong {
 }
 
 .btn--gold {
-  --btn-bg: var(--gold);
+  --btn-bg: var(--yellow);
   --btn-fg: var(--ink);
   border-color: var(--gold-deep);
 }
 
 .btn--gold:hover {
-  --btn-bg: var(--yellow);
+  --btn-bg: var(--gold);
   color: var(--ink);
 }
 
@@ -432,8 +484,8 @@ strong {
 }
 
 .btn--sm {
-  padding: 0.55rem 1.1rem;
-  font-size: var(--step--1);
+  padding: 0.58rem 1rem;
+  font-size: 0.64rem;
 }
 
 .arrow-link {
@@ -467,7 +519,7 @@ strong {
 .card {
   position: relative;
   background: var(--white);
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-l);
   padding: clamp(1.3rem, 2.5vw, 2rem);
   box-shadow: var(--shadow-soft);
@@ -479,7 +531,7 @@ strong {
 }
 
 .card:hover {
-  transform: translateY(-6px) rotate(-0.5deg);
+  transform: translateY(-6px) rotate(-0.4deg);
   box-shadow: var(--shadow-card);
   border-color: var(--gold);
 }

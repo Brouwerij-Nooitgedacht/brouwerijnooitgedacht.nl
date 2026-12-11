@@ -119,6 +119,70 @@ bedienen en heeft een skip-link.
 
 ---
 
+## Besloten studio (`/studio`)
+
+De site bevat een private ontwerpstudio voor brieven, posters, flyers en social posts, in de
+Nooitgedacht-huisstijl. Hij staat op <https://brouwerijnooitgedacht.nl/studio/> en is met een
+wachtwoord beveiligd.
+
+De studio is **één zelfstandige HTML-pagina** die met AES-256-GCM versleuteld in
+`public/studio/index.html` staat. De browser ontsleutelt hem pas na het juiste wachtwoord
+(PBKDF2-SHA256, 310.000 rondes). Er is geen server, geen database en er wordt niets verstuurd.
+Bezoekers die geen wachtwoord hebben zien alleen het lock-scherm; de bron bevat geen leesbare
+ontwerpen.
+
+### Wat zit erin
+
+- **Sjablonen:** brief, poster proefavond, flyer brouwsessie, uitnodiging, bierkaart,
+  Instagram vierkant/story/post, LinkedIn banner, Facebook post, carousel en blanco formaten.
+- **Formaten:** A4/A5/A3/Letter, Instagram 1:1, 4:5 en 9:16, LinkedIn, Facebook en presentatie.
+- **Bewerken:** tekst, vormen, iconen (bier, fles, hop, fust, bubbels…), afbeeldingen, kleuren,
+  lagen, undo/redo, marges en hulpijnen.
+- **Exporteren:** PNG (1×/2×/3×), PDF/printen met snijtekens, en ontwerpen opslaan/openen als
+  JSON. Ontwerpen worden automatisch in de browser bewaard.
+- **Huisstijl:** ITC Avant Garde (koppen), Montserrat (tekst) en Caveat (handschrift), met het
+  officiële logo uit `src/design/`. De fonts en logo's zitten als data-URI in de versleutelde
+  pagina, dus de studio werkt zonder externe assets.
+
+### Wachtwoord en opnieuw bouwen
+
+Het wachtwoord staat **niet** in de bron of in deze README. Lokaal staat het in `.env`
+(`STUDIO_PASSWORD=...`, gitignored); op Cloudflare zet je het als build-environment-variabele.
+
+```bash
+npm run studio:build     # versleutelt studio-src/studio.html → public/studio/index.html
+npm run studio:plain     # schrijft een onversleutelde testversie naar /tmp
+```
+
+`npm run build` draait eerst `scripts/build-studio.mjs --optional`: als `STUDIO_PASSWORD` is gezet,
+wordt de studio opnieuw versleuteld; anders blijft de bestaande versleutelde versie staan. Zo kan
+Cloudflare ook bouwen zonder het wachtwoord in de buildomgeving (de versleutelde pagina is dan
+meegecommit).
+
+**Wachtwoord wijzigen:** pas `STUDIO_PASSWORD` aan (in `.env`) en run `npm run studio:build`,
+daarna opnieuw deployen. Het oude wachtwoord werkt daarna niet meer.
+
+### Bestanden
+
+```
+studio-src/
+├── studio.html          # de editor (bron, met placeholders voor fonts/logo's)
+├── lock.html            # het wachtwoordscherm
+├── logo-black.webp      # breed logo, zwart
+├── logo-white.webp      # gestapeld logo, wit
+└── logo-black-square.webp
+public/fonts/            # ITC Avant Garde + Montserrat + Caveat (woff2)
+scripts/build-studio.mjs # injecteert assets + versleutelt
+public/studio/index.html # gegenereerde, versleutelde pagina (meecommitten)
+```
+
+De studio is `noindex, nofollow`, krijgt `Cache-Control: no-store` via `public/_headers` en staat
+niet in de sitemap. De link staat alleen klein in de footer.
+
+> **Let op:** dit is client-side encryptie. Het houdt casual bezoekers en zoekmachines buiten,
+> maar iemand die het bestand heeft kan offline op het wachtwoord proberen. Gebruik een lang
+> wachtwoord. Voor identiteitsgebaseerde toegang is Cloudflare Access (Zero Trust) de betere optie.
+
 ## Wat er (nog) niet is
 
 De huidige site is een WordPress/WooCommerce-website. In deze eerste statische versie is **geen
@@ -195,12 +259,15 @@ De domein- en e-mailmigratie staan apart beschreven in
 
 ## Ontwerpkeuzes
 
-- **Palet** uit de bestaande Grow-thema en het logo: zwart `#1b1b1b`, goud `#ddaf4d`,
-  lichtgoud `#f3d99b`, markeergeel `#fdcf32` en crème `#fff8e6`.
-- **Typografie**: Raleway (zoals de huidige site) in de weights 300–800, plus Caveat voor
-  handgeschreven accenten.
-- **Vormtaal**: afgeronde kaarten, gedraaide fotolijsten, gouden offset-schaduwen, stip-patronen
-  en bubbels. Speels, maar de tekst blijft leidend.
+- **Palet** uit het logo: zwart `#1b1b1b`, goud `#e6b84e`, lichtgoud `#f6dda4`,
+  markeergeel `#ffd84d`, crème `#fff9ea` en papier `#fffdf6`.
+- **Typografie** uit `src/design/`: ITC Avant Garde voor koppen, Montserrat voor tekst en Caveat
+  voor handgeschreven accenten. De site host de subset-fonts zelf in `public/fonts/`.
+- **Logo's** uit `src/design/`: het brede kleurenlogo in de header, de zwarte gestapelde variant
+  in de footer.
+- **Vormtaal**: een donkere preheader, hairline-boven sectionkoppen, uppercase navigatie,
+  afgeronde kaarten, gedraaide fotolijsten, gouden offset-schaduwen, stip-patronen en bubbels.
+  Speels, maar de tekst blijft leidend.
 - **Contrast**: donker goud (`#8a6418`) wordt gebruikt voor kleine tekst op licht, zodat de
   contrastverhouding boven WCAG AA blijft.
 - **Afbeeldingen** komen uit de huidige site (logo, brouwersfoto's, flessen, projectfoto's).
@@ -215,4 +282,6 @@ De domein- en e-mailmigratie staan apart beschreven in
 | `npm run build` | productiebuild naar `dist/`                    |
 | `npm run preview` | statische preview van `dist/`                |
 | `npm run check` | Astro/TypeScript-controle (0 fouten op dit moment) |
+| `npm run studio:build` | studio versleutelen met `STUDIO_PASSWORD` |
+| `npm run studio:plain` | onversleutelde testversie in `/tmp` |
 | `npm run deploy`| build + `wrangler pages deploy dist`           |

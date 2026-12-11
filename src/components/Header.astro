@@ -1,9 +1,17 @@
 ---
 import Nav from '../components/Nav.svelte';
-import { nav, cta } from '../data/site';
+import { nav, cta, site } from '../data/site';
 
 const current = Astro.url.pathname;
 ---
+
+<div class="preheader">
+  <div class="wrap preheader__inner">
+    <span class="preheader__left">Brouwerij Nooitgedacht · Utrecht</span>
+    <span class="preheader__mid">Sinds 2017 · Bier met een verhaal</span>
+    <a class="preheader__mail" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header__inner">
@@ -22,6 +30,50 @@ const current = Astro.url.pathname;
 </header>
 
 <style>
+  .preheader {
+    background: var(--ink);
+    color: rgba(255, 248, 230, 0.68);
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .preheader__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 32px;
+  }
+
+  .preheader__mid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: rgba(255, 248, 230, 0.42);
+  }
+
+  .preheader__mid::before,
+  .preheader__mid::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.8;
+  }
+
+  .preheader__mail {
+    color: var(--gold-light);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+  }
+
+  .preheader__mail:hover {
+    color: var(--yellow);
+  }
+
   .site-header {
     position: sticky;
     top: 0;
@@ -48,7 +100,7 @@ const current = Astro.url.pathname;
 
   .brand__logo {
     width: auto;
-    height: 40px;
+    height: 38px;
     transition: transform 0.4s var(--ease-bounce);
   }
 
@@ -56,9 +108,24 @@ const current = Astro.url.pathname;
     transform: rotate(-1.6deg) scale(1.03);
   }
 
+  @media (max-width: 700px) {
+    .preheader__mid {
+      display: none;
+    }
+    .preheader__mail {
+      display: none;
+    }
+    .preheader__inner {
+      min-height: 28px;
+    }
+    .preheader {
+      font-size: 0.58rem;
+    }
+  }
+
   @media (max-width: 520px) {
     .brand__logo {
-      height: 32px;
+      height: 30px;
     }
   }
 </style>

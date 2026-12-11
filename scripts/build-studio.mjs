@@ -40,7 +40,7 @@ const hasOutput = fs.existsSync(OUT);
 // --- read + inject assets -------------------------------------------------
 const read = (file) => fs.readFileSync(path.join(SRC, file));
 const base64 = (file) => read(file).toString('base64');
-const font = (file) => base64(path.join('fonts', file));
+const font = (file) => fs.readFileSync(path.join(ROOT, 'public', 'fonts', file)).toString('base64');
 const image = (file, mime) => `data:${mime};base64,${base64(file)}`;
 
 let html = fs.readFileSync(path.join(SRC, 'studio.html'), 'utf8');

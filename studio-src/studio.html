@@ -20,8 +20,8 @@
 
 /* ============================================================
    NOOITGEDACHT Studio — single file editor
-   Brand: navy #1b1b1b, cream #fff8e6, yellow #fdcf32,
-          teal #ddaf4d, red #b4552f, green #6c7a3f
+   Brand: navy #1b1b1b, cream #fff9ea, yellow #ffd84d,
+          teal #e6b84e, red #b4552f, green #6c7a3f
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -30,17 +30,17 @@
   --ink-rgb:27,27,27;
   --accent-rgb:253,207,50;
   --accent2-rgb:221,175,77;
-  --cream:#fff8e6;
-  --paper:#fffdf7;
+  --cream:#fff9ea;
+  --paper:#fffdf6;
   --panel:#fbf5e6;
   --canvas:#f0e6cf;
   --line:#e6dcc4;
   --line-2:#d6c9ab;
   --muted:#6b665c;
   --muted-2:#9a9282;
-  --yellow:#fdcf32;
+  --yellow:#ffd84d;
   --yellow-soft:#fbe6a8;
-  --teal:#ddaf4d;
+  --teal:#e6b84e;
   --red:#b4552f;
   --green:#6c7a3f;
   --blue:#c9a45f;
@@ -235,7 +235,7 @@ button{cursor:pointer}
 }
 .page-clip{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:var(--paper)}
 .page.dragover{box-shadow:0 0 0 3px var(--yellow),0 18px 50px rgba(var(--ink-rgb),.2)}
-.page-bg{position:absolute;inset:0;background:#fffdf7}
+.page-bg{position:absolute;inset:0;background:#fffdf6}
 .page-pattern{position:absolute;inset:0;background-repeat:repeat;opacity:.4;pointer-events:none}
 .page-guides{position:absolute;inset:0;pointer-events:none;z-index:1}
 .guide-margin{position:absolute;border:calc(1px / var(--z)) dashed rgba(var(--accent2-rgb),.5);border-radius:1px}
@@ -559,18 +559,18 @@ body.export-transparent .page-pattern{display:none !important}
   --navy:#1b1b1b;
   --navy-80:rgba(27,27,27,.8);
   --ink-rgb:27,27,27;
-  --cream:#fff8e6;
-  --paper:#fffdf7;
+  --cream:#fff9ea;
+  --paper:#fffdf6;
   --panel:#fbf5e6;
   --canvas:#f0e6cf;
   --line:#e6dcc4;
   --line-2:#d6c9ab;
   --muted:#6b665c;
   --muted-2:#9a9282;
-  --yellow:#fdcf32;
+  --yellow:#ffd84d;
   --yellow-soft:#fbe6a8;
   --accent-rgb:253,207,50;
-  --teal:#ddaf4d;
+  --teal:#e6b84e;
   --accent2-rgb:221,175,77;
   --red:#b4552f;
   --green:#6c7a3f;
@@ -832,7 +832,7 @@ body.export-transparent .page-pattern{display:none !important}
         <div class="shortcut"><span>Meerdere selecteren</span><span class="keys"><span class="kbd">Shift</span><span class="kbd">klik</span></span></div>
         <div class="shortcut"><span>Hoek vastzetten bij schalen</span><span class="keys"><span class="kbd">Shift</span><span class="kbd">sleep</span></span></div>
       </div>
-      <div class="help-note"><b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3) of als PNG voor social media. Bij printen kies je zelf “Achtergrondafbeeldingen” aan in het printvenster, zodat patronen en vlakken meekomen.<br><br><b>Achtergrond.</b> Strooi gereedschap over de pagina via <em>Iconen → Iconen strooien</em>. Afstand, grootte, aantal en kleur stel je daar in; de iconen overlappen elkaar nooit en blijven van je tekst af.<br><br><b>Huisstijl.</b> Koppen in Bebas Neue, broodtekst in Roboto, handgeschreven accenten in Caveat. Kleuren: navy <span class="kbd">#1b1b1b</span>, crème <span class="kbd">#fff8e6</span>, geel <span class="kbd">#fdcf32</span>, teal <span class="kbd">#ddaf4d</span>, rood <span class="kbd">#b4552f</span>, groen <span class="kbd">#6c7a3f</span>.</div>
+      <div class="help-note"><b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3) of als PNG voor social media. Bij printen kies je zelf “Achtergrondafbeeldingen” aan in het printvenster, zodat patronen en vlakken meekomen.<br><br><b>Achtergrond.</b> Strooi gereedschap over de pagina via <em>Iconen → Iconen strooien</em>. Afstand, grootte, aantal en kleur stel je daar in; de iconen overlappen elkaar nooit en blijven van je tekst af.<br><br><b>Huisstijl.</b> Koppen in Bebas Neue, broodtekst in Roboto, handgeschreven accenten in Caveat. Kleuren: navy <span class="kbd">#1b1b1b</span>, crème <span class="kbd">#fff9ea</span>, geel <span class="kbd">#ffd84d</span>, teal <span class="kbd">#e6b84e</span>, rood <span class="kbd">#b4552f</span>, groen <span class="kbd">#6c7a3f</span>.</div>
     </div>
   </div>
 </div>
@@ -1015,12 +1015,12 @@ function shapePreview(key) {
 const A4 = { w: 794, h: 1123 };
 
 const INK = '#1b1b1b';
-const CREAM = '#fff8e6';
-const PAPER = '#fffdf7';
-const YELLOW = '#fdcf32';
-const GOLD = '#ddaf4d';
+const CREAM = '#fff9ea';
+const PAPER = '#fffdf6';
+const YELLOW = '#ffd84d';
+const GOLD = '#e6b84e';
 const GOLD_DEEP = '#8a6418';
-const GOLD_LIGHT = '#f3d99b';
+const GOLD_LIGHT = '#f6dda4';
 const MUTED = '#6b665c';
 const BODY = '#3a352c';
 
@@ -1167,7 +1167,7 @@ const TEMPLATES = [
         page: { preset: 'a4p', w: 794, h: 1123, bg: PAPER, pattern: false },
         elements: [
           tTxt('BIERKAART', { x: 58, y: 64, w: 520, font: 'ITC Avant Garde', size: 62, color: INK }),
-          tImg({ x: 604, y: 52, w: 110, h: 62, src: LOGO_STACK, name: 'Logo', fit: 'contain' }),
+          tImg({ x: 590, y: 62, w: 170, h: 44, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
           tTxt('WAT ER IN DE KETEL ZIT', { x: 60, y: 132, w: 400, size: 9, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
           tRect({ x: 60, y: 162, w: 674, h: 2, fill: INK, name: 'Lijn' }),
           tTxt('Nooit Genoeg', { x: 60, y: 206, w: 420, font: 'ITC Avant Garde', size: 36, color: INK }),
@@ -1400,8 +1400,8 @@ window.BRAND = {
   logo: { file: '__LOGO_BLACK__', w: 220, h: 57, fit: 'contain' },
   logoLabel: 'Nooitgedacht-logo',
   ink: '#1b1b1b',
-  paper: '#fffdf7',
-  accent: '#fdcf32',
+  paper: '#fffdf6',
+  accent: '#ffd84d',
   bodyFont: 'Montserrat',
   displayFont: 'ITC Avant Garde',
   handFont: 'Caveat',
@@ -1410,17 +1410,17 @@ window.BRAND = {
     { label: 'Montserrat (tekst)', value: 'Montserrat' },
     { label: 'Caveat (handschrift)', value: 'Caveat' }
   ],
-  colors: ['#1b1b1b', '#fffdf7', '#fff8e6', '#fdcf32', '#ddaf4d', '#8a6418', '#f3d99b', '#b4552f', '#6c7a3f', '#6b665c'],
+  colors: ['#1b1b1b', '#fffdf6', '#fff9ea', '#ffd84d', '#e6b84e', '#8a6418', '#f6dda4', '#b4552f', '#6c7a3f', '#6b665c'],
   patternTitle: 'Nooitgedacht-patroon',
   iconHint: 'Bier, bubbels en brouwen',
   iconSection: 'Bier & brouwen',
   scatterPalettes: {
-    goud: ['#fdcf32', '#ddaf4d', '#f3d99b', '#8a6418'],
-    bier: ['#1b1b1b', '#ddaf4d', '#fdcf32', '#fff8e6'],
+    goud: ['#ffd84d', '#e6b84e', '#f6dda4', '#8a6418'],
+    bier: ['#1b1b1b', '#e6b84e', '#ffd84d', '#fff9ea'],
     inkt: ['#1b1b1b']
   },
   scatterNavyKey: 'inkt',
-  helpNote: '<b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3) of als PNG voor social media. Bij printen kies je zelf \u201cAchtergrondafbeeldingen\u201d aan in het printvenster, zodat patronen en vlakken meekomen.<br><br><b>Achtergrond.</b> Strooi bier- en brouwiconen over de pagina via <em>Iconen \u2192 Iconen strooien</em>. Afstand, grootte, aantal en kleur stel je daar in; de iconen overlappen elkaar nooit en blijven van je tekst af.<br><br><b>Huisstijl.</b> Koppen in ITC Avant Garde, broodtekst in Montserrat, handgeschreven accenten in Caveat. Kleuren: inkt <span class="kbd">#1b1b1b</span>, cr\u00e8me <span class="kbd">#fff8e6</span>, geel <span class="kbd">#fdcf32</span>, goud <span class="kbd">#ddaf4d</span>, diepgoud <span class="kbd">#8a6418</span>.',
+  helpNote: '<b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3) of als PNG voor social media. Bij printen kies je zelf \u201cAchtergrondafbeeldingen\u201d aan in het printvenster, zodat patronen en vlakken meekomen.<br><br><b>Achtergrond.</b> Strooi bier- en brouwiconen over de pagina via <em>Iconen \u2192 Iconen strooien</em>. Afstand, grootte, aantal en kleur stel je daar in; de iconen overlappen elkaar nooit en blijven van je tekst af.<br><br><b>Huisstijl.</b> Koppen in ITC Avant Garde, broodtekst in Montserrat, handgeschreven accenten in Caveat. Kleuren: inkt <span class="kbd">#1b1b1b</span>, cr\u00e8me <span class="kbd">#fff9ea</span>, geel <span class="kbd">#ffd84d</span>, goud <span class="kbd">#e6b84e</span>, diepgoud <span class="kbd">#8a6418</span>.',
   modalIntro: 'Drukwerk of social: A4 en A5, Instagram, LinkedIn en Facebook. Alles in de Nooitgedacht-huisstijl \u2014 kies een sjabloon, pas het aan en exporteer als PDF of PNG.',
   iconFallback: 'bier'
 };
@@ -1763,7 +1763,7 @@ window.BRAND = {
     const p = doc.page;
     dom.page.style.width = p.w + 'px';
     dom.page.style.height = p.h + 'px';
-    dom.pageBg.style.background = p.bg || '#fffdf7';
+    dom.pageBg.style.background = p.bg || '#fffdf6';
     dom.pagePattern.style.backgroundImage = p.pattern ? patternURI() : 'none';
 
     const frag = document.createDocumentFragment();
@@ -2769,7 +2769,7 @@ window.BRAND = {
   function addShape(shape) {
     const p = doc.page;
     const base = shape === 'line' ? { w: 360, h: 8 } : shape === 'squiggle' ? { w: 420, h: 110 } : { w: 300, h: 220 };
-    const el = makeEl('shape', Object.assign({ shape: shape, fill: shape === 'line' || shape === 'squiggle' ? '#ddaf4d' : '#fdcf32' }, base));
+    const el = makeEl('shape', Object.assign({ shape: shape, fill: shape === 'line' || shape === 'squiggle' ? '#e6b84e' : '#ffd84d' }, base));
     centerOnPage(el);
     addElement(el);
   }
@@ -4465,7 +4465,7 @@ window.BRAND = {
     if (!d || !d.page) return emptyDoc();
     d.page.w = clamp(Number(d.page.w) || 794, 100, 5000);
     d.page.h = clamp(Number(d.page.h) || 1123, 100, 5000);
-    d.page.bg = d.page.bg || '#fffdf7';
+    d.page.bg = d.page.bg || '#fffdf6';
     d.elements = (d.elements || []).filter(e => e && e.type).map(e => Object.assign({ id: uid(), x: 0, y: 0, w: 100, h: 100, rot: 0, opacity: 1 }, e));
     d.title = d.title || 'Naamloos ontwerp';
     return d;
