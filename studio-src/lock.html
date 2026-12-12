@@ -5,231 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Besloten ontwerpstudio van Brouwerij Nooitgedacht.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffd84d">
+<meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" href="/favicon.png">
 <title>Nooitgedacht Studio — besloten</title>
 <style>
-  @font-face{font-family:'ITC Avant Garde';src:url('/fonts/itc-avant-garde-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:'ITC Avant Garde';src:url('/fonts/itc-avant-garde-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
   @font-face{font-family:'Montserrat';src:url('/fonts/montserrat-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Montserrat';src:url('/fonts/montserrat-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-  :root{
-    --ink:#1b1b1b;
-    --cream:#fff9ea;
-    --paper:#fffdf6;
-    --yellow:#ffd84d;
-    --gold:#e6b84e;
-    --gold-deep:#8a6418;
-    --line:rgba(27,27,27,.16);
-    --font:'Montserrat',ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
+</style>
+<!-- design tokens (src/styles/tokens.css), injected by scripts/build-studio.mjs -->
+<style>__ND_TOKENS_CSS__</style>
+<style>
   *,*::before,*::after{box-sizing:border-box}
   html,body{min-height:100%}
   body{
-    margin:0;
-    font-family:var(--font);
-    color:var(--ink);
-    background:
-      radial-gradient(circle at 78% 12%,rgba(221,175,77,.34),transparent 34%),
-      radial-gradient(circle at 12% 88%,rgba(253,207,50,.26),transparent 32%),
-      var(--cream);
-    display:flex;
-    flex-direction:column;
-    min-height:100vh;
-    overflow-x:hidden;
+    margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+    font-family:var(--font-body);color:var(--nd-white);background:var(--nd-black);
+    -webkit-font-smoothing:antialiased;
   }
-  .bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-  .bubbles i{
-    position:absolute;
-    bottom:-12vh;
-    display:block;
-    border-radius:50%;
-    border:1.5px solid rgba(138,100,24,.45);
-    background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),rgba(221,175,77,.16) 58%,rgba(221,175,77,.03));
-    animation:rise linear infinite;
-    opacity:.65;
-  }
-  .bubbles i:nth-child(1){left:6%;width:22px;height:22px;animation-duration:16s;animation-delay:-2s}
-  .bubbles i:nth-child(2){left:16%;width:54px;height:54px;animation-duration:22s;animation-delay:-9s}
-  .bubbles i:nth-child(3){left:31%;width:14px;height:14px;animation-duration:13s;animation-delay:-5s}
-  .bubbles i:nth-child(4){left:48%;width:38px;height:38px;animation-duration:19s;animation-delay:-12s}
-  .bubbles i:nth-child(5){left:64%;width:18px;height:18px;animation-duration:15s;animation-delay:-7s}
-  .bubbles i:nth-child(6){left:78%;width:68px;height:68px;animation-duration:26s;animation-delay:-15s}
-  .bubbles i:nth-child(7){left:89%;width:30px;height:30px;animation-duration:18s;animation-delay:-4s}
-  .bubbles i:nth-child(8){left:56%;width:10px;height:10px;animation-duration:12s;animation-delay:-10s}
-  .bubbles::before,.bubbles::after{
-    content:"";
-    position:absolute;
-    border-radius:50%;
-    border:1.5px solid rgba(138,100,24,.28);
-    background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85),rgba(221,175,77,.14) 58%,rgba(221,175,77,.03));
-  }
-  .bubbles::before{width:150px;height:150px;right:8%;top:14%}
-  .bubbles::after{width:64px;height:64px;left:9%;bottom:18%}
-  @keyframes rise{
-    0%{transform:translate3d(0,0,0);opacity:0}
-    12%{opacity:.7}
-    88%{opacity:.5}
-    100%{transform:translate3d(18px,-118vh,0);opacity:0}
-  }
-  .shell{
-    position:relative;
-    z-index:1;
-    flex:1;
-    display:grid;
-    place-items:center;
-    padding:clamp(1.2rem,4vw,3rem) 1.2rem;
-  }
+  /* homepage-style bubbles: flat rings in the logo yellows + white */
+  .bubbles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+  .shell{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:clamp(1.5rem,5vw,4rem) 1.2rem}
+  /* centered panel: solid ink card on the black page, bubbles pass behind it */
   .gate{
-    width:min(100%,560px);
-    background:rgba(255,253,247,.94);
-    border:2px solid var(--ink);
-    border-radius:30px;
-    padding:clamp(1.5rem,4vw,2.6rem);
-    box-shadow:14px 16px 0 -4px var(--gold),0 40px 80px -50px rgba(27,27,27,.6);
-    position:relative;
-    overflow:hidden;
+    width:min(100%,500px);text-align:center;
+    background:var(--nd-ink);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-l);
+    padding:clamp(1.8rem,5vw,3rem) clamp(1.4rem,5vw,3rem);
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.9);
   }
-  .gate::after{
-    content:"";
-    position:absolute;
-    right:-70px;
-    top:-90px;
-    width:240px;
-    height:240px;
-    border-radius:50%;
-    border:2px dashed rgba(138,100,24,.3);
-    pointer-events:none;
-  }
-  .logo{display:block;width:min(230px,62%);height:auto;margin-bottom:1.4rem}
-  .eyebrow{
-    display:flex;align-items:center;gap:.55rem;
-    margin:0 0 .55rem;
-    font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--gold-deep);
-  }
-  .eyebrow::before{content:"";width:1.8rem;height:2px;background:currentColor;border-radius:2px}
+  .logo{display:block;width:150px;height:auto;margin:0 auto var(--space-6)}
   h1{
-    margin:0;
-    font-family:'ITC Avant Garde',var(--font);
-    font-size:clamp(2rem,5.5vw,2.9rem);
-    line-height:1.02;
-    letter-spacing:-.03em;
-    font-weight:600;
+    margin:0;font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(2.8rem,9vw,4.2rem);line-height:.92;letter-spacing:var(--tracking-caps);
   }
-  h1 em{font-style:normal;color:var(--gold-deep)}
-  .intro{
-    margin:1rem 0 1.5rem;
-    font-size:.98rem;
-    line-height:1.6;
-    color:#3a352c;
-    max-width:46ch;
-  }
+  .intro{margin:var(--space-4) auto var(--space-6);font-size:var(--text-m);line-height:var(--leading-body);color:rgba(255,255,255,.72);max-width:38ch}
   form{margin:0}
-  label{
-    display:block;
-    margin-bottom:.45rem;
-    font-size:.68rem;
-    font-weight:800;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--gold-deep);
-  }
-  .row{display:flex;gap:.55rem;flex-wrap:wrap}
+  label{display:block;text-align:left;margin-bottom:var(--space-2);font-size:var(--text-xs);font-weight:700;letter-spacing:var(--tracking-label);text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .row{display:flex;flex-direction:column;gap:var(--space-3)}
+  .row input[type=password],.row button{width:100%;flex:0 0 auto}
   input[type=password]{
-    flex:1 1 210px;
-    min-width:0;
-    font:inherit;
-    font-size:1rem;
-    padding:.85rem 1rem;
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    background:#fff;
-    color:var(--ink);
+    flex:1 1 240px;min-width:0;font:inherit;font-size:1rem;padding:.95rem 1.3rem;
+    border:var(--border-width) solid rgba(255,255,255,.5);border-radius:var(--radius-pill);
+    background:var(--nd-ink);color:var(--nd-white);
+    transition:border-color var(--duration-fast) var(--ease-out);
   }
-  input[type=password]:focus-visible,button:focus-visible,a:focus-visible{
-    outline:3px solid var(--gold-deep);
-    outline-offset:2px;
-  }
+  input[type=password]:hover{border-color:var(--nd-white)}
+  input[type=password]:focus{outline:none;border-color:var(--nd-yellow)}
   button{
-    flex:0 0 auto;
-    font:inherit;
-    font-size:.8rem;
-    font-weight:700;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:.85rem 1.4rem;
-    border-radius:999px;
-    border:2px solid var(--ink);
-    background:var(--yellow);
-    color:var(--ink);
-    cursor:pointer;
-    transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s;
-    box-shadow:0 6px 0 -1px rgba(27,27,27,.3);
+    flex:0 0 auto;font:inherit;font-size:.95rem;font-weight:700;
+    padding:.95rem 1.8rem;border-radius:var(--radius-pill);
+    border:var(--border-width) solid var(--nd-yellow);background:var(--nd-yellow);color:var(--nd-ink);
+    cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out);
   }
-  button:hover{transform:translateY(-2px) rotate(-1deg);background:#ffd84d}
+  button:hover{background:var(--nd-yellow-soft);border-color:var(--nd-yellow-soft)}
   button:active{transform:translateY(1px)}
-  button[disabled]{opacity:.65;cursor:progress;transform:none}
-  .error{
-    min-height:1.3em;
-    margin:.6rem 0 0;
-    font-size:.85rem;
-    font-weight:700;
-    color:#a33a24;
-  }
-  .hint{
-    margin:1.2rem 0 0;
-    padding-top:1rem;
-    border-top:1px dashed var(--line);
-    font-size:.8rem;
-    color:#6b665c;
-  }
-  .hint a{color:var(--gold-deep);font-weight:700;text-decoration-thickness:2px;text-underline-offset:2px}
+  button[disabled]{opacity:.7;cursor:progress}
+  :focus-visible{outline:2px solid var(--nd-yellow);outline-offset:3px}
+  .error{min-height:1.4em;margin:var(--space-3) 0 0;font-size:var(--text-s);font-weight:700;color:var(--nd-beer-genoeg-3)}
+  .error{text-align:left}
+  .hint{margin:var(--space-5) 0 0;font-size:var(--text-s);color:rgba(255,255,255,.6)}
+  .hint a{color:var(--nd-white);text-decoration:underline;text-decoration-color:var(--nd-yellow);text-decoration-thickness:3px;text-underline-offset:.2em}
+
   .foot{
-    position:relative;
-    z-index:1;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    gap:.6rem 1.2rem;
-    padding:1.1rem clamp(1.2rem,4vw,3rem) 1.4rem;
-    font-size:.75rem;
-    color:#6b665c;
+    position:relative;z-index:1;background:var(--nd-black);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.2rem;
+    padding:var(--space-5) clamp(1.2rem,4vw,3rem);border-top:1px solid rgba(255,255,255,.12);
+    font-size:var(--text-xs);color:rgba(255,255,255,.6);
   }
-  .foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(107,102,92,.4)}
-  .foot a:hover{color:var(--ink)}
-  .shake{animation:shake .38s ease-in-out}
-  @keyframes shake{
-    0%,100%{transform:translateX(0)}
-    20%{transform:translateX(-8px) rotate(-.4deg)}
-    40%{transform:translateX(7px) rotate(.4deg)}
-    60%{transform:translateX(-5px)}
-    80%{transform:translateX(4px)}
-  }
-  @media (max-width:520px){
-    .gate{box-shadow:8px 10px 0 -3px var(--gold)}
-    .row{flex-direction:column}
-    input[type=password]{flex:0 0 auto;width:100%}
-    button{width:100%}
-    .foot{justify-content:flex-start}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .bubbles i{animation:none;opacity:.35}
-    .shake{animation:none}
-    button{transition:none}
-  }
+  .foot a{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.25em;transition:text-decoration-color var(--duration-fast) var(--ease-out),color var(--duration-fast)}
+  .foot a:hover{color:var(--nd-white);text-decoration-color:var(--nd-yellow)}
+
+  .shake{animation:shake .36s ease-in-out}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+  @media (max-width:520px){.row{flex-direction:column}input[type=password],button{width:100%;flex:0 0 auto}}
+  @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 </style>
 </head>
 <body>
-  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <canvas class="bubbles" id="bubbles" aria-hidden="true"></canvas>
 
   <main class="shell">
     <section class="gate" id="gate">
-      <img class="logo" src="/images/logo.png" alt="Brouwerij Nooitgedacht" width="1001" height="211">
-      <p class="eyebrow">Besloten studio</p>
-      <h1>Nooitgedacht <em>Studio</em></h1>
+      <a href="/" aria-label="Naar de website van Brouwerij Nooitgedacht">
+        <img class="logo" src="/images/brand/nooitgedacht-logo-kleur-op-donker.svg" alt="Brouwerij Nooitgedacht" width="996" height="666">
+      </a>
+      <h1>Studio</h1>
       <p class="intro">
-        Deze ontwerpstudio is alleen voor de brouwers. Voer het wachtwoord in; de pagina wordt
-        lokaal in je browser ontsleuteld. Er wordt niets verstuurd.
+        Posters, etiketten en posts in onze eigen stijl. Alleen voor de brouwers: je wachtwoord
+        ontgrendelt de studio in je browser, er wordt niets verstuurd.
       </p>
       <form id="unlock-form" method="post" action="" novalidate>
         <label for="password">Wachtwoord</label>
@@ -250,6 +113,58 @@
     <span>© Brouwerij Nooitgedacht · Utrecht</span>
     <a href="/">Terug naar de website</a>
   </footer>
+
+  <script>
+    // Bubbles like the homepage hero (src/components/BubbleField.svelte, simplified):
+    // flat rings rising slowly, mostly small, colours from bubbels.svg with white most common.
+    (() => {
+      const canvas = document.getElementById('bubbles');
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      if (!ctx) return;
+      const colours = ['#ffd100', '#ffde69', '#ffeeb6', '#ffffff', '#ffffff'];
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rand = (a, b) => a + Math.random() * (b - a);
+      let w = 0, h = 0, bubbles = [], last = 0;
+      function make(initial) {
+        const r = (Math.random() < 0.25 ? rand(12, 22) : rand(3, 10)) * Math.min(1.5, Math.max(0.7, w / 900));
+        return { r, x: rand(r, w - r), y: initial ? rand(0, h) : h + rand(r, h * 0.5), vy: rand(8, 26) * 0.8,
+          phase: rand(0, 6.28), drift: rand(0.25, 0.85) * 0.8, ws: rand(0.35, 0.9), c: colours[Math.floor(Math.random() * colours.length)] };
+      }
+      function resize() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const target = Math.min(72, Math.round((w * h) / 22000 * 0.8));
+        bubbles = Array.from({ length: target }, () => make(true));
+        draw();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const b of bubbles) {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * 0.9, 0, Math.PI * 2);
+          ctx.strokeStyle = b.c;
+          ctx.lineWidth = Math.max(1.2, b.r * 0.2);
+          ctx.stroke();
+        }
+      }
+      function tick(t) {
+        const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+        const s = t / 1000;
+        bubbles.forEach((b, i) => {
+          b.y -= b.vy * dt;
+          b.x += Math.sin(s * b.ws + b.phase) * b.drift * dt * 8;
+          if (b.y + b.r < -20) bubbles[i] = make(false);
+        });
+        draw();
+        requestAnimationFrame(tick);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      if (!still) requestAnimationFrame(tick);
+    })();
+  </script>
 
   <script type="application/json" id="studio-payload">__PAYLOAD__</script>
   <script>

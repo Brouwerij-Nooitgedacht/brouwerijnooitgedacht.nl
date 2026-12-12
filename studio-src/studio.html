@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nooitgedacht Studio — brieven, posters & social posts</title>
+<title>Nooitgedacht Studio — brieven, posters, etiketten & social posts</title>
 <meta name="description" content="Nooitgedacht Studio: een lichte, Canva-achtige editor in Nooitgedacht-huisstijl voor brieven, posters, flyers, uitnodigingen en Instagram-, LinkedIn- en Facebook-posts.">
-<meta name="theme-color" content="#1b1b1b">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="/favicon.png">
 <meta name="robots" content="noindex, nofollow">
 <style>
@@ -16,43 +16,14 @@
 @font-face{font-family:'Montserrat';src:url(data:font/woff2;base64,__FONT_MONT_400__) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Montserrat';src:url(data:font/woff2;base64,__FONT_MONT_500__) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Montserrat';src:url(data:font/woff2;base64,__FONT_MONT_700__) format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Caveat';src:url(data:font/woff2;base64,__FONT_CAVEAT_600__) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 
 /* ============================================================
    NOOITGEDACHT Studio — single file editor
-   Brand: navy #1b1b1b, cream #fff9ea, yellow #ffd84d,
-          teal #e6b84e, red #b4552f, green #6c7a3f
+   Look and colours follow the design system: the tokens below
+   (#nd-tokens) are src/styles/tokens.css, injected at build time.
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
-:root{
-  --navy:#1b1b1b;
-  --navy-80:rgba(var(--ink-rgb),.8);
-  --ink-rgb:27,27,27;
-  --accent-rgb:253,207,50;
-  --accent2-rgb:221,175,77;
-  --cream:#fff9ea;
-  --paper:#fffdf6;
-  --panel:#fbf5e6;
-  --canvas:#f0e6cf;
-  --line:#e6dcc4;
-  --line-2:#d6c9ab;
-  --muted:#6b665c;
-  --muted-2:#9a9282;
-  --yellow:#ffd84d;
-  --yellow-soft:#fbe6a8;
-  --teal:#e6b84e;
-  --red:#b4552f;
-  --green:#6c7a3f;
-  --blue:#c9a45f;
-  --pink:#e8c98a;
-  --shadow-sm:0 1px 2px rgba(var(--ink-rgb),.08);
-  --shadow-md:0 6px 20px rgba(var(--ink-rgb),.12);
-  --shadow-lg:0 22px 60px rgba(var(--ink-rgb),.22);
-  --r:10px;
-  --ui:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --display:'ITC Avant Garde','Arial Narrow',Impact,sans-serif;
-  --z:1;
-}
+:root{}
 html,body{height:100%}
 body{
   margin:0;font-family:var(--ui);color:var(--navy);background:var(--canvas);
@@ -62,90 +33,95 @@ body{
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 ::selection{background:rgba(var(--accent-rgb),.45)}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+:focus-visible{outline:2px solid var(--nd-ink);outline-offset:2px;box-shadow:0 0 0 5px rgba(var(--accent-rgb),.55)}
 
 /* ---------- shell ---------- */
 .app{display:grid;grid-template-rows:auto 1fr;height:100%;min-height:0}
 
 /* ---------- top bar ---------- */
 .topbar{
-  display:flex;align-items:center;gap:14px;padding:0 14px;height:60px;
-  background:var(--cream);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:0 18px;height:60px;
+  background:var(--nd-ink);color:var(--nd-white);border-bottom:1px solid rgba(255,255,255,.08);
   position:relative;z-index:40;min-width:0;
 }
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand img{width:auto;height:38px;max-width:210px;object-fit:contain;display:block}
+.brand img{width:auto;height:22px;max-width:190px;object-fit:contain;display:block}
 .brand-txt{display:flex;align-items:center;line-height:1}
-.brand-txt b{font-family:var(--display);font-size:17px;letter-spacing:.16em;font-weight:400}
+.brand-txt{padding-left:12px;border-left:1px solid rgba(255,255,255,.22)}
+.brand-txt b{font-family:var(--display);font-size:13px;letter-spacing:var(--tracking-label);font-weight:700;color:var(--nd-yellow)}
 .titlewrap{display:flex;flex-direction:column;min-width:0;flex:1;max-width:340px;gap:2px}
 #docTitle{
   border:1px solid transparent;background:transparent;border-radius:6px;padding:3px 7px;
   font-size:14px;font-weight:500;width:100%;min-width:0;text-overflow:ellipsis;
 }
-#docTitle:hover{background:#fff;border-color:var(--line)}
-#docTitle:focus{background:#fff;border-color:var(--line-2);outline:none;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.28)}
-.save-state{font-size:10.5px;color:var(--muted-2);padding-left:8px;letter-spacing:.02em}
+#docTitle:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+#docTitle:focus{background:rgba(255,255,255,.1);border-color:var(--nd-yellow);outline:none;box-shadow:none}
+.save-state{font-size:10.5px;color:var(--nd-grey-400);padding-left:8px;letter-spacing:.02em}
 .spacer{flex:1}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .icon-btn{
   width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--navy);
-  transition:background .12s,border-color .12s,transform .12s;
+  border:1.5px solid var(--line-2);background:var(--nd-white);border-radius:var(--radius-pill);color:var(--navy);
+  transition:background .15s var(--ease-out),border-color .15s var(--ease-out),color .15s var(--ease-out);
 }
-.icon-btn:hover:not(:disabled){background:var(--panel);border-color:var(--line-2)}
+.icon-btn:hover:not(:disabled){background:var(--nd-ink);border-color:var(--nd-ink);color:var(--nd-white)}
 .icon-btn:active:not(:disabled){transform:translateY(1px)}
 .icon-btn:disabled{opacity:.35;cursor:not-allowed}
 .icon-btn svg{width:17px;height:17px;display:block}
-.zoom{display:flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;overflow:hidden;height:34px}
+.zoom{display:flex;align-items:center;border:1.5px solid var(--line-2);background:var(--nd-white);border-radius:var(--radius-pill);overflow:hidden;height:34px;padding:0 3px;color:var(--nd-ink)}
+.topbar .icon-btn{background:transparent;border-color:rgba(255,255,255,.3);color:var(--nd-white)}
+.topbar .icon-btn:hover:not(:disabled){background:var(--nd-white);border-color:var(--nd-white);color:var(--nd-ink)}
+.topbar .zoom{background:transparent;border-color:rgba(255,255,255,.3);color:var(--nd-white)}
+.topbar .zoom button:hover{background:rgba(255,255,255,.12)}
+.topbar .zoom select option{color:var(--nd-ink)}
 .zoom button{border:0;background:transparent;width:30px;height:100%;font-size:16px;line-height:1;color:var(--navy)}
-.zoom button:hover{background:var(--panel)}
+.zoom button:hover{background:var(--nd-yellow-pale)}
 .zoom select{border:0;background:transparent;height:100%;padding:0 2px 0 4px;font-size:12.5px;font-weight:500;appearance:none;text-align:center;width:60px;cursor:pointer}
 .btn{
-  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:8px;
-  border:1px solid var(--line-2);background:#fff;font-weight:500;font-size:13px;
-  transition:background .12s,border-color .12s,box-shadow .12s;
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px;border-radius:var(--radius-pill);
+  border:1.5px solid var(--nd-ink);background:transparent;color:var(--nd-ink);font-weight:700;font-size:12.5px;
+  transition:background .15s var(--ease-out),border-color .15s var(--ease-out),color .15s var(--ease-out);
 }
-.btn:hover{background:var(--panel)}
+.btn:hover{background:var(--nd-ink);color:var(--nd-white)}
 .btn svg{width:15px;height:15px}
-.btn-primary{background:var(--navy);border-color:var(--navy);color:var(--cream)}
-.btn-primary:hover{background:#2b2a26;border-color:#2b2a26}
-.btn-accent{background:var(--yellow);border-color:#d4a017;color:var(--navy);font-weight:700}
-.btn-accent:hover{background:#ffd84d}
+.btn-primary,.btn-accent{background:var(--nd-yellow);border-color:var(--nd-ink);color:var(--nd-ink)}
+.btn-primary:hover,.btn-accent:hover{background:var(--nd-yellow-soft);color:var(--nd-ink)}
+.topbar .btn-primary{border-color:var(--nd-yellow)}
 .btn-ghost{background:transparent;border-color:transparent}
-.btn-ghost:hover{background:rgba(var(--ink-rgb),.06)}
-.btn-sm{height:28px;padding:0 9px;font-size:12px;border-radius:7px}
-.btn-danger{color:var(--red)}
-.btn-danger:hover{background:rgba(180,85,47,.08);border-color:rgba(180,85,47,.4)}
+.btn-ghost:hover{background:rgba(var(--ink-rgb),.06);color:var(--nd-ink)}
+.btn-sm{height:28px;padding:0 11px;font-size:11.5px}
+.btn-danger{color:var(--red);border-color:var(--red)}
+.btn-danger:hover{background:var(--red);border-color:var(--red);color:var(--nd-white)}
 
 /* ---------- workspace ---------- */
 .workspace{display:grid;grid-template-columns:78px 292px 1fr 300px;grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
 
 /* rail */
 .rail{
-  background:var(--cream);border-right:1px solid var(--line);
-  display:flex;flex-direction:column;gap:4px;padding:10px 8px;overflow-y:auto;
+  background:var(--nd-white);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px;padding:12px 8px;overflow-y:auto;
 }
 .rail-btn{
-  border:0;background:transparent;border-radius:10px;padding:9px 2px 7px;
+  border:0;background:transparent;border-radius:var(--radius-l);padding:10px 2px 8px;
   display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--navy);
   transition:background .12s,color .12s;
 }
 .rail-btn svg{width:21px;height:21px;stroke-width:1.6}
-.rail-btn span{font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.rail-btn span{font-size:8px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--muted)}
 .rail-btn:hover{background:rgba(var(--ink-rgb),.055)}
-.rail-btn.active{background:var(--navy);color:var(--cream);box-shadow:var(--shadow-sm)}
-.rail-btn.active span{color:rgba(251,250,246,.78)}
+.rail-btn.active{background:var(--nd-yellow);color:var(--nd-ink)}
+.rail-btn.active span{color:var(--nd-ink)}
 
 /* panel */
 .panel{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
-.panel-head{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.panel-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.05em}
-.panel-head .hint{font-size:10.5px;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+.panel-head{padding:20px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:var(--tracking-caps);text-transform:uppercase;line-height:1}
+.panel-head .hint{font-size:10px;color:var(--muted);letter-spacing:var(--tracking-label);text-transform:uppercase}
 .panel-body{padding:0 14px 20px;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
 .panel-section{margin:0 0 18px}
 .section-label{
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  font-weight:700;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;
+  font-size:10px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--nd-ink);
+  font-weight:700;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;
 }
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -154,17 +130,17 @@ button{cursor:pointer}
 /* template cards */
 .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tpl{
-  border:1px solid var(--line);background:#fff;border-radius:10px;padding:0;overflow:hidden;
-  display:flex;flex-direction:column;text-align:left;transition:transform .14s,box-shadow .14s,border-color .14s;
+  border:1px solid var(--line);background:var(--nd-white);border-radius:var(--radius-m);padding:0;overflow:hidden;
+  display:flex;flex-direction:column;text-align:left;transition:box-shadow .15s var(--ease-out),border-color .15s var(--ease-out);
 }
-.tpl:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.tpl:hover{box-shadow:var(--shadow-md);border-color:var(--nd-ink)}
 .tpl-thumb{
-  aspect-ratio:4/5;background-color:#efe8d8;display:flex;align-items:center;justify-content:center;
+  aspect-ratio:4/5;background-color:color-mix(in srgb,var(--nd-ink) 5%,var(--nd-white));display:flex;align-items:center;justify-content:center;
   overflow:hidden;position:relative;border-bottom:1px solid var(--line);
 }
 .tpl-name{margin-top:auto}
 .tpl-thumb-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;box-shadow:0 2px 8px rgba(var(--ink-rgb),.16)}
-.tpl-name{padding:7px 9px;font-size:11.5px;font-weight:500;line-height:1.25;color:var(--navy);width:100%}
+.tpl-name{padding:8px 10px;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--navy);width:100%}
 .tpl{align-items:stretch}
 .tpl-thumb{width:100%;flex:0 0 auto;height:168px}
 .tpl-grid.lg .tpl-thumb{height:210px}
@@ -172,34 +148,40 @@ button{cursor:pointer}
 
 /* element tiles */
 .tile{
-  border:1px solid var(--line);background:#fff;border-radius:9px;padding:0;aspect-ratio:1;
+  border:1px solid var(--line);background:var(--nd-white);border-radius:var(--radius-m);padding:0;aspect-ratio:1;
   display:flex;align-items:center;justify-content:center;color:var(--navy);
-  transition:background .12s,border-color .12s,transform .12s;
+  transition:background .15s var(--ease-out),border-color .15s var(--ease-out);
 }
-.tile:hover{background:var(--panel);border-color:var(--line-2);transform:translateY(-1px)}
+.tile:hover{background:var(--nd-yellow-pale);border-color:var(--nd-ink)}
 .tile svg{width:60%;height:60%;max-width:36px;max-height:36px}
 .tile-wide{aspect-ratio:auto;height:40px;justify-content:flex-start;padding:0 12px;gap:9px;font-size:12.5px;font-weight:500}
 .tile-wide svg{width:18px;height:18px;max-width:none;max-height:none}
 .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.logo-tile{border:1px solid var(--line);background:var(--nd-white);border-radius:var(--radius-m);padding:12px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--nd-ink);transition:border-color .15s var(--ease-out)}
+.logo-tile img{height:44px;width:100%;object-fit:contain}
+.logo-tile span{font-size:10px;font-weight:700;letter-spacing:.04em}
+.logo-tile.dark{background:var(--nd-ink);color:var(--nd-white)}
+.logo-tile:hover{border-color:var(--nd-ink);box-shadow:0 0 0 2px var(--nd-yellow)}
 .icon-grid .tile svg{width:70%;height:70%}
 
 /* text presets */
 .preset{
-  width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;
+  width:100%;text-align:left;border:1px solid var(--line);background:var(--nd-white);border-radius:var(--radius-m);
   padding:10px 12px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:10px;
   transition:border-color .12s,background .12s;
 }
-.preset:hover{border-color:var(--line-2);background:var(--panel)}
+.preset:hover{border-color:var(--nd-ink);background:var(--nd-white)}
 .preset .pv{font-size:19px;line-height:1.15;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .preset .pv.meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-family:var(--ui);font-weight:700}
 .preset small{font-size:10px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.09em;flex-shrink:0}
 
 /* upload zone */
 .drop{
-  border:1.5px dashed var(--line-2);border-radius:10px;padding:18px 14px;text-align:center;
-  background:#fff;transition:background .12s,border-color .12s;cursor:pointer;
+  border:1.5px solid var(--line-2);border-radius:var(--radius-m);padding:18px 14px;text-align:center;
+  background:var(--nd-white);transition:background .12s,border-color .12s;cursor:pointer;
 }
-.drop:hover,.drop.over{background:#fffdf2;border-color:var(--yellow)}
+.drop:hover,.drop.over{background:var(--nd-yellow-pale);border-color:var(--nd-ink)}
 .drop svg{width:26px;height:26px;color:var(--muted);margin-bottom:6px}
 .drop b{display:block;font-size:12.5px}
 .drop span{font-size:10.5px;color:var(--muted-2)}
@@ -209,18 +191,18 @@ button{cursor:pointer}
 /* ---------- canvas ---------- */
 .canvas-area{
   position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;
-  background-color:#eae2ce;
+  background-color:var(--canvas);
   background-image:var(--canvas-image, none);
   background-size:cover;background-position:center center;background-attachment:local;
 }
 .canvas-area::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(var(--ink-rgb),.14) .9px,transparent .9px);
-  background-size:22px 22px;opacity:.55;
+  background-image:radial-gradient(rgba(var(--ink-rgb),.12) .9px,transparent .9px);
+  background-size:22px 22px;opacity:.5;
 }
 .canvas-area::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(251,250,246,.55),rgba(251,250,246,.18) 30%,rgba(var(--ink-rgb),.06));
+  background:none;
 }
 .canvas-scroll{
   position:relative;z-index:2;flex:1;min-height:0;overflow:auto;display:flex;
@@ -230,35 +212,35 @@ button{cursor:pointer}
 .page-frame{position:relative;flex-shrink:0;margin:0}
 .page{
   position:absolute;top:0;left:0;transform-origin:top left;transform:scale(var(--z));
-  background:var(--paper);box-shadow:0 3px 8px rgba(var(--ink-rgb),.10),0 18px 50px rgba(var(--ink-rgb),.20);
+  background:var(--paper);box-shadow:0 0 0 1px var(--nd-line),0 24px 50px -24px rgba(var(--ink-rgb),.35);
   overflow:visible;border-radius:2px;
 }
 .page-clip{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:var(--paper)}
 .page.dragover{box-shadow:0 0 0 3px var(--yellow),0 18px 50px rgba(var(--ink-rgb),.2)}
-.page-bg{position:absolute;inset:0;background:#fffdf6}
+.page-bg{position:absolute;inset:0;background:var(--nd-paper)}
 .page-pattern{position:absolute;inset:0;background-repeat:repeat;opacity:.4;pointer-events:none}
 .page-guides{position:absolute;inset:0;pointer-events:none;z-index:1}
 .guide-margin{position:absolute;border:calc(1px / var(--z)) dashed rgba(var(--accent2-rgb),.5);border-radius:1px}
 .guide-center{position:absolute;background:rgba(var(--accent2-rgb),.22)}
-.guide-safe{position:absolute;left:0;right:0;border-top:calc(1.5px / var(--z)) dashed rgba(180,85,47,.65)}
+.guide-safe{position:absolute;left:0;right:0;border-top:calc(1.5px / var(--z)) dashed rgba(163,25,42,.6)}
 .guide-bleed{position:absolute;border:calc(1px / var(--z)) dashed rgba(var(--accent2-rgb),.55);pointer-events:none}
 #els{position:absolute;inset:0}
 .guides{position:absolute;inset:0;pointer-events:none;z-index:30}
-.guide-line{position:absolute;background:var(--teal);box-shadow:0 0 0 .5px rgba(255,255,255,.6)}
+.guide-line{position:absolute;background:var(--nd-yellow-deep);box-shadow:0 0 0 .5px rgba(255,255,255,.6)}
 .guide-line.v{width:calc(1px / var(--z));top:0;bottom:0}
 .guide-line.h{height:calc(1px / var(--z));left:0;right:0}
 
 /* canvas footer */
 .canvas-footer{
   position:relative;z-index:3;display:flex;align-items:center;gap:14px;justify-content:space-between;
-  padding:7px 14px;background:rgba(251,250,246,.92);border-top:1px solid var(--line);
+  padding:7px 14px;background:var(--nd-white);border-top:1px solid var(--line);
   backdrop-filter:blur(6px);font-size:11.5px;color:var(--muted);flex-wrap:wrap;
 }
 .footer-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mcp-pill{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--navy);border-radius:999px;padding:2px 7px;line-height:1}
 .mcp-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--yellow)}
-.credit{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(124,117,102,.5);padding-bottom:1px}
-.credit:hover{color:var(--navy);border-bottom-color:var(--navy)}
+.credit{color:var(--muted);text-decoration:underline;text-decoration-color:var(--nd-yellow);text-decoration-thickness:2px;text-underline-offset:.2em}
+.credit:hover{color:var(--navy)}
 .chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none;font-size:11.5px}
 .chk input{accent-color:var(--navy);width:13px;height:13px}
 
@@ -281,17 +263,17 @@ button{cursor:pointer}
 .el.editing{outline:calc(1.5px / var(--z)) dashed var(--teal)}
 .sel-layer{position:absolute;inset:0;z-index:20;pointer-events:none}
 .sel-handles{position:absolute;transform-origin:center center;pointer-events:none}
-.sel-handles .box{position:absolute;inset:0;outline:calc(1.5px / var(--z)) solid var(--teal)}
+.sel-handles .box{position:absolute;inset:0;outline:calc(1.5px / var(--z)) solid var(--nd-ink);box-shadow:0 0 0 calc(3px / var(--z)) var(--nd-yellow)}
 .sel-handles[data-locked="true"] .h{display:none}
 .sel-handles.multi .h.rot{display:none}
 .sel-handles .item{position:absolute;outline:calc(1px / var(--z)) dashed rgba(var(--accent2-rgb),.55);transform-origin:center center;pointer-events:none}
-.marquee{position:absolute;background:rgba(var(--accent2-rgb),.10);border:calc(1px / var(--z)) solid var(--teal);pointer-events:none;z-index:25}
+.marquee{position:absolute;background:rgba(var(--accent-rgb),.14);border:calc(1px / var(--z)) solid var(--nd-ink);pointer-events:none;z-index:25}
 .layer[draggable="true"]{cursor:grab}
 .layer.dragging{opacity:.4}
 .layer.drop-above{box-shadow:inset 0 calc(2px / 1) 0 var(--teal);border-color:var(--teal)}
 .h{
   position:absolute;width:calc(9px / var(--z));height:calc(9px / var(--z));
-  background:#fff;border:calc(1.5px / var(--z)) solid var(--teal);border-radius:calc(2px / var(--z));
+  background:var(--nd-yellow);border:calc(1.5px / var(--z)) solid var(--nd-ink);border-radius:50%;
   transform:translate(-50%,-50%);pointer-events:auto;z-index:2;
 }
 .h[data-dir="nw"]{left:0;top:0;cursor:nwse-resize}
@@ -304,8 +286,8 @@ button{cursor:pointer}
 .h[data-dir="w"]{left:0;top:50%;cursor:ew-resize}
 .h.rot{
   left:50%;top:0;width:calc(13px / var(--z));height:calc(13px / var(--z));border-radius:50%;
-  transform:translate(-50%,calc(-26px / var(--z)));cursor:grab;background:var(--teal);
-  border:calc(1.5px / var(--z)) solid #fff;
+  transform:translate(-50%,calc(-26px / var(--z)));cursor:grab;background:var(--nd-ink);
+  border:calc(1.5px / var(--z)) solid var(--nd-yellow);
 }
 .el.single .h[data-dir="n"],.el.single .h[data-dir="s"]{display:none}
 [data-type="text"] .h[data-dir="nw"],[data-type="text"] .h[data-dir="ne"],
@@ -315,57 +297,61 @@ button{cursor:pointer}
 /* floating text toolbar */
 .text-toolbar{
   position:fixed;z-index:60;display:none;align-items:center;gap:2px;padding:4px;
-  background:var(--navy);border-radius:9px;box-shadow:var(--shadow-md);
+  background:var(--nd-ink);border-radius:var(--radius-pill);box-shadow:var(--shadow-md);padding:4px 6px;
 }
 .text-toolbar.show{display:flex}
 .text-toolbar button{
-  border:0;background:transparent;color:var(--cream);width:28px;height:28px;border-radius:6px;
+  border:0;background:transparent;color:var(--nd-white);width:28px;height:28px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;font-size:13px;
 }
-.text-toolbar button:hover{background:rgba(251,250,246,.16)}
+.text-toolbar button:hover{background:rgba(255,255,255,.14)}
 .text-toolbar button.on{background:var(--yellow);color:var(--navy)}
-.text-toolbar .sep{width:1px;height:18px;background:rgba(251,250,246,.25);margin:0 3px}
+.text-toolbar .sep{width:1px;height:18px;background:rgba(255,255,255,.22);margin:0 3px}
 
 /* ---------- inspector ---------- */
 .inspector{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.insp-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--cream)}
+.insp-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--nd-white);padding:0 8px}
 .insp-tab{
   flex:1;border:0;background:transparent;padding:12px 6px;font-size:11px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;
+  letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;
 }
-.insp-tab.active{color:var(--navy);border-bottom-color:var(--navy);background:var(--panel)}
+.insp-tab:hover{color:var(--navy)}
+.insp-tab.active{color:var(--navy);border-bottom-color:var(--nd-yellow)}
 .insp-body{overflow-y:auto;padding:14px;flex:1;min-height:0;scrollbar-width:thin}
 .insp-block{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
 .insp-block:last-child{border-bottom:0;margin-bottom:0}
 .insp-title{
   display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px;
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  font-size:10px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--nd-ink);font-weight:700;
 }
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field>span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+.field>span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .field input[type=text],.field input[type=number],.field input[type=url]{text-transform:none}
 input[type=text],input[type=number],input[type=url],input[type=password],select,textarea{
-  height:32px;border:1px solid var(--line-2);background:#fff;border-radius:7px;padding:0 8px;
+  height:32px;border:1px solid var(--line-2);background:var(--nd-white);border-radius:var(--radius-m);padding:0 9px;
   font-size:12.5px;min-width:0;width:100%;transition:border-color .12s,box-shadow .12s;
 }
 textarea{height:auto;padding:7px 8px;resize:vertical;line-height:1.4}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(var(--accent2-rgb),.16)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--nd-ink);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.5)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 13px) 14px,calc(100% - 9px) 14px;background-size:4px 4px,4px 4px;background-repeat:no-repeat;padding-right:22px}
 input[type=range]{width:100%;accent-color:var(--navy);height:20px}
 input[type=color]{
-  width:100%;height:32px;border:1px solid var(--line-2);border-radius:7px;background:#fff;padding:2px;cursor:pointer;
+  width:100%;height:32px;border:1px solid var(--line-2);border-radius:var(--radius-m);background:var(--nd-white);padding:2px;cursor:pointer;
 }
-.seg{display:flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;background:#fff}
+.seg{display:flex;border:1.5px solid var(--nd-ink);border-radius:var(--radius-pill);overflow:hidden;background:var(--nd-white)}
 .seg button{flex:1;border:0;background:transparent;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--navy);border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
-.seg button:hover{background:var(--panel)}
-.seg button.on{background:var(--navy);color:var(--cream)}
+.seg button:hover{background:var(--nd-yellow-pale)}
+.seg button.on{background:var(--nd-ink);color:var(--nd-white)}
 .seg button svg{width:15px;height:15px}
 .swatches{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.sw{width:22px;height:22px;border-radius:5px;border:1px solid rgba(var(--ink-rgb),.16);padding:0;position:relative}
+.sw{width:24px;height:24px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.2);padding:0;position:relative}
 .sw:hover{transform:scale(1.08)}
-.sw.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--teal)}
+.sw.on{box-shadow:0 0 0 2px var(--nd-white),0 0 0 4px var(--nd-ink)}
+.sw-group{margin-top:9px}
+.sw-group>small{display:block;font-size:9.5px;letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--muted)}
+.sw-group .swatches{margin-top:5px}
 .btn-row{display:flex;gap:6px;flex-wrap:wrap}
 .btn-row .btn{flex:1;justify-content:center;min-width:0}
 .empty-state{color:var(--muted);font-size:12.5px;line-height:1.55;text-align:center;padding:20px 12px}
@@ -381,7 +367,7 @@ input[type=color]{
   cursor:pointer;font-size:12px;
 }
 .layer:hover{background:#fff;border-color:var(--line)}
-.layer.sel{background:#fff;border-color:var(--teal);box-shadow:0 0 0 2px rgba(var(--accent2-rgb),.13)}
+.layer.sel{background:var(--nd-yellow-pale);border-color:var(--nd-ink);box-shadow:none}
 .layer .lico{width:18px;height:18px;flex-shrink:0;opacity:.75;display:flex;align-items:center;justify-content:center}
 .layer .lico svg{width:16px;height:16px}
 .layer .lname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -393,8 +379,8 @@ input[type=color]{
 
 /* ---------- menus ---------- */
 .menu{
-  position:absolute;top:calc(100% + 6px);right:0;min-width:230px;background:#fff;border:1px solid var(--line);
-  border-radius:11px;box-shadow:var(--shadow-lg);padding:6px;z-index:80;display:none;
+  position:absolute;top:calc(100% + 6px);right:0;min-width:230px;background:var(--nd-white);border:1px solid var(--line);color:var(--nd-ink);
+  border-radius:var(--radius-l);box-shadow:var(--shadow-lg);padding:6px;z-index:80;display:none;
 }
 .menu.show{display:block;animation:pop .12s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -402,7 +388,7 @@ input[type=color]{
   display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;padding:8px 10px;
   border-radius:7px;text-align:left;font-size:13px;color:var(--navy);
 }
-.menu button:hover{background:var(--panel)}
+.menu button:hover{background:var(--nd-yellow-pale)}
 .menu button svg{width:16px;height:16px;opacity:.7}
 .menu button small{margin-left:auto;color:var(--muted-2);font-size:10.5px}
 .menu hr{border:0;border-top:1px solid var(--line);margin:5px 2px}
@@ -415,29 +401,29 @@ input[type=color]{
 .modal-backdrop.show{display:flex;animation:fade .16s ease-out}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal{
-  background:var(--cream);border-radius:16px;box-shadow:var(--shadow-lg);max-width:900px;width:100%;
+  background:var(--nd-white);border-radius:var(--radius-l);box-shadow:var(--shadow-lg);max-width:900px;width:100%;
   max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
   animation:rise .2s cubic-bezier(.2,.9,.3,1);
 }
 @keyframes rise{from{transform:translateY(14px) scale(.99);opacity:0}to{transform:none;opacity:1}}
-.modal-head{padding:22px 26px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.modal-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1.05}
+.modal-head{padding:28px 30px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.modal-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:var(--tracking-caps);text-transform:uppercase;line-height:1}
 .modal-head p{margin:6px 0 0;font-size:13px;color:var(--muted);max-width:56ch;line-height:1.5}
-.modal-body{padding:0 26px 26px;overflow-y:auto}
-.modal-close{border:0;background:transparent;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-body{padding:0 30px 30px;overflow-y:auto}
+.modal-close{border:0;background:transparent;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .modal-close:hover{background:rgba(var(--ink-rgb),.08)}
 .modal-close svg{width:18px;height:18px}
 .tpl-grid.lg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .shortcut-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin-top:6px}
 .shortcut{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
 .shortcut .keys{display:flex;gap:3px;flex-shrink:0}
-.help-note{margin-top:16px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.help-note{margin-top:16px;padding:14px 16px;background:var(--nd-cream);border:0;border-radius:var(--radius-m);font-size:12.5px;line-height:1.55;color:var(--muted)}
 .help-note b{color:var(--navy)}
 
 /* toast */
 .toast-wrap{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{
-  background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:9px;font-size:12.5px;
+  background:var(--nd-ink);color:var(--nd-white);padding:10px 18px;border-radius:var(--radius-pill);font-size:12.5px;
   box-shadow:var(--shadow-lg);animation:toastIn .18s ease-out;max-width:80vw;
 }
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -445,10 +431,9 @@ input[type=color]{
 /* boot / noscript */
 .boot{
   position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
-  background:var(--cream);z-index:300;transition:opacity .25s;font-size:13px;color:var(--muted);
+  background:var(--nd-ink);z-index:300;transition:opacity .25s;font-size:12px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--nd-grey-400);
 }
-.boot img{width:210px;height:auto;max-height:96px;object-fit:contain;animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.boot img{width:320px;max-width:70vw;height:auto;object-fit:contain}
 .boot.done{opacity:0;pointer-events:none}
 
 /* ---------- responsive ---------- */
@@ -484,10 +469,9 @@ input[type=color]{
   #docTitle{font-size:13px}
   .icon-btn{width:30px;height:30px}
   .topbar-actions{gap:5px}
-  .brand img{height:28px;width:auto;max-width:155px}
   .btn{height:30px;padding:0 10px}
   .btn-label{display:none}
-  .brand img{height:32px;width:auto;max-width:175px}
+  .brand img{height:16px;width:auto;max-width:150px}
   .brand-txt{display:none}
 }
 
@@ -521,9 +505,9 @@ body.export-transparent .page-pattern{display:none !important}
 .panel-switch{display:none}
 @media (max-width:900px){
   .panel-switch{display:flex;gap:4px;padding:0 12px 10px;border-bottom:1px solid var(--line);overflow-x:auto}
-  .panel-switch button{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--navy)}
+  .panel-switch button{border:1px solid var(--line);background:var(--nd-white);border-radius:var(--radius-pill);width:34px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--navy)}
   .panel-switch button svg{width:16px;height:16px}
-  .panel-switch button.active{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+  .panel-switch button.active{background:var(--nd-yellow);border-color:var(--nd-ink);color:var(--nd-ink)}
 }
 .only-mobile{display:none}
 .only-narrow{display:none}
@@ -553,34 +537,39 @@ body.export-transparent .page-pattern{display:none !important}
   .el .handles{display:none !important}
 }
 </style>
+<style id="nd-tokens">__ND_TOKENS_CSS__</style>
 <style>
-/* Nooitgedacht — navy ink, warm cream paper, yellow accent, soft tool pattern */
+/* Studio theme: legacy variable names mapped onto the design system tokens,
+   so the editor reads like the website (ink, paper, cream, the logo yellows). */
 :root{
-  --navy:#1b1b1b;
-  --navy-80:rgba(27,27,27,.8);
-  --ink-rgb:27,27,27;
-  --cream:#fff9ea;
-  --paper:#fffdf6;
-  --panel:#fbf5e6;
-  --canvas:#f0e6cf;
-  --line:#e6dcc4;
-  --line-2:#d6c9ab;
-  --muted:#6b665c;
-  --muted-2:#9a9282;
-  --yellow:#ffd84d;
-  --yellow-soft:#fbe6a8;
-  --accent-rgb:253,207,50;
-  --teal:#e6b84e;
-  --accent2-rgb:221,175,77;
-  --red:#b4552f;
-  --green:#6c7a3f;
-  --blue:#c9a45f;
-  --pink:#e8c98a;
-  --ui:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --display:'ITC Avant Garde','Arial Narrow',Impact,sans-serif;
-  --canvas-image:radial-gradient(circle at 50% 0%,rgba(221,175,77,.20),rgba(221,175,77,0) 62%);
+  --navy:var(--nd-ink);
+  --navy-80:rgba(17,17,17,.8);
+  --ink-rgb:17,17,17;
+  --cream:var(--nd-cream);
+  --paper:var(--nd-paper);
+  --panel:var(--nd-white);
+  --canvas:var(--nd-white);
+  --line:var(--nd-line);
+  --line-2:var(--nd-line-strong);
+  --muted:var(--nd-grey-700);
+  --muted-2:color-mix(in srgb,var(--nd-grey-700) 70%,var(--nd-paper));
+  --yellow:var(--nd-yellow);
+  --yellow-soft:var(--nd-yellow-pale);
+  --accent-rgb:254,207,8;
+  --teal:var(--nd-ink);            /* focus + selection: ink, with a yellow halo */
+  --accent2-rgb:122,91,0;          /* Kelder, for guides and hints */
+  --red:var(--nd-error);
+  --green:var(--nd-success);
+  --blue:var(--nd-yellow-deep);
+  --pink:var(--nd-yellow-soft);
+  --r:var(--radius-m);
+  --shadow-sm:var(--shadow-s);
+  --shadow-md:0 10px 28px -14px rgba(17,17,17,.35);
+  --shadow-lg:var(--shadow-m),0 30px 60px -30px rgba(17,17,17,.35);
+  --ui:var(--font-body);
+  --display:var(--font-display);
+  --canvas-image:none;
 }
-
 </style>
 </head>
 
@@ -790,7 +779,7 @@ body.export-transparent .page-pattern{display:none !important}
     <div class="modal-head">
       <div>
         <h2 id="tplModalTitle">Waarmee ga je aan de slag?</h2>
-        <p>Drukwerk of social: A4 en A5, Instagram, LinkedIn en Facebook. Alles in de Nooitgedacht-huisstijl — kies een sjabloon, pas het aan en exporteer als PDF of PNG.</p>
+        <p>Drukwerk, etiketten of social: A4 en A5, Instagram, LinkedIn en Facebook. Alles in de Nooitgedacht-huisstijl. Kies een sjabloon, pas het aan en exporteer als PDF of PNG.</p>
       </div>
       <button class="modal-close" data-close="tplModal" aria-label="Sluiten">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -1006,6 +995,7 @@ function shapePreview(key) {
 }
 
 </script>
+<script>window.ND = __ND_TOKENS_JSON__; /* design tokens (src/styles/tokens.css) */</script>
 <script>
 /* ============================================================
    04 — Templates in Nooitgedacht-huisstijl
@@ -1014,15 +1004,24 @@ function shapePreview(key) {
 
 const A4 = { w: 794, h: 1123 };
 
-const INK = '#1b1b1b';
-const CREAM = '#fff9ea';
-const PAPER = '#fffdf6';
-const YELLOW = '#ffd84d';
-const GOLD = '#e6b84e';
-const GOLD_DEEP = '#8a6418';
-const GOLD_LIGHT = '#f6dda4';
-const MUTED = '#6b665c';
-const BODY = '#3a352c';
+/* Colours come from the design system tokens (src/styles/tokens.css), injected
+   at build time as window.ND. Nothing in the templates is a loose hex value. */
+const ND = window.ND || {};
+const INK = ND['nd-ink'];
+const BLACK = ND['nd-black'];
+const WHITE = ND['nd-white'];
+const PAPER = ND['nd-paper'];
+const CREAM = ND['nd-cream'];
+const YELLOW = ND['nd-yellow'];        // Bier
+const SOFT = ND['nd-yellow-soft'];     // Schuim
+const PALE = ND['nd-yellow-pale'];     // Room
+const DEEP = ND['nd-yellow-deep'];     // Kelder: yellow-ish text on light backgrounds
+const GREY = ND['nd-grey-700'];
+const GREY_LIGHT = ND['nd-grey-400'];
+const TRIO_OP = [ND['nd-beer-op-1'], ND['nd-beer-op-2'], ND['nd-beer-op-3']];
+const TRIO_GENOEG = [ND['nd-beer-genoeg-1'], ND['nd-beer-genoeg-2'], ND['nd-beer-genoeg-3']];
+const TRIO_TEVEEL = [ND['nd-beer-teveel-1'], ND['nd-beer-teveel-2'], ND['nd-beer-teveel-3']];
+const DISPLAY = 'ITC Avant Garde';
 
 function tTxt(html, o) { return makeEl('text', Object.assign({ html }, o)); }
 function tRect(o) { return makeEl('shape', Object.assign({ shape: 'rect' }, o)); }
@@ -1031,9 +1030,99 @@ function tShape(shape, o) { return makeEl('shape', Object.assign({ shape }, o));
 function tIcon(name, o) { return makeEl('icon', Object.assign({ icon: name }, o)); }
 function tImg(o) { return makeEl('image', o); }
 
+// Straight, big caps headline in Avant Garde (the site's h1 style).
+function tHead(text, o) {
+  const size = o.size || 64;
+  return tTxt(text, Object.assign({ font: DISPLAY, weight: 700, lineHeight: 0.95, letterSpacing: Math.round(size * 0.03 * 10) / 10, color: INK }, o));
+}
+// Small uppercase label (Montserrat bold, wide tracking).
+function tLabel(text, o) {
+  const size = o.size || 10;
+  return tTxt(text, Object.assign({ size, weight: 700, letterSpacing: Math.round(size * 0.14 * 10) / 10, color: GREY }, o));
+}
+// Yellow pill button with ink text, like the site's primary button.
+function tButton(label, o) {
+  const h = o.h, size = o.size || Math.round(h * 0.3);
+  return [
+    tRect({ x: o.x, y: o.y, w: o.w, h: h, fill: o.fill || YELLOW, stroke: o.stroke || INK, strokeWidth: o.stroke === 'none' ? 0 : Math.max(2, Math.round(h / 30)), radius: h / 2, name: 'Knop' }),
+    tTxt(label, { x: o.x, y: Math.round(o.y + (h - size * 1.2) / 2), w: o.w, size, weight: 700, letterSpacing: Math.round(size * 0.06 * 10) / 10, lineHeight: 1.2, color: o.color || INK, align: 'center', name: 'Knoptekst' })
+  ];
+}
+// Bubbles in the homepage style (BubbleField.svelte): flat rings with a thick
+// line (about a fifth of the radius), mostly small with a few bigger ones,
+// scattered at random inside the box x, y, s*1.6 × s*1.8. Every time a template
+// is built the layout is new. colors: on dark pages the trio plus white (white
+// most common, like the homepage); on light pages Kelder + ink.
+const ON_LIGHT = [DEEP, INK];
+function onDark(trio) { return trio.concat([WHITE, WHITE]); }
+function tBubbles(x, y, s, colors, opts) {
+  opts = opts || {};
+  colors = colors || onDark(TRIO_OP);
+  const w = opts.w || s * 1.6, h = opts.h || s * 1.8;
+  const unit = s / 60;                       // homepage radii are tuned for ~60px boxes
+  const count = opts.count || Math.round(bClamp(w * h / (s * s) * 4, 5, 14));
+  const placed = [];
+  let tries = 0;
+  while (placed.length < count && tries < count * 300) {
+    tries++;
+    const big = placed.length === 0 || Math.random() < 0.25;
+    const r = (big ? 12 + Math.random() * 10 : 3 + Math.random() * 7) * unit;
+    const sw = Math.max(1.2, r * 0.2);
+    const bx = x + r + Math.random() * Math.max(1, w - 2 * r);
+    const by = y + r + Math.random() * Math.max(1, h - 2 * r);
+    if (placed.some(p => Math.hypot(p.x - bx, p.y - by) < p.r + r + 2 * unit)) continue;
+    placed.push({ x: bx, y: by, r: r, sw: sw });
+  }
+  return placed.map(p => {
+    const d = Math.round(p.r * 1.8 + p.sw);
+    return tEllipse({ x: Math.round(p.x - d / 2), y: Math.round(p.y - d / 2), w: d, h: d, fill: 'none',
+      stroke: colors[Math.floor(Math.random() * colors.length)], strokeWidth: Math.round(p.sw * 10) / 10, name: 'Bubbel' });
+  });
+}
+function bClamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+// Page-wide bubble field like the homepage hero (BubbleField.svelte): uniform random
+// spread, about one bubble per 22,000 px² × density, radii 3–10 (a quarter 12–22)
+// scaled to the page width. Bubbles keep clear of text, logos and blocks and sit
+// behind them, so the layout stays readable. New layout on every build.
+// rough height of a text block: wrapped lines × line height (layout isn't measured yet)
+function textH(e) {
+  if (e.type !== 'text') return e.h || 0;
+  const size = e.size || 16, perLine = Math.max(1, (e.w || 300) / (size * 0.58));
+  const lines = String(e.html || '').split('\n').reduce((n, p) => n + Math.max(1, Math.ceil(p.length / perLine)), 0);
+  return Math.max(e.h || 0, lines * size * (e.lineHeight || 1.5));
+}
+function bubbleField(page, elements, colors, density) {
+  const W = page.w, H = page.h;
+  const scale = bClamp(W / 900, 0.7, 1.5) * 1.35;
+  const target = Math.min(60, Math.round(W * H / 22000 * (density || 0.7)));
+  const pad = 8 * scale;
+  const blocks = elements.filter(e => !(e.w >= W * 0.9 && e.h >= H * 0.9)).map(e => ({ x: e.x - pad, y: e.y - pad, w: e.w + 2 * pad, h: textH(e) + 2 * pad }));
+  const placed = [];
+  let tries = 0;
+  while (placed.length < target && tries < target * 200) {
+    tries++;
+    const r = (Math.random() < 0.25 ? 12 + Math.random() * 10 : 3 + Math.random() * 7) * scale;
+    const x = r + Math.random() * (W - 2 * r), y = r + Math.random() * (H - 2 * r);
+    if (blocks.some(b => x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h)) continue;
+    if (placed.some(p => Math.hypot(p.x - x, p.y - y) < p.r + r + 2)) continue;
+    placed.push({ x, y, r });
+  }
+  return placed.map(p => {
+    const sw = Math.max(1.2, p.r * 0.2), d = Math.round(p.r * 1.8 + sw);
+    return tEllipse({ x: Math.round(p.x - d / 2), y: Math.round(p.y - d / 2), w: d, h: d, fill: 'none',
+      stroke: colors[Math.floor(Math.random() * colors.length)], strokeWidth: Math.round(sw * 10) / 10, name: 'Bubbel' });
+  });
+}
+function withBubbles(doc, colors, density) {
+  doc.elements = bubbleField(doc.page, doc.elements, colors, density).concat(doc.elements);
+  return doc;
+}
+
 const TEMPLATES = [
   {
     id: 'brief',
+    bubbles: () => ON_LIGHT,
     name: 'Brief',
     meta: 'A4 · briefpapier',
     size: 'A4 staand',
@@ -1043,17 +1132,13 @@ const TEMPLATES = [
         title: 'Brief op briefpapier',
         page: { preset: 'a4p', w: 794, h: 1123, bg: PAPER, pattern: false },
         elements: [
-          tRect({ x: 0, y: 0, w: 794, h: 12, fill: YELLOW, name: 'Gele rand' }),
-          tImg({ x: 60, y: 52, w: 220, h: 57, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tTxt('Utrecht, 12 maart 2026', { x: 450, y: 64, w: 284, size: 12, color: MUTED, align: 'right' }),
-          tTxt('PROOST@BROUWERIJNOOITGEDACHT.NL  ·  BROUWERIJNOOITGEDACHT.NL', { x: 60, y: 140, w: 674, size: 8.5, weight: 700, color: GOLD_DEEP, letterSpacing: 1.3 }),
-          tTxt('Een biertje voor\njouw moment', { x: 58, y: 190, w: 620, font: 'ITC Avant Garde', size: 52, lineHeight: 1.0, color: INK }),
-          tRect({ x: 60, y: 330, w: 76, h: 8, fill: GOLD, name: 'Accentlijn' }),
-          tTxt('Beste bierliefhebber,\n\nWij zijn Brouwerij Nooitgedacht: een Utrechtse vriendenclub die sinds 2017 brouwt, proeft en experimenteert. Van een robijnrode bock tot een zomerse tripel — elk bier begint bij een goed idee en een volle ketel.\n\nHeb je een plan, een feest of gewoon dorst? Mail ons en we kijken wat we samen kunnen brouwen.\n\nProost,\nde brouwers', { x: 60, y: 376, w: 600, size: 15, lineHeight: 1.65, color: BODY }),
-          tTxt('Brouwerij Nooitgedacht · Utrecht · sinds 2017', { x: 60, y: 1030, w: 500, size: 9, weight: 700, color: MUTED, letterSpacing: 1.2 }),
-          tEllipse({ x: 654, y: 118, w: 84, h: 84, fill: 'none', stroke: GOLD, strokeWidth: 1.5, opacity: 0.75 }),
-          tEllipse({ x: 702, y: 196, w: 34, h: 34, fill: 'none', stroke: GOLD, strokeWidth: 1.2, opacity: 0.55 }),
-          tEllipse({ x: 612, y: 224, w: 18, h: 18, fill: GOLD, opacity: 0.35 })
+          tImg({ x: 60, y: 40, w: 135, h: 90, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
+          tTxt('Utrecht, 12 maart 2026', { x: 450, y: 70, w: 284, size: 12, color: GREY, align: 'right' }),
+          tRect({ x: 60, y: 146, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tHead('EEN BIERTJE VOOR\nJOUW MOMENT', { x: 58, y: 196, w: 640, size: 40 }),
+          tTxt('Beste bierliefhebber,\n\nWij zijn Brouwerij Nooitgedacht: een Utrechtse vriendenclub die sinds 2017 brouwt, proeft en experimenteert. Van een robijnrode bock tot een zomerse tripel: elk bier begint bij een goed idee en een volle ketel.\n\nHeb je een plan, een feest of gewoon dorst? Mail ons en we kijken wat we samen kunnen brouwen.\n\nProost,\nde brouwers', { x: 60, y: 320, w: 600, size: 14, lineHeight: 1.65, color: INK }),
+          tRect({ x: 60, y: 1010, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tLabel('BROUWERIJ NOOITGEDACHT  ·  UTRECHT  ·  PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 60, y: 1034, w: 674, size: 8.5 }),
         ]
       };
     }
@@ -1061,6 +1146,7 @@ const TEMPLATES = [
 
   {
     id: 'poster-proefavond',
+    bubbles: () => onDark(TRIO_OP),
     name: 'Poster proefavond',
     meta: 'A4 · poster',
     size: 'A4 staand',
@@ -1070,23 +1156,14 @@ const TEMPLATES = [
         title: 'Poster proefavond',
         page: { preset: 'a4p', w: 794, h: 1123, bg: INK, pattern: false },
         elements: [
-          tTxt('BROUWERIJ NOOITGEDACHT · UTRECHT', { x: 60, y: 58, w: 640, size: 10.5, weight: 700, color: GOLD, letterSpacing: 2.2 }),
-          tTxt('PROEF', { x: 48, y: 118, w: 730, font: 'ITC Avant Garde', size: 190, lineHeight: 0.88, color: YELLOW }),
-          tTxt('AVOND', { x: 48, y: 294, w: 730, font: 'ITC Avant Garde', size: 190, lineHeight: 0.88, color: CREAM }),
-          tEllipse({ x: 646, y: 112, w: 92, h: 92, fill: 'none', stroke: YELLOW, strokeWidth: 1.8, opacity: 0.85 }),
-          tEllipse({ x: 702, y: 216, w: 42, h: 42, fill: 'none', stroke: GOLD, strokeWidth: 1.4, opacity: 0.7 }),
-          tEllipse({ x: 614, y: 252, w: 20, h: 20, fill: YELLOW, opacity: 0.45 }),
-          tRect({ x: 60, y: 528, w: 674, h: 188, fill: CREAM, radius: 14, name: 'Datumkaart' }),
-          tTxt('KOM PROEVEN', { x: 88, y: 556, w: 400, size: 10.5, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
-          tTxt('VRIJ 12 DEC', { x: 84, y: 580, w: 620, font: 'ITC Avant Garde', size: 64, color: INK }),
-          tTxt('Vanaf 19:00 · De Ketel, Utrecht', { x: 88, y: 662, w: 600, size: 13, color: BODY }),
-          tRect({ x: 60, y: 764, w: 432, h: 78, fill: YELLOW, radius: 39, name: 'Knop' }),
-          tTxt('MELD JE AAN', { x: 94, y: 785, w: 320, font: 'ITC Avant Garde', size: 29, color: INK }),
-          tIcon('pijl', { x: 428, y: 790, w: 30, h: 30, color: INK }),
-          tTxt('proost@brouwerijnooitgedacht.nl', { x: 60, y: 880, w: 500, size: 11, color: '#a89a83' }),
-          tImg({ x: 60, y: 928, w: 200, h: 112, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
-          tTxt('Proost!', { x: 560, y: 960, w: 180, font: 'Caveat', size: 56, color: YELLOW, align: 'right' }),
-          tTxt('NOOIT TE VEEL', { x: 560, y: 1030, w: 180, size: 9, weight: 700, color: GOLD, letterSpacing: 2, align: 'right' })
+          tImg({ x: 60, y: 50, w: 180, h: 120, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
+          tHead('PROEF\nAVOND', { x: 54, y: 220, w: 700, size: 150, lineHeight: 0.9, color: WHITE }),
+          tRect({ x: 60, y: 548, w: 120, h: 6, fill: YELLOW, name: 'Accentlijn' }),
+          tLabel('KOM PROEVEN', { x: 60, y: 600, w: 400, size: 12, color: YELLOW }),
+          tHead('VRIJ 12 DEC', { x: 58, y: 630, w: 680, size: 72, color: WHITE }),
+          tTxt('Vanaf 19:00 · De Ketel, Utrecht', { x: 60, y: 722, w: 600, size: 16, color: GREY_LIGHT }),
+          ...tButton('MELD JE AAN', { x: 60, y: 800, w: 300, h: 64, size: 16, stroke: YELLOW }),
+          tLabel('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 60, y: 1030, w: 674, size: 10, color: GREY_LIGHT })
         ]
       };
     }
@@ -1094,6 +1171,7 @@ const TEMPLATES = [
 
   {
     id: 'flyer-brouwsessie',
+    bubbles: () => ON_LIGHT,
     name: 'Flyer brouwsessie',
     meta: 'A4 · oproep',
     size: 'A4 staand',
@@ -1101,28 +1179,23 @@ const TEMPLATES = [
     build() {
       return {
         title: 'Flyer brouwsessie',
-        page: { preset: 'a4p', w: 794, h: 1123, bg: CREAM, pattern: false },
+        page: { preset: 'a4p', w: 794, h: 1123, bg: PAPER, pattern: false },
         elements: [
-          tImg({ x: 56, y: 48, w: 180, h: 46, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tTxt('BROUW', { x: 52, y: 148, w: 700, font: 'ITC Avant Garde', size: 118, lineHeight: 0.9, color: INK }),
-          tTxt('MEE', { x: 52, y: 254, w: 700, font: 'ITC Avant Garde', size: 118, lineHeight: 0.9, color: GOLD_DEEP }),
-          tRect({ x: 58, y: 400, w: 84, h: 9, fill: GOLD, name: 'Accentlijn' }),
-          tTxt('Eén ketel, een middag, een club mensen die te veel van bier houdt. Wij brouwen, jij proeft en denkt mee over het volgende recept.', { x: 56, y: 444, w: 600, size: 16, lineHeight: 1.6, color: BODY }),
-          tRect({ x: 56, y: 572, w: 682, h: 86, fill: PAPER, stroke: GOLD_LIGHT, strokeWidth: 1.5, radius: 10, name: 'Info 1' }),
-          tTxt('WANNEER', { x: 78, y: 590, w: 160, size: 9, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6 }),
-          tTxt('Zaterdag 14 maart · 13:00', { x: 78, y: 610, w: 420, size: 15, weight: 700, color: INK }),
-          tRect({ x: 56, y: 674, w: 682, h: 86, fill: PAPER, stroke: GOLD_LIGHT, strokeWidth: 1.5, radius: 10, name: 'Info 2' }),
-          tTxt('WAAR', { x: 78, y: 692, w: 160, size: 9, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6 }),
-          tTxt('De Ketel · Utrecht', { x: 78, y: 712, w: 420, size: 15, weight: 700, color: INK }),
-          tRect({ x: 56, y: 776, w: 682, h: 86, fill: PAPER, stroke: GOLD_LIGHT, strokeWidth: 1.5, radius: 10, name: 'Info 3' }),
-          tTxt('MEENEMEN', { x: 78, y: 794, w: 160, size: 9, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6 }),
-          tTxt('Nieuwsgierigheid (en een leeg glas)', { x: 78, y: 814, w: 560, size: 15, weight: 700, color: INK }),
-          tRect({ x: 56, y: 910, w: 386, h: 74, fill: YELLOW, radius: 37, name: 'Knop' }),
-          tTxt('MAIL VOOR EEN PLEKJE', { x: 86, y: 930, w: 330, font: 'ITC Avant Garde', size: 24, color: INK }),
-          tTxt('proost@brouwerijnooitgedacht.nl', { x: 56, y: 1028, w: 500, size: 10, weight: 700, color: MUTED, letterSpacing: 0.6 }),
-          tEllipse({ x: 620, y: 190, w: 76, h: 76, fill: 'none', stroke: GOLD, strokeWidth: 1.6, opacity: 0.8 }),
-          tEllipse({ x: 680, y: 286, w: 38, h: 38, fill: 'none', stroke: GOLD, strokeWidth: 1.3, opacity: 0.55 }),
-          tEllipse({ x: 606, y: 338, w: 18, h: 18, fill: YELLOW, opacity: 0.6 })
+          tImg({ x: 60, y: 44, w: 150, h: 100, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
+          tHead('BROUW\nMEE', { x: 54, y: 170, w: 700, size: 130, lineHeight: 0.9 }),
+          tTxt('Eén ketel, een middag, een club mensen die te veel van bier houdt. Wij brouwen, jij proeft en denkt mee over het volgende recept.', { x: 60, y: 448, w: 600, size: 17, lineHeight: 1.6, color: INK }),
+          tRect({ x: 60, y: 590, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tLabel('WANNEER', { x: 60, y: 614, w: 200, size: 10 }),
+          tTxt('Zaterdag 14 maart · 13:00', { x: 260, y: 610, w: 474, size: 17, weight: 700, color: INK }),
+          tRect({ x: 60, y: 662, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tLabel('WAAR', { x: 60, y: 686, w: 200, size: 10 }),
+          tTxt('De Ketel · Utrecht', { x: 260, y: 682, w: 474, size: 17, weight: 700, color: INK }),
+          tRect({ x: 60, y: 734, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tLabel('MEENEMEN', { x: 60, y: 758, w: 200, size: 10 }),
+          tTxt('Nieuwsgierigheid (en een leeg glas)', { x: 260, y: 754, w: 474, size: 17, weight: 700, color: INK }),
+          tRect({ x: 60, y: 806, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          ...tButton('MAIL VOOR EEN PLEKJE', { x: 60, y: 880, w: 360, h: 64, size: 15 }),
+          tLabel('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 60, y: 1030, w: 674, size: 10 })
         ]
       };
     }
@@ -1130,6 +1203,7 @@ const TEMPLATES = [
 
   {
     id: 'uitnodiging',
+    bubbles: () => ON_LIGHT,
     name: 'Uitnodiging',
     meta: 'A5 · kaart',
     size: 'A5 staand',
@@ -1137,19 +1211,14 @@ const TEMPLATES = [
     build() {
       return {
         title: 'Uitnodiging proeverij',
-        page: { preset: 'a5p', w: 559, h: 794, bg: PAPER, pattern: false },
+        page: { preset: 'a5p', w: 559, h: 794, bg: CREAM, pattern: false },
         elements: [
-          tShape('arch', { x: 80, y: 42, w: 400, h: 330, fill: YELLOW, name: 'Boog' }),
-          tTxt('KOM', { x: 110, y: 118, w: 340, font: 'ITC Avant Garde', size: 58, color: INK, align: 'center' }),
-          tTxt('PROEVEN', { x: 100, y: 186, w: 360, font: 'ITC Avant Garde', size: 58, color: INK, align: 'center' }),
-          tTxt('Zondag 21 december · 14:00', { x: 60, y: 424, w: 439, size: 16, weight: 700, color: INK, align: 'center' }),
-          tTxt('Brouwerij Nooitgedacht · Utrecht', { x: 60, y: 458, w: 439, size: 12, color: MUTED, align: 'center' }),
-          tRect({ x: 240, y: 506, w: 80, h: 6, fill: GOLD, name: 'Accentlijn' }),
-          tTxt('Proef onze bock, tripel en het nieuwste experiment. Meld je aan via proost@brouwerijnooitgedacht.nl.', { x: 80, y: 544, w: 399, size: 12, lineHeight: 1.6, color: BODY, align: 'center' }),
-          tImg({ x: 160, y: 648, w: 240, h: 62, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tTxt('Proost!', { x: 380, y: 700, w: 120, font: 'Caveat', size: 38, color: GOLD_DEEP, align: 'right' }),
-          tEllipse({ x: 36, y: 580, w: 44, h: 44, fill: 'none', stroke: GOLD, strokeWidth: 1.4, opacity: 0.7 }),
-          tEllipse({ x: 470, y: 600, w: 22, h: 22, fill: YELLOW, opacity: 0.65 })
+          tHead('KOM\nPROEVEN', { x: 46, y: 150, w: 470, size: 76, lineHeight: 0.92 }),
+          tTxt('Zondag 21 december · 14:00', { x: 50, y: 360, w: 460, size: 16, weight: 700, color: INK }),
+          tTxt('Brouwerij Nooitgedacht · Utrecht', { x: 50, y: 388, w: 460, size: 13, color: GREY }),
+          tRect({ x: 50, y: 440, w: 80, h: 5, fill: YELLOW, name: 'Accentlijn' }),
+          tTxt('Proef onze bock, tripel en het nieuwste experiment. Meld je aan via proost@brouwerijnooitgedacht.nl.', { x: 50, y: 474, w: 420, size: 13, lineHeight: 1.6, color: INK }),
+          tImg({ x: 50, y: 640, w: 135, h: 90, src: LOGO_DATA, name: 'Logo', fit: 'contain' })
         ]
       };
     }
@@ -1157,6 +1226,7 @@ const TEMPLATES = [
 
   {
     id: 'bierkaart',
+    bubbles: () => ON_LIGHT,
     name: 'Bierkaart',
     meta: 'A4 · menukaart',
     size: 'A4 staand',
@@ -1166,33 +1236,77 @@ const TEMPLATES = [
         title: 'Bierkaart',
         page: { preset: 'a4p', w: 794, h: 1123, bg: PAPER, pattern: false },
         elements: [
-          tTxt('BIERKAART', { x: 58, y: 64, w: 520, font: 'ITC Avant Garde', size: 62, color: INK }),
-          tImg({ x: 590, y: 62, w: 170, h: 44, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tTxt('WAT ER IN DE KETEL ZIT', { x: 60, y: 132, w: 400, size: 9, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
-          tRect({ x: 60, y: 162, w: 674, h: 2, fill: INK, name: 'Lijn' }),
-          tTxt('Nooit Genoeg', { x: 60, y: 206, w: 420, font: 'ITC Avant Garde', size: 36, color: INK }),
-          tTxt('BOCK · 6,5%', { x: 520, y: 208, w: 214, size: 10, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6, align: 'right' }),
-          tTxt('Robijnrood, karamel, donker fruit en een verrassend droge afdronk. Voor bij het vuur, de barbecue of een goede kaas.', { x: 60, y: 260, w: 674, size: 15, lineHeight: 1.6, color: BODY }),
-          tRect({ x: 60, y: 372, w: 674, h: 1, fill: GOLD_LIGHT, name: 'Lijn' }),
-          tTxt('Nooit Op', { x: 60, y: 406, w: 420, font: 'ITC Avant Garde', size: 36, color: INK }),
-          tTxt('TRIPEL · 7,5%', { x: 520, y: 420, w: 214, size: 10, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6, align: 'right' }),
-          tTxt('Zacht en fris, vol mout, licht-kruidige hop en een vleugje bloemenhoning. Een zomerse tripel die blijft doorgaan.', { x: 60, y: 460, w: 674, size: 15, lineHeight: 1.6, color: BODY }),
-          tRect({ x: 60, y: 572, w: 674, h: 1, fill: GOLD_LIGHT, name: 'Lijn' }),
-          tTxt('Tinkerbock', { x: 60, y: 606, w: 420, font: 'ITC Avant Garde', size: 36, color: INK }),
-          tTxt('BOCK · EENMALIG', { x: 520, y: 620, w: 214, size: 10, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6, align: 'right' }),
-          tTxt('Gebrouwen op verzoek van De Alliantie. 1000 liter experiment bij de Sallandse Brouwerij. Op is op.', { x: 60, y: 660, w: 674, size: 15, lineHeight: 1.6, color: BODY }),
-          tRect({ x: 60, y: 772, w: 674, h: 1, fill: GOLD_LIGHT, name: 'Lijn' }),
-          tTxt('Proost!', { x: 58, y: 850, w: 300, font: 'Caveat', size: 68, color: GOLD_DEEP }),
-          tTxt('Brouwerij Nooitgedacht · Utrecht\nproost@brouwerijnooitgedacht.nl', { x: 60, y: 1000, w: 500, size: 10, lineHeight: 1.6, color: MUTED }),
-          tEllipse({ x: 640, y: 740, w: 86, h: 86, fill: 'none', stroke: GOLD, strokeWidth: 1.6, opacity: 0.8 }),
-          tEllipse({ x: 600, y: 830, w: 30, h: 30, fill: YELLOW, opacity: 0.6 })
+          tHead('BIERKAART', { x: 58, y: 70, w: 520, size: 64 }),
+          tLabel('WAT ER IN DE KETEL ZIT', { x: 60, y: 150, w: 400, size: 10 }),
+          tRect({ x: 60, y: 186, w: 674, h: 2, fill: INK, name: 'Lijn' }),
+          tEllipse({ x: 60, y: 236, w: 22, h: 22, fill: 'none', stroke: TRIO_OP[0], strokeWidth: 3, name: 'Bubbel Nooit Op' }),
+          tHead('NOOIT OP', { x: 98, y: 232, w: 420, size: 32 }),
+          tLabel('TRIPEL · 7,5%', { x: 520, y: 242, w: 214, size: 10, align: 'right' }),
+          tTxt('Zacht en fris, vol mout, licht-kruidige hop en een vleugje bloemenhoning. Een zomerse tripel die blijft doorgaan.', { x: 98, y: 286, w: 636, size: 15, lineHeight: 1.6, color: INK }),
+          tRect({ x: 60, y: 400, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tEllipse({ x: 60, y: 450, w: 22, h: 22, fill: 'none', stroke: TRIO_GENOEG[0], strokeWidth: 3, name: 'Bubbel Nooit Genoeg' }),
+          tHead('NOOIT GENOEG', { x: 98, y: 446, w: 420, size: 32 }),
+          tLabel('BOCK · 6,5%', { x: 520, y: 456, w: 214, size: 10, align: 'right' }),
+          tTxt('Robijnrood, karamel, donker fruit en een verrassend droge afdronk. Voor bij het vuur, de barbecue of een goede kaas.', { x: 98, y: 500, w: 636, size: 15, lineHeight: 1.6, color: INK }),
+          tRect({ x: 60, y: 614, w: 674, h: 1, fill: INK, opacity: 0.2, name: 'Lijn' }),
+          tEllipse({ x: 60, y: 664, w: 22, h: 22, fill: 'none', stroke: TRIO_TEVEEL[0], strokeWidth: 3, name: 'Bubbel Nooit Teveel' }),
+          tHead('NOOIT TEVEEL', { x: 98, y: 660, w: 420, size: 32 }),
+          tLabel('SESSION IPA · 2%', { x: 520, y: 670, w: 214, size: 10, align: 'right' }),
+          tTxt('Licht en fris, met haver en tarwe, limoensap en een snufje venkelzaad. Veel smaak, weinig alcohol.', { x: 98, y: 714, w: 636, size: 15, lineHeight: 1.6, color: INK }),
+          tImg({ x: 60, y: 940, w: 135, h: 90, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
+          tLabel('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 60, y: 1056, w: 500, size: 9 })
         ]
       };
     }
   },
 
   {
+    id: 'etiket-nooit-op',
+    name: 'Etiket Nooit Op',
+    meta: 'Etiket · tripel',
+    size: 'Etiket 90×120 mm',
+    category: 'label',
+    build() {
+      return labelDoc('NOOIT\nOP', 'TRIPEL', '7,5%', TRIO_OP, 'Etiket Nooit Op');
+    }
+  },
+
+  {
+    id: 'etiket-nooit-genoeg',
+    name: 'Etiket Nooit Genoeg',
+    meta: 'Etiket · bock',
+    size: 'Etiket 90×120 mm',
+    category: 'label',
+    build() {
+      return labelDoc('NOOIT\nGENOEG', 'BOCK', '6,5%', TRIO_GENOEG, 'Etiket Nooit Genoeg');
+    }
+  },
+
+  {
+    id: 'etiket-nooit-teveel',
+    name: 'Etiket Nooit Teveel',
+    meta: 'Etiket · session IPA',
+    size: 'Etiket 90×120 mm',
+    category: 'label',
+    build() {
+      return labelDoc('NOOIT\nTEVEEL', 'SESSION IPA', '2%', TRIO_TEVEEL, 'Etiket Nooit Teveel');
+    }
+  },
+
+  {
+    id: 'etiket-nieuw',
+    name: 'Etiket nieuw bier',
+    meta: 'Etiket · eigen trio',
+    size: 'Etiket 90×120 mm',
+    category: 'label',
+    build() {
+      return labelDoc('NIEUW\nBIER', 'STIJL', '0,0%', TRIO_OP, 'Etiket nieuw bier');
+    }
+  },
+
+  {
     id: 'post-vierkant',
+    bubbles: () => onDark(TRIO_GENOEG),
     name: 'Instagram vierkant',
     meta: '1080 × 1080 · 1:1',
     size: 'Vierkant 1080',
@@ -1202,17 +1316,11 @@ const TEMPLATES = [
         title: 'Instagram vierkant',
         page: { preset: 'ig-square', w: 1080, h: 1080, bg: INK, pattern: false },
         elements: [
-          tImg({ x: 70, y: 60, w: 260, h: 146, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
-          tTxt('NOOIT', { x: 62, y: 280, w: 960, font: 'ITC Avant Garde', size: 190, lineHeight: 0.9, color: CREAM }),
-          tTxt('GENOEG', { x: 62, y: 440, w: 960, font: 'ITC Avant Garde', size: 190, lineHeight: 0.9, color: YELLOW }),
-          tTxt('ONZE BOCK IS TERUG', { x: 66, y: 660, w: 800, size: 22, weight: 700, color: GOLD, letterSpacing: 3 }),
-          tTxt('Robijnrood · karamel · donker fruit · droge afdronk', { x: 66, y: 706, w: 820, size: 20, color: '#d8cfbd' }),
-          tRect({ x: 66, y: 840, w: 320, h: 76, fill: YELLOW, radius: 38, name: 'Knop' }),
-          tTxt('PROEF BIJ ONS', { x: 96, y: 860, w: 260, font: 'ITC Avant Garde', size: 24, color: INK }),
-          tTxt('BROUWERIJNOOITGEDACHT.NL', { x: 66, y: 980, w: 600, size: 16, weight: 700, color: GOLD_LIGHT, letterSpacing: 2 }),
-          tEllipse({ x: 830, y: 160, w: 160, h: 160, fill: 'none', stroke: YELLOW, strokeWidth: 2.5, opacity: 0.85 }),
-          tEllipse({ x: 900, y: 360, w: 70, h: 70, fill: 'none', stroke: GOLD, strokeWidth: 2, opacity: 0.6 }),
-          tEllipse({ x: 790, y: 470, w: 34, h: 34, fill: YELLOW, opacity: 0.4 })
+          tImg({ x: 80, y: 70, w: 240, h: 160, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
+          tHead('NOOIT\nGENOEG', { x: 74, y: 400, w: 940, size: 170, lineHeight: 0.9, color: WHITE }),
+          tLabel('ONZE BOCK IS TERUG', { x: 80, y: 760, w: 800, size: 22, color: TRIO_GENOEG[2] }),
+          tTxt('Robijnrood · karamel · donker fruit · droge afdronk', { x: 80, y: 804, w: 880, size: 24, color: GREY_LIGHT }),
+          ...tButton('PROEF BIJ ONS', { x: 80, y: 900, w: 340, h: 84, size: 22, stroke: YELLOW })
         ]
       };
     }
@@ -1220,6 +1328,7 @@ const TEMPLATES = [
 
   {
     id: 'story',
+    bubbles: () => onDark(TRIO_OP),
     name: 'Instagram story',
     meta: '1080 × 1920 · 9:16',
     size: 'Story 1080×1920',
@@ -1229,20 +1338,13 @@ const TEMPLATES = [
         title: 'Instagram story',
         page: { preset: 'ig-story', w: 1080, h: 1920, bg: INK, pattern: false },
         elements: [
-          tShape('arch', { x: 290, y: 100, w: 500, h: 360, fill: YELLOW, name: 'Boog' }),
-          tImg({ x: 400, y: 150, w: 280, h: 158, src: LOGO_STACK, name: 'Logo', fit: 'contain' }),
-          tTxt('PROOST', { x: 50, y: 560, w: 980, font: 'ITC Avant Garde', size: 224, lineHeight: 0.9, color: CREAM, align: 'center' }),
-          tTxt('MET ONS', { x: 50, y: 780, w: 980, font: 'ITC Avant Garde', size: 104, color: GOLD, align: 'center' }),
-          tRect({ x: 80, y: 1020, w: 920, h: 250, fill: CREAM, radius: 22, name: 'Datumkaart' }),
-          tTxt('VRIJ 12 DEC', { x: 120, y: 1050, w: 840, font: 'ITC Avant Garde', size: 82, color: INK, align: 'center' }),
-          tTxt('19:00 · DE KETEL, UTRECHT', { x: 120, y: 1160, w: 840, size: 22, weight: 700, color: BODY, letterSpacing: 2, align: 'center' }),
-          tRect({ x: 240, y: 1350, w: 600, h: 110, fill: YELLOW, radius: 55, name: 'Knop' }),
-          tTxt('MELD JE AAN', { x: 300, y: 1382, w: 480, font: 'ITC Avant Garde', size: 38, color: INK, align: 'center' }),
-          tTxt('proost@brouwerijnooitgedacht.nl', { x: 80, y: 1540, w: 920, size: 20, color: GOLD_LIGHT, align: 'center' }),
-          tImg({ x: 380, y: 1620, w: 320, h: 180, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
-          tEllipse({ x: 60, y: 300, w: 120, h: 120, fill: 'none', stroke: GOLD, strokeWidth: 2, opacity: 0.7 }),
-          tEllipse({ x: 900, y: 780, w: 90, h: 90, fill: 'none', stroke: YELLOW, strokeWidth: 2, opacity: 0.65 }),
-          tEllipse({ x: 120, y: 860, w: 36, h: 36, fill: YELLOW, opacity: 0.5 })
+          tImg({ x: 86, y: 200, w: 360, h: 240, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
+          tHead('PROOST\nMET ONS', { x: 80, y: 820, w: 920, size: 150, lineHeight: 0.9, color: WHITE }),
+          tRect({ x: 86, y: 1150, w: 140, h: 8, fill: YELLOW, name: 'Accentlijn' }),
+          tHead('VRIJ 12 DEC', { x: 82, y: 1210, w: 920, size: 90, color: YELLOW }),
+          tLabel('19:00 · DE KETEL, UTRECHT', { x: 86, y: 1320, w: 900, size: 26, color: GREY_LIGHT }),
+          ...tButton('MELD JE AAN', { x: 86, y: 1500, w: 480, h: 110, size: 30, stroke: YELLOW }),
+          tLabel('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 86, y: 1700, w: 900, size: 22, color: GREY_LIGHT })
         ]
       };
     }
@@ -1250,6 +1352,7 @@ const TEMPLATES = [
 
   {
     id: 'li-banner',
+    bubbles: () => onDark(TRIO_OP),
     name: 'LinkedIn banner',
     meta: '1584 × 396 · banner',
     size: 'Banner 1584×396',
@@ -1257,15 +1360,12 @@ const TEMPLATES = [
     build() {
       return {
         title: 'LinkedIn banner',
-        page: { preset: 'li-banner', w: 1584, h: 396, bg: CREAM, pattern: false },
+        page: { preset: 'li-banner', w: 1584, h: 396, bg: INK, pattern: false },
         elements: [
-          tTxt('BIER OP MAAT', { x: 72, y: 96, w: 900, font: 'ITC Avant Garde', size: 96, color: INK }),
-          tTxt('Voor festivals, zaken en clubs met een goed idee. Wij denken mee over de receptuur en brouwen het samen.', { x: 76, y: 214, w: 760, size: 18, lineHeight: 1.5, color: BODY }),
-          tRect({ x: 76, y: 316, w: 240, h: 8, fill: YELLOW, name: 'Accentlijn' }),
-          tImg({ x: 1140, y: 96, w: 300, h: 169, src: LOGO_STACK, name: 'Logo', fit: 'contain' }),
-          tTxt('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 76, y: 340, w: 700, size: 11, weight: 700, color: GOLD_DEEP, letterSpacing: 1.6 }),
-          tEllipse({ x: 990, y: 260, w: 80, h: 80, fill: 'none', stroke: GOLD, strokeWidth: 2, opacity: 0.75 }),
-          tEllipse({ x: 1060, y: 310, w: 34, h: 34, fill: YELLOW, opacity: 0.65 })
+          tHead('BIER OP MAAT', { x: 72, y: 96, w: 900, size: 88, color: WHITE }),
+          tTxt('Voor festivals, zaken en clubs met een goed idee. Wij denken mee over het recept en brouwen het samen.', { x: 76, y: 206, w: 760, size: 19, lineHeight: 1.5, color: GREY_LIGHT }),
+          tLabel('PROOST@BROUWERIJNOOITGEDACHT.NL', { x: 76, y: 320, w: 700, size: 12, color: YELLOW }),
+          tImg({ x: 1260, y: 88, w: 270, h: 180, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' })
         ]
       };
     }
@@ -1273,6 +1373,7 @@ const TEMPLATES = [
 
   {
     id: 'ig-post',
+    bubbles: () => [INK],
     name: 'Instagram post',
     meta: '1080 × 1350 · 4:5',
     size: 'Staand 1080×1350',
@@ -1282,16 +1383,11 @@ const TEMPLATES = [
         title: 'Instagram post',
         page: { preset: 'ig-portrait', w: 1080, h: 1350, bg: YELLOW, pattern: false },
         elements: [
-          tTxt('BROUW', { x: 60, y: 150, w: 960, font: 'ITC Avant Garde', size: 232, lineHeight: 0.9, color: INK }),
-          tTxt('MEE', { x: 60, y: 360, w: 960, font: 'ITC Avant Garde', size: 232, lineHeight: 0.9, color: INK }),
-          tTxt('MET ONS', { x: 66, y: 620, w: 700, font: 'Caveat', size: 96, color: GOLD_DEEP }),
-          tTxt('Zaterdag 14 maart · 13:00\nDe Ketel · Utrecht', { x: 66, y: 780, w: 700, size: 26, weight: 700, lineHeight: 1.4, color: INK }),
-          tTxt('Een middag brouwen, proeven en meedenken over het volgende recept.', { x: 66, y: 900, w: 760, size: 20, lineHeight: 1.5, color: BODY }),
-          tRect({ x: 66, y: 1040, w: 340, h: 80, fill: INK, radius: 40, name: 'Knop' }),
-          tTxt('MAIL ONS', { x: 100, y: 1062, w: 260, font: 'ITC Avant Garde', size: 26, color: CREAM }),
-          tImg({ x: 70, y: 1210, w: 250, h: 64, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tEllipse({ x: 840, y: 180, w: 140, h: 140, fill: 'none', stroke: INK, strokeWidth: 2, opacity: 0.35 }),
-          tEllipse({ x: 900, y: 360, w: 50, h: 50, fill: 'none', stroke: INK, strokeWidth: 2, opacity: 0.25 })
+          tImg({ x: 80, y: 60, w: 210, h: 140, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
+          tHead('BROUW\nMEE', { x: 74, y: 260, w: 940, size: 220, lineHeight: 0.88 }),
+          tTxt('Zaterdag 14 maart · 13:00\nDe Ketel · Utrecht', { x: 80, y: 760, w: 760, size: 30, weight: 700, lineHeight: 1.4, color: INK }),
+          tTxt('Een middag brouwen, proeven en meedenken over het volgende recept.', { x: 80, y: 900, w: 760, size: 24, lineHeight: 1.5, color: INK }),
+          ...tButton('MAIL ONS', { x: 80, y: 1120, w: 300, h: 88, size: 24, fill: INK, color: WHITE, stroke: INK })
         ]
       };
     }
@@ -1299,6 +1395,7 @@ const TEMPLATES = [
 
   {
     id: 'fb-post',
+    bubbles: () => onDark(TRIO_OP),
     name: 'Facebook post',
     meta: '1200 × 630 · 1,9:1',
     size: 'Link 1200×630',
@@ -1308,14 +1405,10 @@ const TEMPLATES = [
         title: 'Facebook post',
         page: { preset: 'fb-link', w: 1200, h: 630, bg: INK, pattern: false },
         elements: [
-          tImg({ x: 60, y: 48, w: 220, h: 124, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
-          tTxt('PROOST', { x: 56, y: 196, w: 1080, font: 'ITC Avant Garde', size: 132, color: CREAM }),
-          tTxt('OP NOOITGEDACHT', { x: 60, y: 330, w: 900, font: 'ITC Avant Garde', size: 48, color: YELLOW }),
-          tTxt('Bier, bubbels en een club die te veel van brouwen houdt.', { x: 62, y: 410, w: 780, size: 20, color: '#d8cfbd' }),
-          tTxt('BROUWERIJNOOITGEDACHT.NL', { x: 62, y: 548, w: 600, size: 13, weight: 700, color: GOLD, letterSpacing: 2 }),
-          tEllipse({ x: 920, y: 110, w: 140, h: 140, fill: 'none', stroke: YELLOW, strokeWidth: 2.4, opacity: 0.8 }),
-          tEllipse({ x: 1000, y: 300, w: 60, h: 60, fill: 'none', stroke: GOLD, strokeWidth: 2, opacity: 0.6 }),
-          tEllipse({ x: 900, y: 390, w: 26, h: 26, fill: YELLOW, opacity: 0.45 })
+          tImg({ x: 64, y: 40, w: 180, h: 120, src: LOGO_LIGHT, name: 'Logo', fit: 'contain' }),
+          tHead('PROOST', { x: 58, y: 220, w: 800, size: 140, color: WHITE }),
+          tTxt('Bier, bubbels en een club die te veel van brouwen houdt.', { x: 64, y: 400, w: 760, size: 22, color: GREY_LIGHT }),
+          tLabel('BROUWERIJNOOITGEDACHT.NL', { x: 64, y: 530, w: 600, size: 14, color: YELLOW }),
         ]
       };
     }
@@ -1330,21 +1423,20 @@ const TEMPLATES = [
     build() {
       return {
         title: 'Carousel slide',
-        page: { preset: 'ig-portrait', w: 1080, h: 1350, bg: CREAM, pattern: false },
+        page: { preset: 'ig-portrait', w: 1080, h: 1350, bg: PAPER, pattern: false },
         elements: [
-          tTxt('3 BIEREN', { x: 60, y: 170, w: 960, font: 'ITC Avant Garde', size: 140, lineHeight: 0.9, color: INK }),
-          tTxt('1 VERHAAL', { x: 60, y: 320, w: 960, font: 'ITC Avant Garde', size: 140, lineHeight: 0.9, color: GOLD_DEEP }),
-          tRect({ x: 64, y: 500, w: 84, h: 8, fill: YELLOW, name: 'Accentlijn' }),
-          tTxt('Nooit Genoeg', { x: 64, y: 570, w: 600, font: 'ITC Avant Garde', size: 40, color: INK }),
-          tTxt('BOCK · 6,5%', { x: 64, y: 620, w: 300, size: 14, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
-          tTxt('Nooit Op', { x: 64, y: 720, w: 600, font: 'ITC Avant Garde', size: 40, color: INK }),
-          tTxt('TRIPEL · 7,5%', { x: 64, y: 770, w: 300, size: 14, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
-          tTxt('Tinkerbock', { x: 64, y: 870, w: 600, font: 'ITC Avant Garde', size: 40, color: INK }),
-          tTxt('BOCK · EENMALIG', { x: 64, y: 920, w: 300, size: 14, weight: 700, color: GOLD_DEEP, letterSpacing: 2 }),
-          tTxt('Proef ze alle drie bij ons in Utrecht.', { x: 64, y: 1040, w: 700, size: 22, color: BODY }),
-          tImg({ x: 64, y: 1160, w: 250, h: 64, src: LOGO_DATA, name: 'Logo', fit: 'contain' }),
-          tEllipse({ x: 840, y: 180, w: 150, h: 150, fill: 'none', stroke: GOLD, strokeWidth: 2.2, opacity: 0.75 }),
-          tEllipse({ x: 920, y: 400, w: 50, h: 50, fill: YELLOW, opacity: 0.55 })
+          tHead('3 BIEREN\n1 VERHAAL', { x: 74, y: 160, w: 940, size: 120, lineHeight: 0.92 }),
+          tRect({ x: 80, y: 460, w: 120, h: 8, fill: YELLOW, name: 'Accentlijn' }),
+          ...tBubbles(70, 560, 80, TRIO_OP, { w: 130, h: 110, count: 4 }),
+          tHead('NOOIT OP', { x: 240, y: 570, w: 700, size: 52 }),
+          tLabel('TRIPEL · 7,5%', { x: 242, y: 636, w: 500, size: 16 }),
+          ...tBubbles(70, 780, 80, TRIO_GENOEG, { w: 130, h: 110, count: 4 }),
+          tHead('NOOIT GENOEG', { x: 240, y: 790, w: 760, size: 52 }),
+          tLabel('BOCK · 6,5%', { x: 242, y: 856, w: 500, size: 16 }),
+          ...tBubbles(70, 1000, 80, TRIO_TEVEEL, { w: 130, h: 110, count: 4 }),
+          tHead('NOOIT TEVEEL', { x: 240, y: 1010, w: 760, size: 52 }),
+          tLabel('SESSION IPA · 2%', { x: 242, y: 1076, w: 500, size: 16 }),
+          tImg({ x: 840, y: 1180, w: 165, h: 110, src: LOGO_DATA, name: 'Logo', fit: 'contain' })
         ]
       };
     }
@@ -1373,63 +1465,111 @@ const TEMPLATES = [
   }
 ];
 
+TEMPLATES.forEach(function (t) {
+  if (!t.bubbles) return;
+  const build = t.build;
+  t.build = function () { return withBubbles(build.call(t), t.bubbles()); };
+});
+
+/* Beer label, following the label system: black, white type, plus the beer's own trio.
+   90 × 120 mm at 96 dpi = 340 × 454 px. */
+function labelDoc(name, style, abv, trio, title) {
+  return withBubbles({
+    title: title,
+    page: { preset: 'etiket', w: 340, h: 454, bg: BLACK, pattern: false },
+    elements: [
+      tImg({ x: 30, y: 30, w: 120, h: 80, src: LOGO_STACK_WHITE, name: 'Logo', fit: 'contain' }),
+      tHead(name, { x: 26, y: 236, w: 290, size: 50, lineHeight: 0.92, color: WHITE }),
+      tRect({ x: 30, y: 362, w: 48, h: 4, fill: trio[0], name: 'Accentlijn' }),
+      tLabel(style, { x: 30, y: 384, w: 180, size: 10, color: trio[1] }),
+      tLabel(abv + '  ·  33 CL', { x: 150, y: 384, w: 160, size: 10, color: WHITE, align: 'right' }),
+      tLabel('GEBROUWEN IN UTRECHT', { x: 30, y: 414, w: 280, size: 7, color: GREY_LIGHT })
+    ]
+  }, onDark(trio), 1.6);
+}
 </script>
 <script>
 /* logo embedded as a data URI so the page + exports are fully self-contained */
-const LOGO_DATA = "__LOGO_BLACK__";
-const LOGO_LIGHT = "__LOGO_WHITE__";
-const LOGO_STACK = "__LOGO_STACK__";
-const LOGO_STACK_LIGHT = "__LOGO_WHITE__";
-const LOGO_W = 220;
-const LOGO_H = 57;
+/* SVG logos from public/images/brand, injected by scripts/build-studio.mjs */
+// Assets always use the full logo (with "Brouwerij"); the wide site logo is only for the Studio's own top bar.
+const LOGO_STACK = "__LOGO_STACK_INK__";        // full logo, ink (light backgrounds)
+const LOGO_STACK_LIGHT = "__LOGO_STACK_COLOR__";// full logo, white + yellows (dark backgrounds)
+const LOGO_STACK_WHITE = "__LOGO_STACK_WHITE__";// full logo, all white (labels, photos)
+const LOGO_DATA = LOGO_STACK;
+const LOGO_LIGHT = LOGO_STACK_LIGHT;
+const LOGO_SITE_UI = "__LOGO_WIDE_COLOR__";     // Studio top bar + loading screen only
+const BUBBLES_IMG = "__BUBBLES__";              // bubbels.svg, logo yellows
+const LOGO_SET = [
+  { id: 'stack-ink', name: 'Zwart', src: LOGO_STACK },
+  { id: 'stack-color', name: 'Kleur op zwart', src: LOGO_STACK_LIGHT, dark: true },
+  { id: 'stack-white', name: 'Wit', src: LOGO_STACK_WHITE, dark: true }
+];
 
 </script>
 <script>
 /* Nooitgedacht — brand configuration for the studio engine */
-window.BRAND = {
-  id: 'nooitgedacht',
-  storageKey: 'nooitgedacht-studio-doc-v1',
-  scatterKey: 'nooitgedacht-studio-scatter-v1',
-  name: 'Nooitgedacht',
-  studioName: 'Nooitgedacht Studio',
-  title: 'Nooitgedacht Studio — brieven, posters & social posts',
-  description: 'Nooitgedacht Studio: een lichte, Canva-achtige editor in de huisstijl van Brouwerij Nooitgedacht voor brieven, posters, flyers, uitnodigingen en Instagram-, LinkedIn- en Facebook-posts.',
-  themeColor: '#1b1b1b',
-  defaultTitle: 'Naamloos ontwerp',
-  fontsLink: '',
-  logo: { file: '__LOGO_BLACK__', w: 220, h: 57, fit: 'contain' },
-  logoLabel: 'Nooitgedacht-logo',
-  ink: '#1b1b1b',
-  paper: '#fffdf6',
-  accent: '#ffd84d',
-  bodyFont: 'Montserrat',
-  displayFont: 'ITC Avant Garde',
-  handFont: 'Caveat',
-  fonts: [
-    { label: 'ITC Avant Garde (kop)', value: 'ITC Avant Garde' },
-    { label: 'Montserrat (tekst)', value: 'Montserrat' },
-    { label: 'Caveat (handschrift)', value: 'Caveat' }
-  ],
-  colors: ['#1b1b1b', '#fffdf6', '#fff9ea', '#ffd84d', '#e6b84e', '#8a6418', '#f6dda4', '#b4552f', '#6c7a3f', '#6b665c'],
-  patternTitle: 'Nooitgedacht-patroon',
-  iconHint: 'Bier, bubbels en brouwen',
-  iconSection: 'Bier & brouwen',
-  scatterPalettes: {
-    goud: ['#ffd84d', '#e6b84e', '#f6dda4', '#8a6418'],
-    bier: ['#1b1b1b', '#e6b84e', '#ffd84d', '#fff9ea'],
-    inkt: ['#1b1b1b']
-  },
-  scatterNavyKey: 'inkt',
-  helpNote: '<b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3) of als PNG voor social media. Bij printen kies je zelf \u201cAchtergrondafbeeldingen\u201d aan in het printvenster, zodat patronen en vlakken meekomen.<br><br><b>Achtergrond.</b> Strooi bier- en brouwiconen over de pagina via <em>Iconen \u2192 Iconen strooien</em>. Afstand, grootte, aantal en kleur stel je daar in; de iconen overlappen elkaar nooit en blijven van je tekst af.<br><br><b>Huisstijl.</b> Koppen in ITC Avant Garde, broodtekst in Montserrat, handgeschreven accenten in Caveat. Kleuren: inkt <span class="kbd">#1b1b1b</span>, cr\u00e8me <span class="kbd">#fff9ea</span>, geel <span class="kbd">#ffd84d</span>, goud <span class="kbd">#e6b84e</span>, diepgoud <span class="kbd">#8a6418</span>.',
-  modalIntro: 'Drukwerk of social: A4 en A5, Instagram, LinkedIn en Facebook. Alles in de Nooitgedacht-huisstijl \u2014 kies een sjabloon, pas het aan en exporteer als PDF of PNG.',
-  iconFallback: 'bier'
-};
+window.BRAND = (function () {
+  const T = window.ND || {};
+  const trioOp = [T['nd-beer-op-1'], T['nd-beer-op-2'], T['nd-beer-op-3']];
+  const trioGenoeg = [T['nd-beer-genoeg-1'], T['nd-beer-genoeg-2'], T['nd-beer-genoeg-3']];
+  const trioTeveel = [T['nd-beer-teveel-1'], T['nd-beer-teveel-2'], T['nd-beer-teveel-3']];
+  const kbd = function (k) { return '<span class="kbd">' + T[k] + '</span>'; };
+  return {
+    id: 'nooitgedacht',
+    storageKey: 'nooitgedacht-studio-doc-v1',
+    scatterKey: 'nooitgedacht-studio-scatter-v2',
+    name: 'Nooitgedacht',
+    studioName: 'Nooitgedacht Studio',
+    title: 'Nooitgedacht Studio — brieven, posters, etiketten & social posts',
+    description: 'Nooitgedacht Studio: een lichte editor in de huisstijl van Brouwerij Nooitgedacht voor brieven, posters, flyers, etiketten en social posts.',
+    themeColor: T['nd-ink'],
+    defaultTitle: 'Naamloos ontwerp',
+    fontsLink: '',
+    logo: { file: LOGO_DATA, fit: 'contain' },
+    logoLabel: 'Nooitgedacht-logo',
+    ink: T['nd-ink'],
+    paper: T['nd-paper'],
+    accent: T['nd-yellow'],
+    bodyFont: 'Montserrat',
+    displayFont: 'ITC Avant Garde',
+    handFont: null,
+    fonts: [
+      { label: 'ITC Avant Garde (koppen)', value: 'ITC Avant Garde' },
+      { label: 'Montserrat (tekst)', value: 'Montserrat' }
+    ],
+    // Swatches in the inspector, grouped like the design system
+    colorGroups: [
+      { label: 'Huisstijl', colors: [T['nd-ink'], T['nd-black'], T['nd-white'], T['nd-paper'], T['nd-cream'], T['nd-grey-700'], T['nd-grey-400']] },
+      { label: 'Logo-geel', colors: [T['nd-yellow'], T['nd-yellow-soft'], T['nd-yellow-pale'], T['nd-yellow-deep']] },
+      { label: 'Nooit Op', colors: trioOp },
+      { label: 'Nooit Genoeg', colors: trioGenoeg },
+      { label: 'Nooit Teveel', colors: trioTeveel }
+    ],
+    colors: [T['nd-ink'], T['nd-white'], T['nd-paper'], T['nd-cream'], T['nd-yellow'], T['nd-yellow-soft'], T['nd-yellow-pale'], T['nd-yellow-deep'], T['nd-grey-700']]
+      .concat(trioGenoeg, trioTeveel),
+    patternColors: [T['nd-yellow'], T['nd-yellow-soft'], T['nd-yellow-pale']],
+    patternTitle: 'Nooitgedacht-patroon',
+    iconHint: 'Bier, bubbels en brouwen',
+    iconSection: 'Bier & brouwen',
+    // keys stay pastel/merk/navy (saved settings + API); labels in panelIcons
+    scatterPalettes: {
+      pastel: [T['nd-yellow'], T['nd-yellow-soft'], T['nd-yellow-pale']],
+      merk: trioGenoeg,
+      navy: [T['nd-ink']]
+    },
+    scatterLabels: { pastel: 'Nooit Op', merk: 'Nooit Genoeg', navy: 'Inkt' },
+    scatterNavyKey: 'navy',
+    helpNote: '<b>Opslaan.</b> Je ontwerp wordt automatisch bewaard in deze browser (localStorage). Gebruik <em>Ontwerp opslaan (.json)</em> voor een back-up of om het op een ander apparaat te openen.<br><br><b>Delen.</b> Exporteer als PDF voor drukwerk (A4/A5/A3, etiket) of als PNG voor social media. Bij printen kies je zelf “Achtergrondafbeeldingen” aan in het printvenster, zodat vlakken meekomen.<br><br><b>Huisstijl.</b> Alles volgt het design system van de site. Koppen in ITC Avant Garde (kapitalen), tekst in Montserrat. Kleuren: inkt ' + kbd('nd-ink') + ', papier ' + kbd('nd-paper') + ', bier ' + kbd('nd-yellow') + ', schuim ' + kbd('nd-yellow-soft') + ', room ' + kbd('nd-yellow-pale') + '. Geel nooit als tekst op wit: gebruik dan kelder ' + kbd('nd-yellow-deep') + '. Etiketten zijn zwart met wit plus het trio van het bier: Nooit Op (geel), Nooit Genoeg (rood) of Nooit Teveel (groen).',
+    modalIntro: 'Drukwerk, etiketten of social: A4 en A5, Instagram, LinkedIn en Facebook. Alles in de Nooitgedacht-huisstijl. Kies een sjabloon, pas het aan en exporteer als PDF of PNG.',
+    iconFallback: 'bier'
+  };
+})();
 
 </script>
 <script>
 /* ============================================================
    06 — Studio application (brand-agnostic engine)
-   Brand look & copy come from brands/<id>/brand.js + theme.css
+   Brand look & copy come from window.BRAND + the design tokens
    ============================================================ */
 (function () {
   'use strict';
@@ -1472,6 +1612,10 @@ window.BRAND = {
       { id: 'fb-link', name: 'Link 1200×630', w: 1200, h: 630 },
       { id: 'fb-cover', name: 'Cover 820×312', w: 820, h: 312 }
     ] },
+    { label: 'Etiket', items: [
+      { id: 'etiket', name: 'Etiket 90×120 mm', w: 340, h: 454 },
+      { id: 'etiket-breed', name: 'Etiket breed 150×80 mm', w: 567, h: 302 }
+    ] },
     { label: 'Presentatie & video', items: [
       { id: 'wide', name: 'Breed 1920×1080', w: 1920, h: 1080 },
       { id: 'slide', name: 'Slide 1280×720', w: 1280, h: 720 }
@@ -1486,6 +1630,7 @@ window.BRAND = {
   }, []);
   const TEMPLATE_SECTIONS = [
     { id: 'print', label: 'Drukwerk' },
+    { id: 'label', label: 'Etiketten' },
     { id: 'social', label: 'Social media' }
   ];
 
@@ -1547,7 +1692,7 @@ window.BRAND = {
   // settings for the icon scatter tool
   const SCATTER_KEY = BRAND.scatterKey || ('studio-scatter-' + BRAND.id + '-v1');
   const SCATTER_PALETTES = BRAND.scatterPalettes;
-  let scatter = { gap: 26, count: 18, min: 36, max: 84, palette: 'pastel', rotate: true, avoid: true };
+  let scatter = { gap: 26, count: 18, min: 36, max: 84, palette: 'pastel', rotate: false, avoid: true };
   try {
     const raw = localStorage.getItem(SCATTER_KEY);
     if (raw) scatter = Object.assign(scatter, JSON.parse(raw));
@@ -1705,8 +1850,9 @@ window.BRAND = {
       inner.style.background = isLine ? el.fill : el.fill;
       if (el.shape === 'ellipse') inner.style.borderRadius = '50%';
       if (el.shape === 'rrect') inner.style.borderRadius = (el.radius || 24) + 'px';
+      else if (el.shape === 'rect' && el.radius > 0) inner.style.borderRadius = el.radius + 'px';
       if (el.strokeWidth > 0 && el.stroke) inner.style.border = el.strokeWidth + 'px solid ' + el.stroke;
-      if (el.shadow) inner.style.boxShadow = '0 14px 34px rgba(27,27,27,.22)';
+      if (el.shadow) inner.style.boxShadow = '0 14px 34px rgba(17,17,17,.22)';
       return inner;
     }
 
@@ -1763,7 +1909,7 @@ window.BRAND = {
     const p = doc.page;
     dom.page.style.width = p.w + 'px';
     dom.page.style.height = p.h + 'px';
-    dom.pageBg.style.background = p.bg || '#fffdf6';
+    dom.pageBg.style.background = p.bg || BRAND.paper;
     dom.pagePattern.style.backgroundImage = p.pattern ? patternURI() : 'none';
 
     const frag = document.createDocumentFragment();
@@ -2751,12 +2897,12 @@ window.BRAND = {
   function addText(typePreset) {
     const p = doc.page;
     const presets = {
-      titel: { font: BRAND.displayFont, size: 64, lineHeight: 0.98, html: 'Titel', weight: 400 },
-      kop: { font: BRAND.displayFont, size: 38, lineHeight: 1, html: 'Kop boven tekst' },
+      titel: { font: BRAND.displayFont, size: 64, lineHeight: 0.95, html: 'TITEL', weight: 700, letterSpacing: 2 },
+      kop: { font: BRAND.displayFont, size: 38, lineHeight: 1.05, html: 'Kop boven tekst', weight: 600 },
       body: { font: BRAND.bodyFont, size: 16, lineHeight: 1.65, html: 'Broodtekst met wat uitleg. Dubbelklik om te bewerken.', weight: 400 },
       hand: { font: BRAND.handFont || BRAND.bodyFont, size: 40, lineHeight: 1.2, html: 'Met de hand', weight: 400 },
       label: { font: BRAND.bodyFont, size: 11, weight: 700, lineHeight: 1.4, letterSpacing: 2.2, html: 'LABEL · IN KAPITALEN' },
-      quote: { font: BRAND.bodyFont, size: 24, weight: 300, lineHeight: 1.45, html: '“Een citaat of uitspraak die blijft hangen.”' }
+      quote: { font: BRAND.bodyFont, size: 24, weight: 500, lineHeight: 1.45, html: '“Een citaat of uitspraak die blijft hangen.”' }
     };
     const cfg = presets[typePreset] || presets.body;
     const w = Math.min(p.w * 0.72, cfg.font === BRAND.displayFont ? p.w * 0.9 : p.w * 0.66);
@@ -2769,7 +2915,7 @@ window.BRAND = {
   function addShape(shape) {
     const p = doc.page;
     const base = shape === 'line' ? { w: 360, h: 8 } : shape === 'squiggle' ? { w: 420, h: 110 } : { w: 300, h: 220 };
-    const el = makeEl('shape', Object.assign({ shape: shape, fill: shape === 'line' || shape === 'squiggle' ? '#e6b84e' : '#ffd84d' }, base));
+    const el = makeEl('shape', Object.assign({ shape: shape, fill: shape === 'line' || shape === 'squiggle' ? BRAND.ink : BRAND.accent }, base));
     centerOnPage(el);
     addElement(el);
   }
@@ -2886,6 +3032,68 @@ window.BRAND = {
     toast(n + ' decoraties verwijderd');
   }
 
+  /* ---------- bubble generator ----------
+     Draws flat outlined circles (the bubbels.svg idea) into one SVG and places it
+     as a single image layer, so it can be scaled, moved and rotated like any layer. */
+  const BUBBLE_PALETTES = {
+    op: { label: 'Op', title: 'Nooit Op', colors: [ND['nd-beer-op-1'], ND['nd-beer-op-2'], ND['nd-beer-op-3']] },
+    genoeg: { label: 'Genoeg', title: 'Nooit Genoeg', colors: [ND['nd-beer-genoeg-1'], ND['nd-beer-genoeg-2'], ND['nd-beer-genoeg-3']] },
+    teveel: { label: 'Teveel', title: 'Nooit Teveel', colors: [ND['nd-beer-teveel-1'], ND['nd-beer-teveel-2'], ND['nd-beer-teveel-3']] },
+    inkt: { label: 'Inkt', colors: [ND['nd-ink']] },
+    wit: { label: 'Wit', colors: [ND['nd-white']] }
+  };
+  let bubbleOpts = { palette: 'op', count: 12, spread: 'wolk' };
+  try { Object.assign(bubbleOpts, JSON.parse(localStorage.getItem('nooitgedacht-studio-bubbles-v1') || '{}')); } catch (err) { /* ignore */ }
+  function persistBubbles() { try { localStorage.setItem('nooitgedacht-studio-bubbles-v1', JSON.stringify(bubbleOpts)); } catch (err) { /* ignore */ } }
+
+  function bubblesSVG(opts) {
+    let seed = opts.seed >>> 0 || 1;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const W = 1000, H = opts.spread === 'strook' ? 400 : 1000;
+    const colors = (BUBBLE_PALETTES[opts.palette] || BUBBLE_PALETTES.op).colors;
+    const count = clamp(Number(opts.count) || 14, 1, 80);
+    const placed = [];
+    let tries = 0;
+    while (placed.length < count && tries < count * 400) {
+      tries++;
+      // homepage style: mostly small rings, about a quarter bigger, thick line (~r/5)
+      const big = placed.length === 0 || rnd() < 0.25;
+      const unit = H / 400;
+      const r = (big ? 12 + rnd() * 10 : 3 + rnd() * 7) * unit * 2.2;
+      const sw = Math.max(2, r * 0.2);
+      const x = r + sw + rnd() * (W - 2 * (r + sw));
+      const y = r + sw + rnd() * (H - 2 * (r + sw));
+      if (placed.some(b => Math.hypot(b.x - x, b.y - y) < b.r + r + Math.max(b.sw, sw) + 10)) continue;
+      placed.push({ x, y, r, sw, c: colors[Math.floor(rnd() * colors.length)] });
+    }
+    const body = placed.map(b => '<circle cx="' + b.x.toFixed(1) + '" cy="' + b.y.toFixed(1) + '" r="' + b.r.toFixed(1) +
+      '" fill="none" stroke="' + b.c + '" stroke-width="' + b.sw.toFixed(1) + '"/>').join('');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + body + '</svg>';
+    return { src: 'data:image/svg+xml;base64,' + btoa(svg), w: W, h: H };
+  }
+
+  function generateBubbles(regenId) {
+    const opts = Object.assign({}, bubbleOpts, { seed: Math.floor(Math.random() * 4294967295) + 1 });
+    const out = bubblesSVG(opts);
+    if (regenId) {
+      const el = byId(regenId);
+      if (!el) return;
+      el.bubbles = Object.assign({}, el.bubbles || {}, { seed: opts.seed });
+      el.src = bubblesSVG(Object.assign({}, el.bubbles)).src;
+      updateElNode(el); commit(); renderInspector();
+      return;
+    }
+    const p = doc.page;
+    const w = Math.round(p.w * 0.6);
+    const el = makeEl('image', {
+      src: out.src, name: 'Bubbels', fit: 'contain',
+      w: w, h: Math.round(w * out.h / out.w),
+      bubbles: { palette: opts.palette, count: opts.count, spread: opts.spread, seed: opts.seed }
+    });
+    centerOnPage(el);
+    addElement(el);
+  }
+
   function insertImage(src, name, replaceId) {
     const img = new Image();
     img.onload = () => {
@@ -2933,11 +3141,14 @@ window.BRAND = {
   A.hcenter = A.center; // align-to-page uses the same glyph
 
   function swatchesHTML(prop, current, scope) {
-    return '<div class="swatches">' + BRAND_COLORS.map(c =>
+    const sw = c =>
       '<button class="sw' + (String(current).toLowerCase() === c.toLowerCase() ? ' on' : '') +
       '" data-act="swatch" data-prop="' + prop + '"' + (scope ? ' data-scope="' + scope + '"' : '') +
-      ' data-color="' + c + '" style="background:' + c + '" title="' + c + '" aria-label="Kleur ' + c + '"></button>'
-    ).join('') + '</div>';
+      ' data-color="' + c + '" style="background:' + c + '" title="' + c + '" aria-label="Kleur ' + c + '"></button>';
+    if (!BRAND.colorGroups) return '<div class="swatches">' + BRAND_COLORS.map(sw).join('') + '</div>';
+    return BRAND.colorGroups.map(g =>
+      '<div class="sw-group"><small>' + escHTML(g.label) + '</small><div class="swatches">' + g.colors.map(sw).join('') + '</div></div>'
+    ).join('');
   }
 
   function colorBlock(label, prop, value, scope) {
@@ -3025,12 +3236,12 @@ window.BRAND = {
       '</div>' +
       '<div class="icon-grid" style="margin-top:10px;max-height:170px;overflow:auto">' +
       ICON_KEYS.slice(0, 16).map(k => '<button class="tile" data-act="set-icon" data-icon="' + k + '" title="' + k + '"' +
-        (el.icon === k ? ' style="border-color:var(--teal);box-shadow:0 0 0 2px rgba(221,175,77,.18)"' : '') + '>' + iconSVG(k) + '</button>').join('') +
+        (el.icon === k ? ' style="border-color:var(--nd-ink);background:var(--nd-yellow-pale)"' : '') + '>' + iconSVG(k) + '</button>').join('') +
       '</div></div>' + colorBlock('Icoonkleur', 'color', el.color);
   }
 
   function imageBlock(el) {
-    const isLogo = el.src === LOGO_DATA;
+    const isLogo = false; // logos can be removed like any image
     return '<div class="insp-block"><div class="insp-title">Afbeelding</div>' +
       '<div class="field-grid">' +
       '<label class="field"><span>Vulling</span><select data-prop="fit">' +
@@ -3040,7 +3251,7 @@ window.BRAND = {
       field('Radius', 'radius', el.radius || 0) +
       '</div>' +
       '<div class="btn-row" style="margin-top:9px">' +
-      '<button class="btn btn-sm" data-act="replace-image">Vervangen</button>' +
+      (el.bubbles ? '<button class="btn btn-sm btn-accent" data-act="regen-bubbles">Husselen</button>' : '<button class="btn btn-sm" data-act="replace-image">Vervangen</button>') +
       (isLogo ? '' : '<button class="btn btn-sm btn-danger" data-act="del">Verwijderen</button>') +
       '</div></div>';
   }
@@ -3328,6 +3539,11 @@ window.BRAND = {
       return;
     }
     if (act === 'swap-icon') { setInspTab('icons'); openPanel('icons'); return; }
+    if (act === 'regen-bubbles') {
+      const el = selectedEls()[0];
+      if (el && el.bubbles) generateBubbles(el.id);
+      return;
+    }
     if (act === 'replace-image') {
       const el = selectedEls()[0];
       if (el) { replacingImageId = el.id; dom.fileImage.click(); }
@@ -3416,17 +3632,17 @@ window.BRAND = {
 
   function panelText() {
     const presets = [
-      ['titel', 'Titel', BRAND.displayFont + ' 64'],
-      ['kop', 'Kop', BRAND.displayFont + ' 38'],
+      ['titel', 'Titel', 'Avant Garde Bold 64'],
+      ['kop', 'Kop', 'Avant Garde Demi 38'],
       ['body', 'Broodtekst', BRAND.bodyFont + ' 16'],
       (BRAND.handFont ? ['hand', 'Handschrift', BRAND.handFont + ' 40'] : null),
       ['label', 'Label', BRAND.bodyFont + ' 11 · kapitalen'],
-      ['quote', 'Citaat', BRAND.bodyFont + ' Light 24']
-    ];
+      ['quote', 'Citaat', BRAND.bodyFont + ' 24']
+    ].filter(Boolean);
     return '<div class="panel-section"><div class="section-label">Tekstblokken</div>' +
       presets.map(p => {
-        const css = p[0] === 'titel' ? "font-family:'" + BRAND.displayFont + "';font-size:26px"
-          : p[0] === 'kop' ? "font-family:'" + BRAND.displayFont + "';font-size:21px"
+        const css = p[0] === 'titel' ? "font-family:'" + BRAND.displayFont + "';font-size:24px;font-weight:700;letter-spacing:.04em;text-transform:uppercase"
+          : p[0] === 'kop' ? "font-family:'" + BRAND.displayFont + "';font-size:20px;font-weight:600"
             : p[0] === 'hand' ? "font-family:'" + (BRAND.handFont || BRAND.bodyFont) + "';font-size:24px"
               : p[0] === 'label' ? "font-family:'" + BRAND.bodyFont + "';font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700"
                 : "font-family:'" + BRAND.bodyFont + "';font-size:13px";
@@ -3454,7 +3670,8 @@ window.BRAND = {
 
   function panelIcons() {
     const sc = scatter;
-    const palettes = [['pastel', 'Pastel'], ['merk', 'Merk'], ['navy', 'Navy']];
+    const L = BRAND.scatterLabels || {};
+    const palettes = [['pastel', L.pastel || 'Pastel'], ['merk', L.merk || 'Merk'], ['navy', L.navy || 'Navy']];
     return '<div class="panel-section">' +
       '<div class="section-label">Iconen strooien</div>' +
       '<div class="field-grid">' +
@@ -3489,10 +3706,26 @@ window.BRAND = {
       '<b>Sleep een afbeelding hierheen</b><span>of klik om te kiezen · JPG, PNG, WEBP, SVG</span></div>' +
       '<div class="url-row"><input type="url" id="imgUrl" placeholder="https://… afbeeldingslink" aria-label="Afbeeldingslink"><button class="btn btn-sm" data-add="url">Plaats</button></div>' +
       '</div>' +
-      '<div class="panel-section"><div class="section-label">' + BRAND.name + '</div>' +
+      '<div class="panel-section"><div class="section-label">Logo</div>' +
+      '<div class="logo-grid">' +
+      LOGO_SET.map(l => '<button class="logo-tile' + (l.dark ? ' dark' : '') + '" data-add="logo-variant" data-logo="' + l.id + '" title="' + l.name + '">' +
+        '<img src="' + l.src + '" alt=""><span>' + l.name + '</span></button>').join('') +
+      '</div></div>' +
+      '<div class="panel-section"><div class="section-label">Bubbels genereren</div>' +
+      '<div class="seg">' + Object.keys(BUBBLE_PALETTES).map(k =>
+        '<button data-bub="palette" data-value="' + k + '" title="' + (BUBBLE_PALETTES[k].title || BUBBLE_PALETTES[k].label) + '" class="' + (bubbleOpts.palette === k ? 'on' : '') + '" style="font-size:11.5px;font-weight:700">' + BUBBLE_PALETTES[k].label + '</button>').join('') + '</div>' +
+      '<div class="field-grid" style="margin-top:8px">' +
+      '<label class="field"><span>Aantal</span><input type="number" data-bub="count" min="1" max="80" step="1" value="' + bubbleOpts.count + '"></label>' +
+      '<label class="field"><span>Vorm</span><select data-bub="spread">' +
+      '<option value="wolk"' + (bubbleOpts.spread === 'wolk' ? ' selected' : '') + '>Wolk (vierkant)</option>' +
+      '<option value="strook"' + (bubbleOpts.spread === 'strook' ? ' selected' : '') + '>Strook (breed)</option>' +
+      '</select></label></div>' +
+      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-accent" data-add="gen-bubbles" style="flex:1;justify-content:center">Bubbels genereren</button></div>' +
+      '<p style="margin:9px 0 0;font-size:11px;line-height:1.5;color:var(--muted)">Elke klik maakt een nieuwe laag. Schaal, verplaats en draai hem als elk ander element. In Stijl kun je hem opnieuw husselen.</p>' +
+      '</div>' +
+      '<div class="panel-section"><div class="section-label">Beeldmerk</div>' +
       '<div class="grid-2">' +
-      '<button class="tile tile-wide" data-add="logo">' + iconSVG(ICON_KEYS[0]) + 'Logo</button>' +
-      (LOGO_LIGHT !== LOGO_DATA ? '<button class="tile tile-wide" data-add="logo-light">' + iconSVG(ICON_KEYS[0]) + 'Logo wit</button>' : '') +
+      '<button class="tile tile-wide" data-add="bubbles-img">' + iconSVG('bubbel') + 'Bubbels (vast)</button>' +
       '<button class="tile tile-wide" data-add="pattern">' + iconSVG('vonk') + 'Patroon</button>' +
       '</div></div>';
   }
@@ -3572,6 +3805,13 @@ window.BRAND = {
   }
 
   dom.panelBody.addEventListener('click', e => {
+    const bpal = e.target.closest('[data-bub="palette"]');
+    if (bpal) {
+      bubbleOpts.palette = bpal.dataset.value;
+      persistBubbles();
+      $$('[data-bub="palette"]', dom.panelBody).forEach(x => x.classList.toggle('on', x === bpal));
+      return;
+    }
     const pal = e.target.closest('[data-sc="palette"]');
     if (pal) {
       scatter.palette = pal.dataset.value;
@@ -3596,12 +3836,23 @@ window.BRAND = {
       const u = ($('#imgUrl') || {}).value;
       if (u && u.trim()) insertImage(u.trim(), 'Afbeelding');
       else toast('Plak eerst een afbeeldingslink');
-    } else if (kind === 'logo') insertImage(LOGO_DATA, BRAND.logoLabel || BRAND.name + '-logo');
+    } else if (kind === 'logo-variant') {
+      const l = LOGO_SET.find(x => x.id === b.dataset.logo) || LOGO_SET[0];
+      insertImage(l.src, 'Logo ' + l.name.toLowerCase());
+    } else if (kind === 'bubbles-img') insertImage(BUBBLES_IMG, 'Bubbels');
+    else if (kind === 'gen-bubbles') generateBubbles();
+    else if (kind === 'logo') insertImage(LOGO_DATA, BRAND.logoLabel || BRAND.name + '-logo');
     else if (kind === 'logo-light') insertImage(LOGO_LIGHT, (BRAND.logoLabel || BRAND.name + '-logo') + ' (wit)');
     else if (kind === 'pattern') { setPageProp('pattern', !doc.page.pattern); commit(); toast(doc.page.pattern ? 'Patroon aan' : 'Patroon uit'); }
   });
 
   dom.panelBody.addEventListener('input', e => {
+    const bin = e.target.closest('[data-bub]');
+    if (bin && bin.dataset.bub !== 'palette') {
+      bubbleOpts[bin.dataset.bub] = bin.dataset.bub === 'count' ? clamp(Number(bin.value) || 14, 1, 80) : bin.value;
+      persistBubbles();
+      return;
+    }
     const inp = e.target.closest('[data-sc]');
     if (!inp || inp.dataset.sc === 'palette') return;
     const key = inp.dataset.sc;
@@ -4452,20 +4703,16 @@ window.BRAND = {
      boot
      ---------------------------------------------------------- */
   function installLogos() {
-    dom.brandLogo.src = LOGO_DATA;
+    dom.brandLogo.src = LOGO_SITE_UI;
     dom.brandLogo.alt = BRAND.name + ' logo';
-    dom.bootLogo.src = LOGO_DATA;
-    const link = document.createElement('link');
-    link.rel = 'icon';
-    link.href = LOGO_DATA;
-    document.head.appendChild(link);
+    dom.bootLogo.src = LOGO_SITE_UI;
   }
 
   function safeElements(d) {
     if (!d || !d.page) return emptyDoc();
     d.page.w = clamp(Number(d.page.w) || 794, 100, 5000);
     d.page.h = clamp(Number(d.page.h) || 1123, 100, 5000);
-    d.page.bg = d.page.bg || '#fffdf6';
+    d.page.bg = d.page.bg || BRAND.paper;
     d.elements = (d.elements || []).filter(e => e && e.type).map(e => Object.assign({ id: uid(), x: 0, y: 0, w: 100, h: 100, rot: 0, opacity: 1 }, e));
     d.title = d.title || 'Naamloos ontwerp';
     return d;
@@ -4606,7 +4853,7 @@ window.BRAND = {
       tool('studio_set_page', 'Change the page',
         'Sets the page format (id from studio_list_formats), background colour (hex), pattern on/off, or the design title.', {
         format: Object.assign({}, str, { description: 'Format id, e.g. a4p, ig-portrait, li-banner.' }),
-        background: Object.assign({}, str, { description: 'Hex colour, e.g. #1b1b1b.' }),
+        background: Object.assign({}, str, { description: 'Hex colour, e.g. #111111.' }),
         pattern: Object.assign({}, bool, { description: 'Toggle the brand pattern background.' }),
         title: Object.assign({}, str, { description: 'Design title (also used for export filenames).' })
       }, [], (a) => api.setPage(a)),

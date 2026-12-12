@@ -4,7 +4,7 @@ ondertitel: Gebrouwen op verzoek van De Alliantie
 soort: Bock
 kleur: Amber
 foto: /images/bieren/tinkerbock-square.webp
-volgorde: 3
+volgorde: 4
 smaak: []
 eten: Alles wat van de barbecue komt
 beschikbaar: false

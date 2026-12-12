@@ -2,7 +2,8 @@
 /**
  * Build the private Nooitgedacht Studio.
  *
- * - injects the brand fonts + logos into studio-src/studio.html
+ * - injects the brand fonts, design tokens (src/styles/tokens.css) and SVG logos
+ *   (public/images/brand) into studio-src/studio.html
  * - encrypts the result with AES-256-GCM (PBKDF2-SHA256, 310k rounds)
  * - writes a self-contained lock screen to studio-src/studio.lock.html (served by src/pages/studio/index.astro)
  *
@@ -37,12 +38,50 @@ const password = process.env.STUDIO_PASSWORD || '';
 const hasOutput = fs.existsSync(OUT);
 
 // --- read + inject assets -------------------------------------------------
-const read = (file) => fs.readFileSync(path.join(SRC, file));
-const base64 = (file) => read(file).toString('base64');
 const font = (file) => fs.readFileSync(path.join(ROOT, 'public', 'fonts', file)).toString('base64');
-const image = (file, mime) => `data:${mime};base64,${base64(file)}`;
 
 let html = fs.readFileSync(path.join(SRC, 'studio.html'), 'utf8');
+
+// --- design system --------------------------------------------------------
+// The Studio takes its colours, type and logos from the same files as the site:
+// src/styles/tokens.css (copied verbatim from Design System/Tokens) and
+// public/images/brand/*.svg. Change a token there and rebuild; the Studio follows.
+const tokensCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'tokens.css'), 'utf8');
+const tokens = {};
+for (const m of tokensCss.matchAll(/--(nd-[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+  tokens[m[1]] = m[2].trim();
+}
+// resolve var(--nd-…) references (beer trios point at the brand yellows)
+for (const [k, v] of Object.entries(tokens)) {
+  const ref = v.match(/^var\(--(nd-[a-z0-9-]+)\)$/);
+  if (ref && tokens[ref[1]]) tokens[k] = tokens[ref[1]];
+}
+for (const k of ['nd-ink', 'nd-black', 'nd-white', 'nd-paper', 'nd-cream', 'nd-yellow', 'nd-yellow-soft', 'nd-yellow-pale', 'nd-yellow-deep']) {
+  if (!/^#[0-9a-f]{6}$/i.test(tokens[k] || '')) {
+    console.error(`✗ Token --${k} ontbreekt of is geen hex-kleur in src/styles/tokens.css`);
+    process.exit(1);
+  }
+}
+
+// SVG logos from public/images/brand. Width/height are added from the viewBox so
+// the browser knows the logo's natural size; `recolor` turns every fill into one colour.
+const brandSvg = (file, recolor) => {
+  let svg = fs.readFileSync(path.join(ROOT, 'public', 'images', 'brand', file), 'utf8');
+  svg = svg.replace(/<\?xml[^>]*>\s*/, '').replace(/<!--[\s\S]*?-->/g, '');
+  const vb = svg.match(/viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/);
+  if (vb) {
+    svg = svg.replace(/<svg\b([^>]*)>/, (tag, attrs) => {
+      const clean = attrs.replace(/\s(width|height)="[^"]*"/g, '');
+      return `<svg${clean} width="${vb[1]}" height="${vb[2]}">`;
+    });
+  }
+  if (recolor) {
+    svg = svg.replace(/fill:\s*#[0-9a-f]{3,6}/gi, `fill:${recolor}`).replace(/fill="#[0-9a-f]{3,6}"/gi, `fill="${recolor}"`);
+    // paths without an explicit fill default to black: give the root the colour too
+    svg = svg.replace(/<svg\b/, `<svg fill="${recolor}"`);
+  }
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+};
 
 const replacements = {
   __FONT_ITC_400__: font('itc-avant-garde-400.woff2'),
@@ -52,10 +91,17 @@ const replacements = {
   __FONT_MONT_400__: font('montserrat-400.woff2'),
   __FONT_MONT_500__: font('montserrat-500.woff2'),
   __FONT_MONT_700__: font('montserrat-700.woff2'),
-  __FONT_CAVEAT_600__: font('caveat-600.woff2'),
-  __LOGO_BLACK__: image('logo-black.webp', 'image/webp'),
-  __LOGO_WHITE__: image('logo-white.webp', 'image/webp'),
-  __LOGO_STACK__: image('logo-black-square.webp', 'image/webp'),
+  __ND_TOKENS_CSS__: tokensCss.replace(/\/\*[\s\S]*?\*\//g, ''),
+  __ND_TOKENS_JSON__: JSON.stringify(tokens),
+  // wide one-line logo (as in the site header): ink, white, and colour-on-dark
+  __LOGO_WIDE_INK__: brandSvg('nooitgedacht-logo-site.svg', tokens['nd-ink']),
+  __LOGO_WIDE_WHITE__: brandSvg('nooitgedacht-logo-site.svg', tokens['nd-white']),
+  __LOGO_WIDE_COLOR__: brandSvg('nooitgedacht-logo-site.svg'),
+  // stacked logo: black, white, and colour-on-dark
+  __LOGO_STACK_INK__: brandSvg('nooitgedacht-logo-zwart.svg', tokens['nd-ink']),
+  __LOGO_STACK_WHITE__: brandSvg('nooitgedacht-logo-zwart.svg', tokens['nd-white']),
+  __LOGO_STACK_COLOR__: brandSvg('nooitgedacht-logo-kleur-op-donker.svg'),
+  __BUBBLES__: brandSvg('bubbels.svg'),
 };
 
 for (const [token, value] of Object.entries(replacements)) {
@@ -129,6 +175,7 @@ const payload = {
 
 let lock = fs.readFileSync(path.join(SRC, 'lock.html'), 'utf8');
 lock = lock.replace('__PAYLOAD__', JSON.stringify(payload));
+lock = lock.split('__ND_TOKENS_CSS__').join(replacements.__ND_TOKENS_CSS__);
 
 if (lock.includes('__PAYLOAD__')) {
   console.error('✗ Payload-placeholder niet vervangen.');

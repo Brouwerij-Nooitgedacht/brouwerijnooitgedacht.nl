@@ -24,14 +24,20 @@
   --nd-line-strong: rgba(17, 17, 17, 0.24);
 
   /* ---------- Colour: beer accents (one trio per label) ------------------ */
-  /* Nooit Op uses the brand yellows. Nooit Genoeg values are sampled from
-     the bottle mockup photo: PROVISIONAL until we have the label files. */
+  /* Labels and Studio only: never use these for site UI colours.
+     Nooit Op uses the brand yellows. Nooit Genoeg is sampled from the
+     2026 bottle mockup (PROVISIONAL until we have its label file).
+     Nooit Teveel 1 + 2 come straight from the label PDF; 3 is a pale tint
+     of 2 so every beer has a trio (not on the label). */
   --nd-beer-op-1: var(--nd-yellow);
   --nd-beer-op-2: var(--nd-yellow-soft);
   --nd-beer-op-3: var(--nd-yellow-pale);
-  --nd-beer-genoeg-1: #9d2a37;
+  --nd-beer-genoeg-1: #cf2a3a;
   --nd-beer-genoeg-2: #d37c82;
   --nd-beer-genoeg-3: #ef8992;
+  --nd-beer-teveel-1: #1b9b3d;
+  --nd-beer-teveel-2: #82d28d;
+  --nd-beer-teveel-3: #c1e9c6;
 
   /* ---------- Colour: functional (forms, Kratfunding) -------------------- */
   --nd-success: #2f6b3a;

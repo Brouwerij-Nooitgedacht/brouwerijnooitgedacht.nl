@@ -227,15 +227,17 @@ ontwerpen.
 ### Wat zit erin
 
 - **Sjablonen:** brief, poster proefavond, flyer brouwsessie, uitnodiging, bierkaart,
-  Instagram vierkant/story/post, LinkedIn banner, Facebook post, carousel en blanco formaten.
+  etiketten voor Nooit Op en Nooit Genoeg, Instagram vierkant/story/post, LinkedIn banner,
+  Facebook post, carousel en blanco formaten.
 - **Formaten:** A4/A5/A3/Letter, Instagram 1:1, 4:5 en 9:16, LinkedIn, Facebook en presentatie.
 - **Bewerken:** tekst, vormen, iconen (bier, fles, hop, fust, bubbels…), afbeeldingen, kleuren,
   lagen, undo/redo, marges en hulpijnen.
 - **Exporteren:** PNG (1×/2×/3×), PDF/printen met snijtekens, en ontwerpen opslaan/openen als
   JSON. Ontwerpen worden automatisch in de browser bewaard.
-- **Huisstijl:** ITC Avant Garde (koppen), Montserrat (tekst) en Caveat (handschrift), met het
-  officiële logo uit `src/design/`. De fonts en logo's zitten als data-URI in de versleutelde
-  pagina, dus de studio werkt zonder externe assets.
+- **Huisstijl:** volgt het design system. Kleuren komen uit `src/styles/tokens.css` (zwart, wit,
+  de drie logo-gelen en per bier een eigen trio), koppen in ITC Avant Garde, tekst in Montserrat,
+  en de SVG-logo's uit `public/images/brand/`. Alles zit als data-URI in de versleutelde pagina,
+  dus de studio werkt zonder externe assets.
 
 ### Wachtwoord en opnieuw bouwen
 
@@ -261,12 +263,11 @@ daarna opnieuw deployen. Het oude wachtwoord werkt daarna niet meer.
 studio-src/
 ├── studio.html          # de editor (bron, met placeholders voor fonts/logo's)
 ├── lock.html            # het wachtwoordscherm
-├── studio.lock.html     # gegenereerde, versleutelde lock-pagina
-├── logo-black.webp      # breed logo, zwart
-├── logo-white.webp      # gestapeld logo, wit
-└── logo-black-square.webp
-public/fonts/            # ITC Avant Garde + Montserrat + Caveat (woff2)
-scripts/build-studio.mjs # injecteert assets + versleutelt naar studio-src/studio.lock.html
+└── studio.lock.html     # gegenereerde, versleutelde lock-pagina
+src/styles/tokens.css    # design tokens: de studio gebruikt dezelfde kleuren als de site
+public/images/brand/     # SVG-logo's + bubbels, worden in de studio ingebakken
+public/fonts/            # ITC Avant Garde + Montserrat (woff2)
+scripts/build-studio.mjs # injecteert tokens, fonts en logo's + versleutelt naar studio-src/studio.lock.html
 src/pages/studio/index.astro # serveert de lock op /studio/
 ```
 
